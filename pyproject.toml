@@ -9,15 +9,25 @@ dependencies = []
 [tool.uv.workspace]
 members = [
     "apps/api",
+    "apps/worker",
     "packages/analysis",
     "packages/rules",
     "packages/findings",
+    "packages/model_client",
+    "packages/tester",
+    "packages/reports",
+    "apps/runner",
 ]
 
 [tool.uv.sources]
 kairo-findings = { workspace = true }
 kairo-analysis = { workspace = true }
 kairo-rules = { workspace = true }
+kairo-worker = { workspace = true }
+kairo-model-client = { workspace = true }
+kairo-tester = { workspace = true }
+kairo-reports = { workspace = true }
+kairo-runner = { workspace = true }
 
 [tool.ruff]
 line-length = 100

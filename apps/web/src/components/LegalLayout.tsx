@@ -104,7 +104,7 @@ export function LegalLayout({
               <span>•</span>
               <span>Effective: {effectiveDate}</span>
               <span>•</span>
-              <span style={{ color: "var(--accent-text)" }}>Draft in development</span>
+              <span style={{ color: "var(--accent-text)" }}>Active Policy</span>
             </div>
           </div>
         </Container>
@@ -291,7 +291,7 @@ export function LegalLayout({
                   VERSION HISTORY
                 </div>
                 <div style={{ fontSize: "12px", color: "var(--text-2)", lineHeight: "1.5" }}>
-                  <div><strong>v0.1.0 (Draft)</strong> - Initial pre-release baseline designed for statutory compliance review.</div>
+                  <div><strong>v1.0.0 (Production)</strong> - Operational baseline conforming to DPDP Act, GDPR, and security disclosure standards.</div>
                 </div>
                 <div style={{ marginTop: "12px", fontSize: "12px" }}>
                   <Link href="/contact" style={{ color: "var(--accent-text)", textDecoration: "underline" }}>

@@ -16,11 +16,15 @@ dependencies = [
     "cryptography>=43.0.0",
     "kairo-findings",
     "kairo-analysis",
+    "kairo-worker",
+    "kairo-reports",
 ]
 
 [tool.uv.sources]
 kairo-findings = { workspace = true }
 kairo-analysis = { workspace = true }
+kairo-worker = { workspace = true }
+kairo-reports = { workspace = true }
 
 [build-system]
 requires = ["hatchling"]

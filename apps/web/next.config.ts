@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
         source: '/_assets/:path*',
         destination: '/internal-assets/:path*',
       },
+      {
+        source: '/api/:path*',
+        destination: 'http://localhost:8000/:path*',
+      },
     ];
   },
 };

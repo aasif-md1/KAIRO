@@ -255,6 +255,22 @@ export function ScanSubnav({
         >
           Findings &amp; Flaws
         </Link>
+        <Link
+          href={`/scans/${scanId}/report`}
+          style={{
+            padding: "0.5rem 0.875rem",
+            fontSize: "0.875rem",
+            fontWeight: pathname === `/scans/${scanId}/report` ? 600 : 500,
+            textDecoration: "none",
+            borderRadius: "var(--radius-control)",
+            color: pathname === `/scans/${scanId}/report` ? "var(--accent)" : "var(--text-2)",
+            backgroundColor: pathname === `/scans/${scanId}/report` ? "var(--accent-tint)" : "transparent",
+            border: pathname === `/scans/${scanId}/report` ? "1px solid var(--accent)" : "1px solid transparent",
+            transition: "all 0.15s ease",
+          }}
+        >
+          Audit Report
+        </Link>
       </nav>
     </div>
   );

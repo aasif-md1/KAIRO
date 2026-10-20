@@ -14,6 +14,40 @@ from kairo_findings.fingerprint import compute_finding_fingerprint
 
 STATE_CHANGING_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
 
+PUBLIC_AUTH_ENDPOINTS = {
+    "login",
+    "signin",
+    "sign-in",
+    "register",
+    "signup",
+    "sign-up",
+    "forgot",
+    "forgot-password",
+    "reset-password",
+    "reset",
+    "password-reset",
+    "health",
+    "ping",
+    "status",
+    "metrics",
+    "docs",
+    "redoc",
+    "openapi.json",
+    "callback",
+    "oauth",
+    "token",
+    "terms",
+}
+
+
+def _is_intentionally_public_endpoint(path: str) -> bool:
+    clean = path.strip("/").lower()
+    parts = clean.split("/")
+    if not parts or parts == [""]:
+        return True
+    last_seg = parts[-1]
+    return any(p == last_seg or last_seg.startswith(p) for p in PUBLIC_AUTH_ENDPOINTS)
+
 
 class RouteWithoutAuthAnalyzer:
     """Detects state-changing endpoints without authentication checks (V01)."""
@@ -22,6 +56,10 @@ class RouteWithoutAuthAnalyzer:
         findings: List[FindingBase] = []
 
         for route in routes:
+            # Skip intentionally public endpoints (login, register, forgot-password, health)
+            if _is_intentionally_public_endpoint(route.path):
+                continue
+
             # Check state-changing routes where auth is absent or unknown
             if route.method in STATE_CHANGING_METHODS:
                 if route.authentication != ThreeValuedSignal.DETECTED:

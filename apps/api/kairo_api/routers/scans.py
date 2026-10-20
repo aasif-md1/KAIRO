@@ -5,7 +5,7 @@ import json
 import secrets
 from pathlib import Path
 from typing import Annotated, Optional
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -33,10 +33,12 @@ async def start_scan(
     project: Annotated[Project, Depends(require_project_owner)],
     current_user: Annotated[User, Depends(get_current_user)],
     db: Annotated[AsyncSession, Depends(get_db)],
+    background_tasks: BackgroundTasks,
 ):
     """Start a new audit scan on the project (US-06).
 
     Enforces LR-1: user must have confirmed authorization attestation.
+    Delegates pipeline execution to the background worker.
     """
     # Check attestation
     a_stmt = select(Attestation).where(Attestation.project_id == project.id)
@@ -79,55 +81,6 @@ async def start_scan(
         )
         db.add(stage)
 
-    # Run static engine if extracted source files exist (M1 integration)
-    source_dir = Path("uploads") / project.id / "extracted"
-    if source_dir.exists():
-        try:
-            from kairo_analysis import StaticAnalysisEngine
-            analysis_res = StaticAnalysisEngine().analyze(source_dir)
-            for r in analysis_res.routes:
-                db.add(
-                    RouteInventory(
-                        id=f"rt_{secrets.token_hex(12)}",
-                        scan_id=scan_id,
-                        method=r.method,
-                        path=r.path,
-                        handler_name=r.handler_name,
-                        file_path=r.handler_file,
-                        line_number=r.start_line,
-                        auth_signal=r.authentication.value,
-                        ownership_signal=r.ownership_check.value,
-                        role_signal=r.role_check.value,
-                        middleware_stack_json=json.dumps(r.middleware),
-                    )
-                )
-            for f in analysis_res.findings:
-                f_id = f"fnd_{secrets.token_hex(12)}"
-                db.add(
-                    FindingRecord(
-                        id=f_id,
-                        project_id=project.id,
-                        scan_id=scan_id,
-                        fingerprint=f.fingerprint,
-                        vulnerability_class=f.vulnerability_class.value,
-                        title=f.title,
-                        severity=f.severity.value,
-                        confidence=f.confidence.value,
-                        plain_language_explanation=f.plain_language_explanation,
-                        remediation_advice=f.remediation_advice,
-                        framework=f.framework,
-                        file_path=f.location.file_path if f.location else None,
-                        start_line=f.location.start_line if f.location else None,
-                        end_line=f.location.end_line if f.location else None,
-                        snippet=f.location.snippet if f.location else None,
-                        route_path=f.route_path,
-                        route_method=f.route_method,
-                        is_ai_assisted=f.is_ai_assisted,
-                    )
-                )
-        except Exception:
-            pass
-
     # Audit log
     audit = AuditEvent(
         id=f"aud_{secrets.token_hex(12)}",
@@ -138,6 +91,10 @@ async def start_scan(
     )
     db.add(audit)
     await db.commit()
+
+    # Enqueue pipeline execution in background worker
+    from kairo_worker.worker import run_scan_job
+    background_tasks.add_task(run_scan_job, scan_id)
 
     return {
         "id": scan.id,

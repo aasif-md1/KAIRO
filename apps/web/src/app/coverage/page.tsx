@@ -326,7 +326,7 @@ export default function CoveragePage() {
           <div style={{ maxWidth: "760px", marginBottom: "32px" }}>
             <span className="eyebrow">Flaw catalog</span>
             <h1 className="hero-h1" style={{ fontSize: "clamp(36px, 4vw, 52px)", marginBottom: "16px" }}>
-              Vulnerability Coverage in Release 1
+              Vulnerability Coverage & Detection Catalog
             </h1>
             <p className="lead-p" style={{ margin: 0 }}>
               13 specific vulnerability classes evaluated across static syntax, semantic logic, and isolated sandbox execution.

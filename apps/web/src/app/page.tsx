@@ -30,7 +30,7 @@ export default function HomePage() {
           <div className="grid-12" style={{ alignItems: "center" }}>
             {/* Left 5 Columns */}
             <div className="col-5">
-              <span className="eyebrow">Release 1 in development</span>
+              <span className="eyebrow">Platform v1.0 Production Hardened</span>
 
               <h1 className="hero-h1">
                 Find access-control flaws in AI-built apps before you launch.
@@ -189,7 +189,7 @@ export default function HomePage() {
               color: "var(--muted)",
             }}
           >
-            <span>Release 1 supports:</span>
+            <span>Supported Frameworks:</span>
             <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
               <span style={{ color: "var(--text)", fontWeight: 600, padding: "3px 10px", backgroundColor: "var(--sunken)", border: "1px solid var(--line)", borderRadius: "var(--radius-control)" }}>
                 Express
@@ -458,7 +458,7 @@ export default function HomePage() {
         <Container>
           <div style={{ maxWidth: "720px", marginBottom: "40px" }}>
             <span className="eyebrow">Flaw catalog</span>
-            <h2 className="section-h2">What KAIRO checks in Release 1</h2>
+            <h2 className="section-h2">Vulnerability Detection Capabilities</h2>
             <p className="lead-p" style={{ margin: "0 0 16px" }}>
               13 distinct flaw classes covering broken authorization, committed credentials, and web application injection.
             </p>
@@ -680,7 +680,7 @@ export default function HomePage() {
                     Does not attack live production environments
                   </div>
                   <div style={{ fontSize: "14px", color: "var(--text-2)", marginTop: "4px", lineHeight: "1.6" }}>
-                    Release 1 executes dynamic tests solely inside synthetic, isolated sandboxes. It never sends test payloads to your live customer-facing domains.
+                    KAIRO executes dynamic tests solely inside synthetic, isolated sandboxes. It never sends test payloads to your live customer-facing domains.
                   </div>
                 </div>
 
@@ -719,7 +719,7 @@ export default function HomePage() {
                     }}
                   />
                   <div style={{ fontFamily: "var(--font-mono)", fontSize: "12px", fontWeight: 600, color: "var(--accent-text)", textTransform: "uppercase" }}>
-                    ACTIVE DEVELOPMENT // RELEASE 1
+                    PRODUCTION RELEASE // VERSION 1.0
                   </div>
                   <div style={{ fontSize: "18px", fontWeight: 600, color: "var(--text)", marginTop: "4px" }}>
                     Core Audit Engine
@@ -747,7 +747,7 @@ export default function HomePage() {
                     }}
                   />
                   <div style={{ fontFamily: "var(--font-mono)", fontSize: "12px", fontWeight: 600, color: "var(--muted)", textTransform: "uppercase" }}>
-                    PLANNED // RELEASE 2
+                    ROADMAP // VERSION 2.0
                   </div>
                   <div style={{ fontSize: "18px", fontWeight: 600, color: "var(--text)", marginTop: "4px" }}>
                     Continuous Verification

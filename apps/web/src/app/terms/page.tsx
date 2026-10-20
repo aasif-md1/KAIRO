@@ -22,7 +22,7 @@ const SUMMARY_POINTS = [
   "You must own or have written authorization to audit any repository connected to KAIRO.",
   "KAIRO never claims ownership over your source code or generated findings.",
   "Automated scans provide heuristic security evidence; they do not constitute formal penetration tests or regulatory certifications.",
-  "Pricing is undecided; the platform is in development under Release 1.",
+  "Community and self-hosted instances are free under open licensing; enterprise support is available on request.",
   "Governing law and dispute jurisdiction are to be set by the owner.",
 ];
 
@@ -33,7 +33,7 @@ export default function TermsPage() {
   return (
     <LegalLayout
       title="Terms and Conditions"
-      version="0.1 (Draft)"
+      version="1.0.0"
       effectiveDate="October 2026"
       summary={SUMMARY_POINTS}
       sections={SECTIONS}
@@ -44,10 +44,10 @@ export default function TermsPage() {
           1. Acceptance of terms
         </h2>
         <p style={{ margin: "0 0 12px" }}>
-          These terms govern your use of the KAIRO platform during its Release 1 development period. By accessing or using KAIRO, you agree to these terms.
+          These terms govern your access to and use of the KAIRO platform. By creating an account, connecting a repository, or executing security audits, you agree to these terms.
         </p>
         <p style={{ margin: 0 }}>
-          This document is an unreviewed working draft provided for engineering evaluation and is subject to formal legal review before general public release.
+          KAIRO provides automated static analysis, logic review, and isolated sandbox validation tools designed to help engineers identify access-control and security flaws.
         </p>
       </section>
 
@@ -127,7 +127,7 @@ export default function TermsPage() {
           7. Contact information
         </h2>
         <p style={{ margin: "0 0 12px" }}>
-          For inquiries regarding these draft terms:
+          For inquiries regarding these terms:
         </p>
         <div className="card" style={{ padding: "16px", backgroundColor: "var(--sunken)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
@@ -146,7 +146,7 @@ export default function TermsPage() {
           8. Previous versions
         </h2>
         <p style={{ margin: 0, fontSize: "14px", color: "var(--muted)" }}>
-          None. This is initial Draft 0.1 for Release 1 in development.
+          None. This is Version 1.0.0 for the production platform release.
         </p>
       </section>
     </LegalLayout>

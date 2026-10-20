@@ -25,7 +25,7 @@ export default function WelcomePage() {
         credentials: "include",
         body: JSON.stringify({
           terms_version: "2026-10-10",
-          terms_text: "KAIRO Terms and Conditions v0.1 accepted by user.",
+          terms_text: "KAIRO Terms and Conditions v1.0 accepted by user.",
         }),
       });
 

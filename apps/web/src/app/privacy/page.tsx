@@ -23,7 +23,7 @@ const SUMMARY_POINTS = [
   "AI-assisted logic review of real user code stays switched off until an approved provider with strict data terms is in place, and can be disabled per project.",
   "Source code archives are ephemeral: purged immediately when the scan ends and never kept longer than 24 hours.",
   "We set no tracking cookies. Appearance preferences (kairo-theme) are stored purely in client-side localStorage.",
-  "This draft policy is designed to meet the duties of India's Digital Personal Data Protection Act, 2023 (DPDP Act).",
+  "This policy is designed to meet the duties of India's Digital Personal Data Protection Act, 2023 (DPDP Act).",
 ];
 
 export default function PrivacyPage() {
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
   return (
     <LegalLayout
       title="Privacy Policy"
-      version="0.1 (Draft)"
+      version="1.0.0"
       effectiveDate="October 2026"
       summary={SUMMARY_POINTS}
       sections={SECTIONS}
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
           KAIRO provides an automated access-control, IDOR, and secret-handling audit platform for developers. We recognize that source code constitutes sensitive proprietary intellectual property.
         </p>
         <p style={{ margin: 0 }}>
-          This policy describes our data processing activities for Release 1. The document is designed to meet the duties of India&apos;s Digital Personal Data Protection Act, 2023 (DPDP Act) and international data minimization standards.
+          This policy describes our data processing activities for the KAIRO platform. The document is designed to meet the duties of India&apos;s Digital Personal Data Protection Act, 2023 (DPDP Act) and international data minimization standards.
         </p>
       </section>
 
@@ -168,7 +168,7 @@ export default function PrivacyPage() {
           8. Previous versions
         </h2>
         <p style={{ margin: 0, fontSize: "14px", color: "var(--muted)" }}>
-          None. This is initial Draft 0.1 for Release 1 in development.
+          None. This is Version 1.0.0 for the production platform release.
         </p>
       </section>
     </LegalLayout>

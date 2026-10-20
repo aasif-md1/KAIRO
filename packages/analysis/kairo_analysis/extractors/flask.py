@@ -35,16 +35,25 @@ class FlaskRouteExtractor(BaseRouteExtractor):
 
     def _extract_from_tree(self, st: SyntaxTree, rel_path: str) -> List[RouteInventoryRecord]:
         routes = []
+        if not st or not st.root:
+            return routes
 
-        def walk(node: tree_sitter.Node):
+        # Route definitions are module-level or class-level decorated definitions.
+        candidates = list(st.root.children)
+        for node in candidates:
             if node.type == "decorated_definition":
                 parsed = self._try_parse_flask_route(st, node, rel_path)
                 if parsed:
                     routes.extend(parsed)
-            for child in node.children:
-                walk(child)
+            elif node.type == "class_definition":
+                body = node.child_by_field_name("body")
+                if body:
+                    for child in body.children:
+                        if child.type == "decorated_definition":
+                            parsed = self._try_parse_flask_route(st, child, rel_path)
+                            if parsed:
+                                routes.extend(parsed)
 
-        walk(st.root)
         return routes
 
     def _try_parse_flask_route(
@@ -108,6 +117,7 @@ class FlaskRouteExtractor(BaseRouteExtractor):
         uploads = "request.files" in handler_text
 
         results = []
+        start_line, end_line = st.node_lines(node)
         for m in methods:
             route_id = f"flask:{m}:{norm_path}"
             results.append(
@@ -118,8 +128,8 @@ class FlaskRouteExtractor(BaseRouteExtractor):
                     framework=FrameworkType.FLASK,
                     handler_file=rel_path,
                     handler_name=func_name,
-                    start_line=node.start_point.row + 1,
-                    end_line=node.end_point.row + 1,
+                    start_line=start_line,
+                    end_line=end_line,
                     middleware=dec_names,
                     authentication=auth_sig,
                     auth_evidence=auth_ev,
@@ -145,16 +155,40 @@ class FlaskRouteExtractor(BaseRouteExtractor):
 
     def _analyze_auth(self, decorators: List[str], body: str) -> tuple[ThreeValuedSignal, str]:
         dec_str = " ".join(decorators).lower()
-        if "login_required" in dec_str or "fresh_login_required" in dec_str:
+        if "login_required" in dec_str or "fresh_login_required" in dec_str or "auth_required" in dec_str:
             return ThreeValuedSignal.DETECTED, "@login_required decorator detected on endpoint"
 
+        # Explicit in-code checks
+        body_lower = body.lower()
         if "current_user.is_authenticated" in body:
             return ThreeValuedSignal.DETECTED, "Explicit Flask-Login is_authenticated check in handler"
 
-        if "abort(401)" in body:
-            return ThreeValuedSignal.DETECTED, "Explicit abort(401) call detected"
+        if "abort(401)" in body or "abort(403)" in body:
+            return ThreeValuedSignal.DETECTED, "Explicit authorization rejection abort(401/403) detected"
 
-        if "session" in body and "user" in body:
+        # In-code current_user() or session check with redirection/rejection
+        has_auth_check = any(pattern in body_lower for pattern in [
+            "if not current_user",
+            "if not user:",
+            "if not user :",
+            "'user_id' not in session",
+            '"user_id" not in session',
+            "not session.get('user",
+            'not session.get("user',
+            "not session.get('uid",
+            'not session.get("uid',
+        ])
+        has_rejection = any(reject in body_lower for reject in [
+            "redirect('/login", 'redirect("/login',
+            "redirect(url_for('login", 'redirect(url_for("login',
+            "abort(401", "abort(403",
+            "return redirect", "flash(",
+        ])
+
+        if has_auth_check and has_rejection:
+            return ThreeValuedSignal.DETECTED, "In-code session/current_user authentication check detected"
+
+        if "session" in body and "user" in body_lower:
             return ThreeValuedSignal.UNKNOWN, "Session access without verified rejection"
 
         return ThreeValuedSignal.ABSENT, "No login decorator or session check found"

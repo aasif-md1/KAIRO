@@ -192,10 +192,17 @@ async def compare_scans(
     fixed_fps = set(findings_a.keys()) - set(findings_b.keys())
     unchanged_fps = set(findings_a.keys()) & set(findings_b.keys())
 
+    new_titles = [findings_b[fp].title for fp in new_fps]
+    fixed_titles = [findings_a[fp].title for fp in fixed_fps]
+    unchanged_titles = [findings_b[fp].title for fp in unchanged_fps]
+
     return {
         "scan_a": scan_a,
         "scan_b": scan_b,
-        "new": [findings_b[fp].title for fp in new_fps],
-        "fixed": [findings_a[fp].title for fp in fixed_fps],
-        "unchanged": [findings_b[fp].title for fp in unchanged_fps],
+        "new_count": len(new_titles),
+        "fixed_count": len(fixed_titles),
+        "unchanged_count": len(unchanged_titles),
+        "new": new_titles,
+        "fixed": fixed_titles,
+        "unchanged": unchanged_titles,
     }

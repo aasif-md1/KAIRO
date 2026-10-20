@@ -189,4 +189,49 @@ class CorsAnalyzer:
                         )
                     )
 
+            # 4. Explicit Access-Control-Allow-Origin wildcard response header
+            for idx, line in enumerate(lines, start=1):
+                if re.search(r"['\"]Access-Control-Allow-Origin['\"]\s*\]?\s*=\s*['\"]\*['\"]", line, re.IGNORECASE) or \
+                   re.search(r"headers\.add\s*\(\s*['\"]Access-Control-Allow-Origin['\"]\s*,\s*['\"]\*['\"]\s*\)", line, re.IGNORECASE) or \
+                   re.search(r"set_header\s*\(\s*['\"]Access-Control-Allow-Origin['\"]\s*,\s*['\"]\*['\"]\s*\)", line, re.IGNORECASE):
+                    fp = compute_finding_fingerprint(
+                        vulnerability_class="V10",
+                        target_path=rel_path,
+                        rule_id="KR-V10-cors-wildcard-header",
+                    )
+                    findings.append(
+                        FindingBase(
+                            vulnerability_class=VulnerabilityClass.V10,
+                            title="Wildcard Access-Control-Allow-Origin Header Set",
+                            severity=Severity.HIGH,
+                            confidence=Confidence.LIKELY,
+                            plain_language_explanation=(
+                                f"Response header 'Access-Control-Allow-Origin: *' is explicitly set at {rel_path}:{idx}. "
+                                "This allows any external domain to make cross-origin requests to this endpoint."
+                            ),
+                            remediation_advice=(
+                                "Restrict Access-Control-Allow-Origin to specific trusted domains instead of '*'"
+                            ),
+                            fingerprint=fp,
+                            location=CodeLocation(
+                                file_path=rel_path,
+                                start_line=idx,
+                                end_line=idx,
+                                snippet=line.strip(),
+                            ),
+                            evidence=[
+                                Evidence(
+                                    layer="static",
+                                    description=f"Wildcard CORS header configured at line {idx}",
+                                    code_location=CodeLocation(
+                                        file_path=rel_path,
+                                        start_line=idx,
+                                        end_line=idx,
+                                        snippet=line.strip(),
+                                    ),
+                                )
+                            ],
+                        )
+                    )
+
         return findings

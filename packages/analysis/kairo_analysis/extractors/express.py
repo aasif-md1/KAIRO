@@ -108,6 +108,7 @@ class ExpressRouteExtractor(BaseRouteExtractor):
 
         uploads = "multer" in all_text or "upload" in all_text or "formData" in all_text
 
+        start_line, end_line = st.node_lines(call_node)
         route_id = f"express:{method_name.upper()}:{norm_path}"
         return RouteInventoryRecord(
             id=route_id,
@@ -116,8 +117,8 @@ class ExpressRouteExtractor(BaseRouteExtractor):
             framework=FrameworkType.EXPRESS,
             handler_file=rel_path,
             handler_name="anonymous" if handler_node.type in ["arrow_function", "function_expression"] else st.node_text(handler_node),
-            start_line=call_node.start_point.row + 1,
-            end_line=call_node.end_point.row + 1,
+            start_line=start_line,
+            end_line=end_line,
             middleware=middleware_names,
             authentication=auth_sig,
             auth_evidence=auth_ev,

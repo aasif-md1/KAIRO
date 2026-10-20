@@ -97,7 +97,7 @@ async def github_auth_callback(
     avatar_url = gh_user.get("avatar_url")
 
     # 3. Find or create user
-    stmt = select(User).where(User.github_id == github_id)
+    stmt = select(User).where((User.github_id == github_id) | (User.login == login))
     result = await db.execute(stmt)
     user = result.scalar_one_or_none()
 
@@ -124,6 +124,7 @@ async def github_auth_callback(
         db.add(audit)
     else:
         # Update user attributes
+        user.github_id = github_id
         user.login = login
         user.name = name
         user.email = email

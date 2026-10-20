@@ -14,22 +14,43 @@ from kairo_findings.models import (
 from kairo_findings.fingerprint import compute_finding_fingerprint
 
 # SQL statements combined with string formatting / interpolation
-SQL_KEYWORDS = r"(?:SELECT|INSERT\s+INTO|UPDATE|DELETE\s+FROM|DROP\s+TABLE|ALTER\s+TABLE)"
+SQL_KEYWORDS = r"(?:SELECT\b|INSERT\s+INTO\b|UPDATE\b|DELETE\s+FROM\b|DROP\s+TABLE\b|ALTER\s+TABLE\b)"
 
 SQL_INJECTION_PATTERNS = [
     # Python f-strings in execute / query
     (
         rf"(?:cursor|db|session|conn|connection)\.(?:execute|query)\s*\(\s*f['\"].*{SQL_KEYWORDS}.*\{{.*\}}.*['\"]",
-        "Python f-string formatted into database execution call",
-    ),
-    # Python string % formatting or .format() in execute / query
-    (
-        rf"(?:cursor|db|session|conn|connection)\.(?:execute|query)\s*\(\s*['\"].*{SQL_KEYWORDS}.*['\"]\s*%",
-        "Python % string formatting in database execution call",
+        "Python f-string formatted directly into database execution call",
     ),
     (
-        rf"(?:cursor|db|session|conn|connection)\.(?:execute|query)\s*\(\s*['\"].*{SQL_KEYWORDS}.*['\"]\s*\.format\(",
-        "Python str.format() in database execution call",
+        rf"(?:sql|query|stmt|command)\s*=\s*f['\"].*{SQL_KEYWORDS}.*\{{.*\}}.*['\"]",
+        "SQL query constructed using dynamic f-string variable assignment",
+    ),
+    # Python string % formatting or .format() in variable assignment or execute
+    (
+        rf"(?:sql|query|stmt|command)\s*=\s*['\"].*{SQL_KEYWORDS}.*['\"]\s*%",
+        "SQL query variable constructed using % string formatting",
+    ),
+    (
+        rf"(?:sql|query|stmt|command)\s*=\s*['\"].*{SQL_KEYWORDS}.*['\"]\s*\.format\(",
+        "SQL query variable constructed using str.format() string interpolation",
+    ),
+    (
+        rf"(?:cursor|db|session|conn|connection)\.(?:execute|query)\s*\(\s*['\"][^'\"]*?{SQL_KEYWORDS}.*?['\"]\s*%",
+        "Python % string formatting directly in database execution call",
+    ),
+    (
+        rf"(?:cursor|db|session|conn|connection)\.(?:execute|query)\s*\(\s*['\"][^'\"]*?{SQL_KEYWORDS}.*?['\"]\s*\.format\(",
+        "Python str.format() directly in database execution call",
+    ),
+    # Python & JS string concatenation with +
+    (
+        rf"(?:sql|query|stmt|command)\s*=\s*['\"].*{SQL_KEYWORDS}.*['\"]\s*\+",
+        "SQL query constructed via dynamic string concatenation with + operator",
+    ),
+    (
+        rf"(?:cursor|db|session|conn|connection)\.(?:execute|query)\s*\(\s*['\"].*{SQL_KEYWORDS}.*['\"]\s*\+",
+        "Database execution call with string concatenation (+ operator)",
     ),
     # Python raw text() with f-string (SQLAlchemy)
     (
@@ -41,10 +62,22 @@ SQL_INJECTION_PATTERNS = [
         rf"(?:db|client|pool|connection|conn|prisma)\.(?:\$queryRawUnsafe|query|execute)\s*\(\s*`.*{SQL_KEYWORDS}.*\${{.*}}.*`",
         "JavaScript/TypeScript template literal interpolated into database execution call",
     ),
-    # JS/TS string concatenation in db.query / execute
     (
         rf"(?:db|client|pool|connection|conn)\.(?:query|execute)\s*\(\s*['\"].*{SQL_KEYWORDS}.*['\"]\s*\+",
         "JavaScript/TypeScript string concatenation in database query call",
+    ),
+    # OS Command Execution with dynamic input
+    (
+        r"os\.popen\s*\(\s*(?:['\"][^'\"]*?['\"]\s*\+|f['\"])",
+        "OS command execution via os.popen() with dynamic string formatting or concatenation",
+    ),
+    (
+        r"os\.system\s*\(\s*(?:['\"][^'\"]*?['\"]\s*\+|f['\"])",
+        "OS command execution via os.system() with dynamic string formatting or concatenation",
+    ),
+    (
+        r"subprocess\.(?:Popen|run|call|check_output)\s*\(\s*(?:['\"][^'\"]*?['\"]\s*\+|f['\"])",
+        "Subprocess command execution with dynamic string concatenation or interpolation",
     ),
 ]
 

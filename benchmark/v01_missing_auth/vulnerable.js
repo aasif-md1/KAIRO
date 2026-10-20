@@ -2,11 +2,10 @@
 const express = require('express');
 const app = express();
 
-// Flawed: Sensitive administrative endpoint exposed publicly
-app.get('/api/admin/system-stats', (req, res) => {
+// Flawed: Sensitive administrative state-changing endpoint exposed publicly
+app.post('/api/admin/purge-cache', (req, res) => {
     res.json({
-        uptime: process.uptime(),
-        memory: process.memoryUsage(),
+        purged: true,
         db_connections: 42
     });
 });

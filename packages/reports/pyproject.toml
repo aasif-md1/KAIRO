@@ -1,0 +1,17 @@
+[project]
+name = "kairo-reports"
+version = "0.1.0"
+description = "KAIRO reporting engine: report.v1 document schema, SARIF 2.1.0, and JSON exporters"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.0.0",
+    "kairo-findings",
+    "kairo-analysis",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["kairo_reports"]

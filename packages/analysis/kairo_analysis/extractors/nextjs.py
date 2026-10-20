@@ -164,6 +164,7 @@ class NextjsRouteExtractor(BaseRouteExtractor):
 
         uploads = "formData" in body_text or "upload" in body_text or "multipart" in body_text
 
+        start_line, end_line = st.node_lines(node)
         route_id = f"nextjs:{method}:{norm_path}"
         return RouteInventoryRecord(
             id=route_id,
@@ -172,8 +173,8 @@ class NextjsRouteExtractor(BaseRouteExtractor):
             framework=FrameworkType.NEXTJS,
             handler_file=rel_path,
             handler_name=method,
-            start_line=node.start_point.row + 1,
-            end_line=node.end_point.row + 1,
+            start_line=start_line,
+            end_line=end_line,
             middleware=[],
             authentication=auth_sig,
             auth_evidence=auth_ev,

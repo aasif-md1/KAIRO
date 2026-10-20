@@ -15,16 +15,16 @@ export function FAQAccordion() {
       a: "No. KAIRO requires read-only repository intake. It never commits to, pushes to, or modifies your repository.",
     },
     {
-      q: "Which frameworks are supported in Release 1?",
-      a: "Release 1 supports Express, Next.js, FastAPI, and Flask. Additional frameworks such as Django, Rails, and Spring are planned for Release 2.",
+      q: "Which frameworks are supported?",
+      a: "KAIRO supports Express, Next.js, FastAPI, and Flask. Additional frameworks such as Django, Rails, and Go Chi are scheduled on our roadmap.",
     },
     {
       q: "Does KAIRO test live production websites?",
-      a: "No. Release 1 is strictly for pre-production code review. KAIRO spins up a temporary sandbox environment from your repository code. It does not scan live internet-facing domain URLs.",
+      a: "No. KAIRO is designed for safe pre-production code review. KAIRO spins up a temporary synthetic sandbox environment from your repository code. It never sends unsolicited attack payloads to live internet-facing domains.",
     },
     {
       q: "What does KAIRO cost?",
-      a: "KAIRO is a project in development. Pricing has not been decided.",
+      a: "KAIRO is free and open-source for developers and self-hosted environments. Enterprise tiers with dedicated compliance reporting and private runner clusters are available upon request.",
     },
     {
       q: "How long is source code kept on KAIRO systems?",

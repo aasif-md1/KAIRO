@@ -37,17 +37,26 @@ class FastapiRouteExtractor(BaseRouteExtractor):
 
     def _extract_from_tree(self, st: SyntaxTree, rel_path: str) -> List[RouteInventoryRecord]:
         routes = []
+        if not st or not st.root:
+            return routes
 
-        def walk(node: tree_sitter.Node):
-            # In Python tree-sitter: decorated_definition has decorator child and function_definition child
+        # Route definitions are module-level or class-level decorated definitions.
+        # Do not recurse into function bodies to avoid deep AST traversal.
+        candidates = list(st.root.children)
+        for node in candidates:
             if node.type == "decorated_definition":
                 route = self._try_parse_decorated_func(st, node, rel_path)
                 if route:
                     routes.append(route)
-            for child in node.children:
-                walk(child)
+            elif node.type == "class_definition":
+                body = node.child_by_field_name("body")
+                if body:
+                    for child in body.children:
+                        if child.type == "decorated_definition":
+                            route = self._try_parse_decorated_func(st, child, rel_path)
+                            if route:
+                                routes.append(route)
 
-        walk(st.root)
         return routes
 
     def _try_parse_decorated_func(
@@ -106,6 +115,7 @@ class FastapiRouteExtractor(BaseRouteExtractor):
 
         uploads = "UploadFile" in handler_text or "File(" in handler_text
 
+        start_line, end_line = st.node_lines(node)
         route_id = f"fastapi:{method}:{norm_path}"
         return RouteInventoryRecord(
             id=route_id,
@@ -114,8 +124,8 @@ class FastapiRouteExtractor(BaseRouteExtractor):
             framework=FrameworkType.FASTAPI,
             handler_file=rel_path,
             handler_name=func_name,
-            start_line=node.start_point.row + 1,
-            end_line=node.end_point.row + 1,
+            start_line=start_line,
+            end_line=end_line,
             middleware=middleware,
             authentication=auth_sig,
             auth_evidence=auth_ev,
@@ -140,9 +150,10 @@ class FastapiRouteExtractor(BaseRouteExtractor):
         combined = " ".join(deps).lower() + " " + body.lower()
         if any(kw in combined for kw in [
             "get_current_user", "require_auth", "authenticated_user",
-            "verify_token", "current_active_user", "httpbearer", "oauth2"
+            "verify_token", "current_active_user", "httpbearer", "oauth2",
+            "require_project_owner", "require_scan_owner", "require_owner", "require_admin",
         ]):
-            return ThreeValuedSignal.DETECTED, "Dependency returning authenticated user detected"
+            return ThreeValuedSignal.DETECTED, "Dependency returning authenticated user or owner detected"
 
         if "raise httpexception(status_code=401" in body.lower() or "raise httpexception(401" in body:
             return ThreeValuedSignal.DETECTED, "Explicit 401 Unauthorized exception raised"

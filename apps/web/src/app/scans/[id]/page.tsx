@@ -398,13 +398,14 @@ export default function ScanProgressPage({
                 {stg.error_message && (
                   <p
                     style={{
-                      color: "var(--danger)",
+                      color: stg.status === "failed" ? "var(--danger)" : "var(--muted)",
                       fontSize: "0.8125rem",
                       marginTop: "0.375rem",
                       marginBottom: 0,
                     }}
                   >
-                    Error: {stg.error_message}
+                    <strong>{stg.status === "failed" ? "Error: " : "Note: "}</strong>
+                    {stg.error_message}
                   </p>
                 )}
               </div>

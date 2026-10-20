@@ -1,0 +1,26 @@
+[project]
+name = "kairo-worker"
+version = "0.1.0"
+description = "KAIRO background audit worker and stage pipeline"
+requires-python = ">=3.12"
+dependencies = [
+    "sqlalchemy>=2.0.30",
+    "greenlet>=3.0.0",
+    "aiosqlite>=0.20.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "kairo-analysis",
+    "kairo-findings",
+    "kairo-rules",
+    "kairo-reports",
+]
+
+[tool.uv.sources]
+kairo-analysis = { workspace = true }
+kairo-findings = { workspace = true }
+kairo-rules = { workspace = true }
+kairo-reports = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

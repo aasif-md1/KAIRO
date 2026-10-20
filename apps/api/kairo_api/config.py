@@ -1,6 +1,8 @@
-"""Application configuration and environment settings."""
-
+from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+_DB_PATH = (_REPO_ROOT / "kairo_dev.db").as_posix()
 
 
 class Settings(BaseSettings):
@@ -10,8 +12,8 @@ class Settings(BaseSettings):
     NEXT_PUBLIC_API_URL: str = "http://localhost:8000"
 
     # Database
-    DATABASE_URL: str = "sqlite+aiosqlite:///./kairo_dev.db"
-    DATABASE_URL_SYNC: str = "sqlite:///./kairo_dev.db"
+    DATABASE_URL: str = f"sqlite+aiosqlite:///{_DB_PATH}"
+    DATABASE_URL_SYNC: str = f"sqlite:///{_DB_PATH}"
 
     # S3 / MinIO
     S3_ENDPOINT: str = "http://localhost:9000"

@@ -1,0 +1,19 @@
+[project]
+name = "kairo-tester"
+version = "0.1.0"
+description = "Synthetic dual-role dynamic test driver for KAIRO (TRD Section 9)"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27.0",
+    "pydantic>=2.7.0",
+    "kairo-findings",
+    "kairo-analysis",
+]
+
+[tool.uv.sources]
+kairo-findings = { workspace = true }
+kairo-analysis = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
