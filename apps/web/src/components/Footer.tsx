@@ -227,8 +227,7 @@ export function Footer() {
         >
           <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
             <span>© 2026 KAIRO.</span>
-            <span style={{ fontFamily: "var(--font-mono)", color: "var(--text-2)" }}>Release v1.0 Production Hardened.</span>
-            <span style={{ fontFamily: "var(--font-mono)" }}>v1.0.0</span>
+            <span style={{ fontFamily: "var(--font-mono)", color: "var(--text-2)" }}>Access-control and secret-handling audit platform.</span>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>

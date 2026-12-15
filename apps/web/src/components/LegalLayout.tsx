@@ -291,7 +291,7 @@ export function LegalLayout({
                   VERSION HISTORY
                 </div>
                 <div style={{ fontSize: "12px", color: "var(--text-2)", lineHeight: "1.5" }}>
-                  <div><strong>v1.0.0 (Production)</strong> - Operational baseline conforming to DPDP Act, GDPR, and security disclosure standards.</div>
+                  <div><strong>Current Baseline</strong> - Operational baseline conforming to DPDP Act, GDPR, and security disclosure standards.</div>
                 </div>
                 <div style={{ marginTop: "12px", fontSize: "12px" }}>
                   <Link href="/contact" style={{ color: "var(--accent-text)", textDecoration: "underline" }}>

@@ -243,7 +243,7 @@ export function HeroStage() {
             </div>
 
             {/* Interactive Findings List */}
-            <div role="listbox" aria-label="Sample audit findings" style={{ display: "flex", flexDirection: "column", gap: "8px", paddingBottom: "32px" }}>
+            <div role="listbox" aria-label="Sample audit findings" style={{ display: "flex", flexDirection: "column", gap: "8px", paddingBottom: "16px" }}>
               {SAMPLE_FINDINGS.map((f, idx) => {
                 const isSelected = idx === selectedIdx;
                 return (
@@ -304,14 +304,11 @@ export function HeroStage() {
                 );
               })}
             </div>
-          </div>
-        </WindowFrame>
-
-        {/* Overlapping Inset Detail Card */}
-        <div className="stage-inset-overlay" style={{ overflow: "hidden" }}>
+        {/* Docked Evidence Detail Panel (Non-overlapping) */}
+        <div className="stage-inset-overlay">
           <div
             style={{
-              padding: "6px 12px",
+              padding: "8px 14px",
               backgroundColor: "var(--sunken)",
               borderBottom: "1px solid var(--line)",
               display: "flex",
@@ -328,7 +325,7 @@ export function HeroStage() {
             </span>
           </div>
 
-          <div style={{ padding: "12px 14px", position: "relative" }}>
+          <div style={{ padding: "14px 20px", position: "relative" }}>
             <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--muted)", marginBottom: "4px" }}>
               {active.filePath}
             </div>
@@ -369,6 +366,7 @@ export function HeroStage() {
             <div
               style={{
                 display: "flex",
+                flexWrap: "wrap",
                 gap: "8px",
                 fontFamily: "var(--font-mono)",
                 fontSize: "11px",
@@ -376,7 +374,7 @@ export function HeroStage() {
             >
               <div
                 style={{
-                  flex: 1,
+                  flex: "1 1 160px",
                   padding: "6px 8px",
                   backgroundColor: "var(--sunken)",
                   border: "1px solid var(--line)",
@@ -388,7 +386,7 @@ export function HeroStage() {
               </div>
               <div
                 style={{
-                  flex: 1,
+                  flex: "1 1 160px",
                   padding: "6px 8px",
                   backgroundColor: "var(--sev-critical-bg)",
                   border: "1px solid var(--sev-critical)",
@@ -401,9 +399,11 @@ export function HeroStage() {
             </div>
           </div>
         </div>
+          </div>
+        </WindowFrame>
       </div>
 
-      <div style={{ marginTop: "32px", fontSize: "13px", color: "var(--muted)", textAlign: "right" }}>
+      <div style={{ marginTop: "12px", fontSize: "13px", color: "var(--muted)", textAlign: "right" }}>
         Click any finding above to inspect sample evidence · Synthetic test harness data
       </div>
     </div>

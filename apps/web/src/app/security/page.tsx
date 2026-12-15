@@ -75,7 +75,7 @@ export default function SecurityPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(4, 1fr)",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
               gap: "24px",
             }}
           >
@@ -165,7 +165,7 @@ export default function SecurityPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
               gap: "32px",
               paddingTop: "24px",
               borderTop: "1px solid rgba(255, 255, 255, 0.15)",

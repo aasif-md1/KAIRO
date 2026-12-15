@@ -7,12 +7,13 @@ import { TabbedCoverage } from "@/components/TabbedCoverage";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { CTASection } from "@/components/CTASection";
 import { HeroStage } from "@/components/stages/HeroStage";
-import { WalkthroughStage } from "@/components/stages/WalkthroughStage";
 import { LayerDiagram } from "@/components/stages/LayerDiagram";
 import { TrustDiagram } from "@/components/stages/TrustDiagram";
 import { ExportsStage } from "@/components/stages/ExportsStage";
 import { WindowFrame } from "@/components/WindowFrame";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { InteractiveHowItWorks } from "@/components/InteractiveHowItWorks";
+import { RepoScanVisualizer } from "@/components/RepoScanVisualizer";
 
 export const metadata = {
   title: "KAIRO: Access-Control and Secret Audit Platform",
@@ -31,7 +32,7 @@ export default function HomePage() {
           <div className="grid-12" style={{ alignItems: "center" }}>
             {/* Left 5 Columns */}
             <div className="col-5">
-              <span className="eyebrow hero-enter-1">Platform v1.0 Production Hardened</span>
+              <span className="eyebrow hero-enter-1">Access-Control & Secret Audit Platform</span>
 
               <h1 className="hero-h1 hero-enter-2">
                 Find access-control flaws in AI-built apps before you launch.
@@ -288,113 +289,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Step 1: Chess Row 1 (Text Left 5, Visual Right 7) */}
-          <div className="grid-12" style={{ alignItems: "center", marginBottom: "96px" }}>
-            <div className="col-5">
-              <div
-                style={{
-                  fontSize: "64px",
-                  fontWeight: 800,
-                  fontFamily: "var(--font-mono)",
-                  lineHeight: "1",
-                  color: "transparent",
-                  WebkitTextStroke: "1.5px var(--line-strong)",
-                  marginBottom: "16px",
-                }}
-              >
-                01
-              </div>
-              <h3 className="section-h3" style={{ marginBottom: "12px" }}>
-                Connect your repository
-              </h3>
-              <p className="body-p" style={{ marginBottom: "20px" }}>
-                Authorize KAIRO via GitHub OAuth. KAIRO requests read-only archive scope, clones the selected repository into an ephemeral worker, and generates an initial AST symbol table.
-              </p>
-              <Link
-                href="/how-it-works#step-1"
-                style={{ fontFamily: "var(--font-mono)", fontSize: "14px", fontWeight: 600, color: "var(--accent-text)" }}
-              >
-                Learn about repository intake scope →
-              </Link>
-            </div>
-            <div className="col-7">
-            <ScrollReveal>
-              <WalkthroughStage step={1} />
-            </ScrollReveal>
-            </div>
-          </div>
-
-          {/* Step 2: Chess Row 2 (Visual Left 7, Text Right 5) */}
-          <div className="grid-12" style={{ alignItems: "center", marginBottom: "96px" }}>
-            <div className="col-7">
-            <ScrollReveal delayMs={80}>
-              <WalkthroughStage step={2} />
-            </ScrollReveal>
-            </div>
-            <div className="col-5">
-              <div
-                style={{
-                  fontSize: "64px",
-                  fontWeight: 800,
-                  fontFamily: "var(--font-mono)",
-                  lineHeight: "1",
-                  color: "transparent",
-                  WebkitTextStroke: "1.5px var(--line-strong)",
-                  marginBottom: "16px",
-                }}
-              >
-                02
-              </div>
-              <h3 className="section-h3" style={{ marginBottom: "12px" }}>
-                Multi-layer audit execution
-              </h3>
-              <p className="body-p" style={{ marginBottom: "20px" }}>
-                Static analysis maps all endpoints. Semantic logic review evaluates authorization predicates. Dynamic testing runs in an isolated gVisor container with zero outbound internet access to replay hypotheses.
-              </p>
-              <Link
-                href="/how-it-works#step-2"
-                style={{ fontFamily: "var(--font-mono)", fontSize: "14px", fontWeight: 600, color: "var(--accent-text)" }}
-              >
-                Explore our three analysis layers →
-              </Link>
-            </div>
-          </div>
-
-          {/* Step 3: Chess Row 3 (Text Left 5, Visual Right 7) */}
-          <div className="grid-12" style={{ alignItems: "center" }}>
-            <div className="col-5">
-              <div
-                style={{
-                  fontSize: "64px",
-                  fontWeight: 800,
-                  fontFamily: "var(--font-mono)",
-                  lineHeight: "1",
-                  color: "transparent",
-                  WebkitTextStroke: "1.5px var(--line-strong)",
-                  marginBottom: "16px",
-                }}
-              >
-                03
-              </div>
-              <h3 className="section-h3" style={{ marginBottom: "12px" }}>
-                Fix and export verified findings
-              </h3>
-              <p className="body-p" style={{ marginBottom: "20px" }}>
-                Every confirmed vulnerability comes with exact source code file and line citations, reproduction curl commands, and tested framework patches ready for review.
-              </p>
-              <Link
-                href="/how-it-works#step-3"
-                style={{ fontFamily: "var(--font-mono)", fontSize: "14px", fontWeight: 600, color: "var(--accent-text)" }}
-              >
-                Read about finding calibration and fixes →
-              </Link>
-            </div>
-            <div className="col-7">
-            <ScrollReveal delayMs={120}>
-              <WalkthroughStage step={3} />
-            </ScrollReveal>
-            </div>
-          </div>
+          <InteractiveHowItWorks />
         </Container>
       </section>
 
@@ -410,9 +305,16 @@ export default function HomePage() {
           </div>
 
           {/* Full Container Width Layer Diagram */}
-          <div style={{ marginBottom: "48px" }}>
+          <div style={{ marginBottom: "32px" }}>
             <ScrollReveal>
               <LayerDiagram />
+            </ScrollReveal>
+          </div>
+
+          {/* Interactive AST File Inspector */}
+          <div style={{ marginBottom: "48px" }}>
+            <ScrollReveal delayMs={60}>
+              <RepoScanVisualizer />
             </ScrollReveal>
           </div>
 
@@ -729,7 +631,7 @@ export default function HomePage() {
                     }}
                   />
                   <div style={{ fontFamily: "var(--font-mono)", fontSize: "12px", fontWeight: 600, color: "var(--accent-text)", textTransform: "uppercase" }}>
-                    PRODUCTION RELEASE // VERSION 1.0
+                    AVAILABLE NOW
                   </div>
                   <div style={{ fontSize: "18px", fontWeight: 600, color: "var(--text)", marginTop: "4px" }}>
                     Core Audit Engine
@@ -757,7 +659,7 @@ export default function HomePage() {
                     }}
                   />
                   <div style={{ fontFamily: "var(--font-mono)", fontSize: "12px", fontWeight: 600, color: "var(--muted)", textTransform: "uppercase" }}>
-                    ROADMAP // VERSION 2.0
+                    PLANNED IMPROVEMENTS
                   </div>
                   <div style={{ fontSize: "18px", fontWeight: 600, color: "var(--text)", marginTop: "4px" }}>
                     Continuous Verification

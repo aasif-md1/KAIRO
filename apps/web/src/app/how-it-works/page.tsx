@@ -14,7 +14,7 @@ export const metadata = {
 
 export default function HowItWorksPage() {
   return (
-    <div style={{ position: "relative" }}>
+    <div style={{ position: "relative", overflowX: "clip" }}>
       {/* 1. Header Band with Scan Timeline Strip */}
       <section
         style={{
@@ -143,7 +143,7 @@ export default function HowItWorksPage() {
                 <h2 className="section-h2" style={{ marginBottom: "24px" }}>
                   Connect repository with read-only scope
                 </h2>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px", alignItems: "start" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "32px", alignItems: "start" }}>
                   <div>
                     <p className="body-p" style={{ marginBottom: "16px" }}>
                       KAIRO integrates with GitHub via an OAuth installation that requests read-only archive access to repositories you explicitly authorize.
@@ -164,7 +164,7 @@ export default function HowItWorksPage() {
                 <h2 className="section-h2" style={{ marginBottom: "24px" }}>
                   Static AST route inventory & pattern detection
                 </h2>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px", alignItems: "start" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "32px", alignItems: "start" }}>
                   <div>
                     <p className="body-p" style={{ marginBottom: "16px" }}>
                       The static engine parses the repository Abstract Syntax Tree using Tree-sitter. It indexes all declared HTTP routes across Express, Next.js, FastAPI, and Flask.
@@ -200,7 +200,7 @@ export default function HowItWorksPage() {
                 <h2 className="section-h2" style={{ marginBottom: "24px" }}>
                   Semantic logic review
                 </h2>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px", alignItems: "start" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "32px", alignItems: "start" }}>
                   <div>
                     <p className="body-p" style={{ marginBottom: "16px" }}>
                       Static analysis can find missing middleware, but cannot tell if an IDOR check like `order.user_id === session.user_id` is present in business logic.
@@ -229,7 +229,7 @@ export default function HowItWorksPage() {
                 <h2 className="section-h2" style={{ marginBottom: "24px" }}>
                   Dynamic sandbox verification in gVisor
                 </h2>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px", alignItems: "start" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "32px", alignItems: "start" }}>
                   <div>
                     <p className="body-p" style={{ marginBottom: "16px" }}>
                       Hypotheses are tested inside an isolated container sandbox running on a hardened gVisor kernel.
@@ -250,7 +250,7 @@ export default function HowItWorksPage() {
                 <h2 className="section-h2" style={{ marginBottom: "24px" }}>
                   Evidence correlation & actionable reporting
                 </h2>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px", alignItems: "start" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "32px", alignItems: "start" }}>
                   <div>
                     <p className="body-p" style={{ marginBottom: "16px" }}>
                       Findings from all three layers merge into a unified report. Every finding includes confidence levels, exact code locations, and framework-specific patch guidance.
@@ -336,7 +336,7 @@ export default function HowItWorksPage() {
                 <h2 className="section-h2" style={{ marginBottom: "20px" }}>
                   Operational boundaries
                 </h2>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "24px" }}>
                   <div style={{ padding: "16px 0", borderTop: "1px solid var(--line)" }}>
                     <div style={{ fontWeight: 600, fontSize: "15px", marginBottom: "4px" }}>Offline Execution Only</div>
                     <p style={{ fontSize: "14px", color: "var(--text-2)", margin: 0, lineHeight: "1.6" }}>
@@ -370,7 +370,7 @@ export default function HowItWorksPage() {
                 <h2 className="section-h2" style={{ marginBottom: "20px" }}>
                   Glossary
                 </h2>
-                <dl style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px", margin: 0 }}>
+                <dl style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "24px", margin: 0 }}>
                   <div style={{ padding: "16px 0", borderTop: "1px solid var(--line)" }}>
                     <dt style={{ fontFamily: "var(--font-mono)", fontSize: "13px", fontWeight: 600, color: "var(--accent-text)", marginBottom: "4px" }}>
                       AST (Abstract Syntax Tree)

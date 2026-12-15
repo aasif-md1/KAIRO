@@ -116,7 +116,7 @@ export default function AboutPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
               gap: "32px",
             }}
           >
@@ -206,7 +206,7 @@ export default function AboutPage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(4, 1fr)",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
               gap: "24px",
               paddingBottom: "32px",
               borderBottom: "1px solid var(--line)",
@@ -262,7 +262,7 @@ export default function AboutPage() {
                 KAIRO was developed by independent engineering students as an applied computer science research initiative in automated software security testing and runtime verification.
               </p>
               <div style={{ fontSize: "13px", fontFamily: "var(--font-mono)", color: "var(--muted)" }}>
-                Status: Platform v1.0 Production Release deployed and hardened.
+                Status: Core audit capabilities deployed and active.
               </div>
             </div>
 
@@ -305,7 +305,7 @@ export default function AboutPage() {
             <div className="col-6">
               <div style={{ borderLeft: "2px solid var(--accent)", paddingLeft: "24px" }}>
                 <div style={{ fontFamily: "var(--font-mono)", fontSize: "12px", fontWeight: 600, color: "var(--accent-text)" }}>
-                  PRODUCTION RELEASE // VERSION 1.0
+                  AVAILABLE NOW
                 </div>
                 <h3 className="section-h3" style={{ margin: "6px 0 12px" }}>
                   Core Audit Engine
@@ -322,7 +322,7 @@ export default function AboutPage() {
             <div className="col-6">
               <div style={{ borderLeft: "2px solid var(--line)", paddingLeft: "24px" }}>
                 <div style={{ fontFamily: "var(--font-mono)", fontSize: "12px", fontWeight: 600, color: "var(--muted)" }}>
-                  ROADMAP // VERSION 2.0
+                  PLANNED IMPROVEMENTS
                 </div>
                 <h3 className="section-h3" style={{ margin: "6px 0 12px" }}>
                   Continuous Verification

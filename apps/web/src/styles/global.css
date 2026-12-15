@@ -304,10 +304,8 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Section Spacing: 128px desktop, 96px tablet, 64px phone */
 .section {
-  padding: 128px 0;
+  padding: 104px 0;
   position: relative;
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 600px;
 }
 
 @media (max-width: 1024px) {
@@ -442,18 +440,11 @@ main,
   position: relative;
 }
 
-/* Inset visual overlapping lower right cleanly within container (borders only, no shadows) */
+/* Inset visual cleanly docked without blocking interactive rows */
 .stage-inset-overlay {
-  position: absolute;
-  right: 0;
-  bottom: -24px;
-  width: 58%;
-  max-width: 440px;
-  border: 1px solid var(--line);
-  background-color: var(--surface);
-  border-radius: var(--radius-card);
-  box-shadow: none;
-  z-index: 5;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  background-color: var(--bg);
 }
 
 /* SVG 45-degree hatched line texture (pure SVG, zero gradients) */
@@ -488,6 +479,20 @@ main,
   display: none !important;
 }
 :root[data-theme="light"] .brand-light {
+  display: block !important;
+}
+
+/* Inverted surface overrides: dark surface always uses green logo, light surface always uses black logo */
+:root[data-theme="light"] .section-inverted .brand-dark {
+  display: block !important;
+}
+:root[data-theme="light"] .section-inverted .brand-light {
+  display: none !important;
+}
+:root[data-theme="dark"] .section-inverted .brand-dark {
+  display: none !important;
+}
+:root[data-theme="dark"] .section-inverted .brand-light {
   display: block !important;
 }
 
@@ -741,6 +746,17 @@ html {
 @media (max-width: 520px) {
   .hero-metrics-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.kairo-sticky-col {
+  position: static;
+}
+
+@media (min-width: 1024px) {
+  .kairo-sticky-col {
+    position: sticky;
+    top: 92px;
   }
 }
 
