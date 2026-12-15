@@ -6,7 +6,7 @@ import sys
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from kairo_api.database import Base
+from kairo_api.database import Base, build_async_engine_kwargs
 from kairo_api.models.scan import Scan
 from kairo_worker.config import worker_settings
 from kairo_worker.pipeline import run_scan_pipeline
@@ -18,11 +18,8 @@ logging.basicConfig(
 logger = logging.getLogger("kairo.worker")
 
 # Shared worker database engine
-engine = create_async_engine(
-    worker_settings.DATABASE_URL,
-    echo=False,
-    future=True,
-)
+_worker_db_url, _worker_engine_kwargs = build_async_engine_kwargs(worker_settings.DATABASE_URL)
+engine = create_async_engine(_worker_db_url, **_worker_engine_kwargs)
 AsyncSessionLocal = async_sessionmaker(
     bind=engine,
     class_=AsyncSession,

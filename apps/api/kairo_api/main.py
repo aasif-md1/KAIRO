@@ -43,16 +43,21 @@ app = FastAPI(
 )
 
 from fastapi.middleware.cors import CORSMiddleware
+from kairo_api.config import settings
+
+_allowed_origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+]
+if settings.APP_URL and settings.APP_URL not in _allowed_origins:
+    _allowed_origins.append(settings.APP_URL.rstrip("/"))
 
 # Register middlewares in correct onion order
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "http://localhost:8000",
-        "http://127.0.0.1:8000",
-    ],
+    allow_origins=_allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
