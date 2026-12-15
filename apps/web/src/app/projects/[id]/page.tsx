@@ -95,15 +95,24 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
   }
 
   return (
-    <div className="container" style={{ padding: "3rem 1.5rem" }}>
-      <div style={{ marginBottom: "1.5rem" }}>
-        <Link href="/projects" style={{ fontSize: "0.875rem", color: "var(--muted)", textDecoration: "none" }}>
+    <div className="container" style={{ padding: "2.5rem 1.5rem 4rem" }}>
+      <div
+        style={{
+          marginBottom: "1.75rem",
+          paddingBottom: "1.25rem",
+          borderBottom: "1px solid var(--line)",
+        }}
+      >
+        <Link href="/projects" style={{ fontSize: "0.8125rem", color: "var(--muted)", textDecoration: "none", display: "inline-block", marginBottom: "0.5rem" }}>
           ← Back to projects
         </Link>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: "0.5rem", gap: "1rem", flexWrap: "wrap" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "1rem", flexWrap: "wrap" }}>
           <div style={{ minWidth: 0 }}>
+            <div className="eyebrow" style={{ marginBottom: "0.3rem" }}>
+              Project Workspace
+            </div>
             <h1 style={{ fontSize: "1.75rem", marginBottom: "0.25rem", wordBreak: "break-word" }}>{project.name}</h1>
-            <p style={{ color: "var(--muted)", fontSize: "0.875rem", wordBreak: "break-word" }}>
+            <p style={{ color: "var(--muted)", fontSize: "0.8125rem", fontFamily: "var(--font-mono)", wordBreak: "break-word" }}>
               {project.repo_full_name || "ZIP archive"} · {project.default_branch}
             </p>
           </div>

@@ -171,10 +171,23 @@ export default function ScanReportPage({
 
   if (error || !report) {
     return (
-      <div className="container" style={{ padding: "3rem 1.5rem" }}>
-        <div className="card" style={{ padding: "1.5rem", borderColor: "var(--sev-critical)" }}>
-          <h2 style={{ color: "var(--sev-critical)", margin: "0 0 0.5rem 0" }}>Report Load Error</h2>
-          <p style={{ margin: 0 }}>{error || "Report could not be rendered."}</p>
+      <div className="container" style={{ padding: "3rem 1.5rem", maxWidth: "720px" }}>
+        <div className="card" style={{ padding: "2rem", borderColor: "var(--sev-critical)" }}>
+          <div className="eyebrow" style={{ color: "var(--sev-critical)", marginBottom: "0.35rem" }}>
+            Report Status
+          </div>
+          <h2 style={{ color: "var(--sev-critical)", margin: "0 0 0.5rem 0", fontSize: "1.25rem" }}>Report Load Error</h2>
+          <p style={{ margin: "0 0 1.25rem 0", color: "var(--muted)", fontSize: "0.9375rem" }}>
+            {error || "Report could not be rendered."}
+          </p>
+          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+            <Link href={`/scans/${scanId}`} className="btn btn-secondary" style={{ fontSize: "0.875rem" }}>
+              ← Back to scan
+            </Link>
+            <Link href="/projects" className="btn btn-primary" style={{ fontSize: "0.875rem" }}>
+              Go to Projects
+            </Link>
+          </div>
         </div>
       </div>
     );

@@ -154,12 +154,21 @@ export default function ProjectSettingsPage({ params }: { params: Promise<{ id: 
   }
 
   return (
-    <div className="container" style={{ padding: "3rem 1.5rem", maxWidth: "820px" }}>
-      <div style={{ marginBottom: "1.5rem" }}>
-        <Link href={`/projects/${projectId}`} style={{ fontSize: "0.875rem", color: "var(--muted)", textDecoration: "none" }}>
+    <div className="container" style={{ padding: "2.5rem 1.5rem 4rem", maxWidth: "860px" }}>
+      <div
+        style={{
+          marginBottom: "1.75rem",
+          paddingBottom: "1.25rem",
+          borderBottom: "1px solid var(--line)",
+        }}
+      >
+        <Link href={`/projects/${projectId}`} style={{ fontSize: "0.8125rem", color: "var(--muted)", textDecoration: "none", display: "inline-block", marginBottom: "0.5rem" }}>
           ← Back to project
         </Link>
-        <h1 style={{ fontSize: "1.75rem", marginTop: "0.5rem", marginBottom: "0.25rem" }}>Project Settings</h1>
+        <div className="eyebrow" style={{ marginBottom: "0.3rem" }}>
+          Project Configuration
+        </div>
+        <h1 style={{ fontSize: "1.75rem", marginBottom: "0.25rem" }}>Project Settings</h1>
         <p style={{ color: "var(--muted)", fontSize: "0.875rem" }}>
           Configure isolated dynamic sandbox execution, synthetic test accounts, and project lifecycle.
         </p>

@@ -405,6 +405,24 @@ h1, h2, h3, h4, h5, h6 {
   color: #F4F1EA !important;
 }
 
+.section-inverted .lifecycle-diagram-shell {
+  --lifecycle-bg: #161B22;
+  --lifecycle-card: #0D1117;
+  --lifecycle-border: #30363D;
+  --lifecycle-text: #F4F1EA;
+  --lifecycle-muted: #9BA3B4;
+  --lifecycle-accent: #4CC2A2;
+}
+
+:root[data-theme="dark"] .section-inverted .lifecycle-diagram-shell {
+  --lifecycle-bg: #EAE6DC;
+  --lifecycle-card: #FAF9F5;
+  --lifecycle-border: #D0D7DE;
+  --lifecycle-text: #0D1117;
+  --lifecycle-muted: #4A5568;
+  --lifecycle-accent: #0A5545;
+}
+
 /* Smooth Page Entry Animation */
 @keyframes pageFadeIn {
   from {

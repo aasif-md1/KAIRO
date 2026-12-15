@@ -42,9 +42,12 @@ export default function WelcomePage() {
   };
 
   return (
-    <div className="container" style={{ padding: "4rem 1.5rem", maxWidth: "600px" }}>
-      <div className="card" style={{ padding: "2.5rem" }}>
-        <h1 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>Welcome to KAIRO</h1>
+    <div className="container" style={{ padding: "3.5rem 1.5rem", maxWidth: "640px" }}>
+      <div className="card" style={{ padding: "2.5rem", border: "1px solid var(--line)" }}>
+        <div className="eyebrow" style={{ marginBottom: "0.5rem" }}>
+          Account Onboarding
+        </div>
+        <h1 style={{ fontSize: "1.625rem", marginBottom: "0.5rem" }}>Welcome to KAIRO</h1>
         <p style={{ color: "var(--muted)", fontSize: "0.875rem", marginBottom: "1.5rem" }}>
           Before proceeding, please review and accept our operating terms and privacy policy.
         </p>

@@ -126,12 +126,14 @@ export default function ScanProgressPage({
 
   if (error || !scan) {
     return (
-      <div className="container" style={{ padding: "4rem 1.5rem" }}>
-        <h1 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>Error Loading Scan</h1>
-        <p style={{ color: "var(--danger)", marginBottom: "1.5rem" }}>{error || "Scan not found."}</p>
-        <Link href="/projects" className="btn btn-secondary" style={{ fontSize: "0.875rem" }}>
-          &larr; Back to projects
-        </Link>
+      <div className="container" style={{ padding: "3rem 1.5rem", maxWidth: "720px" }}>
+        <div className="card" style={{ padding: "2rem", borderColor: "var(--sev-critical)" }}>
+          <h1 style={{ fontSize: "1.375rem", marginBottom: "0.5rem", color: "var(--sev-critical)" }}>Error Loading Scan</h1>
+          <p style={{ color: "var(--muted)", marginBottom: "1.5rem", fontSize: "0.9375rem" }}>{error || "Scan not found."}</p>
+          <Link href="/projects" className="btn btn-secondary" style={{ fontSize: "0.875rem" }}>
+            &larr; Back to projects
+          </Link>
+        </div>
       </div>
     );
   }

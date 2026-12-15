@@ -1,10 +1,59 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Container } from "./Container";
 import { BrandLogo } from "./BrandLogo";
 import { AppearanceControl } from "./AppearanceControl";
 
 export function Footer() {
+  const pathname = usePathname();
+  const isCompact =
+    pathname?.startsWith("/projects") ||
+    pathname?.startsWith("/scans") ||
+    pathname?.startsWith("/welcome") ||
+    pathname === "/sign-in";
+
+  if (isCompact) {
+    return (
+      <footer
+        role="contentinfo"
+        style={{
+          borderTop: "1px solid var(--line)",
+          backgroundColor: "var(--bg)",
+          marginTop: "auto",
+        }}
+      >
+        <Container
+          style={{
+            paddingTop: "18px",
+            paddingBottom: "18px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: "12px",
+            fontSize: "13px",
+            color: "var(--muted)",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "16px" }}>
+            <span>© 2026 KAIRO.</span>
+            <Link href="/privacy" style={{ color: "var(--muted)", textDecoration: "none" }}>Privacy</Link>
+            <Link href="/terms" style={{ color: "var(--muted)", textDecoration: "none" }}>Terms</Link>
+            <Link href="/security" style={{ color: "var(--muted)", textDecoration: "none" }}>Security</Link>
+            <Link href="/contact" style={{ color: "var(--muted)", textDecoration: "none" }}>Contact</Link>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px" }}>Theme</span>
+            <AppearanceControl id="footer-appearance-control" />
+          </div>
+        </Container>
+      </footer>
+    );
+  }
+
   return (
     <footer
       role="contentinfo"

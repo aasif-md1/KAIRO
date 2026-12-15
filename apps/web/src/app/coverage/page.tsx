@@ -316,16 +316,16 @@ export default function CoveragePage() {
       {/* 1. Header Section */}
       <section
         style={{
-          paddingTop: "64px",
-          paddingBottom: "48px",
+          paddingTop: "36px",
+          paddingBottom: "28px",
           borderBottom: "1px solid var(--line)",
           backgroundColor: "var(--surface)",
         }}
       >
         <Container>
-          <div style={{ maxWidth: "760px", marginBottom: "32px" }}>
+          <div style={{ maxWidth: "760px", marginBottom: "20px" }}>
             <span className="eyebrow">Flaw catalog</span>
-            <h1 className="hero-h1" style={{ fontSize: "clamp(36px, 4vw, 52px)", marginBottom: "16px" }}>
+            <h1 className="hero-h1" style={{ fontSize: "clamp(32px, 3.6vw, 44px)", marginBottom: "12px" }}>
               Vulnerability Coverage & Detection Catalog
             </h1>
             <p className="lead-p" style={{ margin: 0 }}>
@@ -337,9 +337,9 @@ export default function CoveragePage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              gap: "24px",
-              paddingTop: "24px",
+              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+              gap: "20px",
+              paddingTop: "20px",
               borderTop: "1px solid var(--line)",
             }}
           >
@@ -383,7 +383,7 @@ export default function CoveragePage() {
       </section>
 
       {/* 2. Master-Detail Explorer Section */}
-      <section className="section section-bg">
+      <section className="section-bg" style={{ padding: "40px 0 80px" }}>
         <Container>
           <div className="grid-12" style={{ alignItems: "start" }}>
             {/* Left 4 Columns (Sticky Master Navigation) */}

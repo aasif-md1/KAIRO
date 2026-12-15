@@ -123,13 +123,13 @@ export default function LicensesPage() {
   return (
     <div style={{ position: "relative" }}>
       {/* Header and Bill of Materials */}
-      <section style={{ paddingTop: "64px", paddingBottom: "32px", borderBottom: "1px solid var(--line)" }}>
+      <section style={{ paddingTop: "36px", paddingBottom: "24px", borderBottom: "1px solid var(--line)" }}>
         <Container>
           <div style={{ maxWidth: "840px" }}>
-            <div className="eyebrow" style={{ marginBottom: "12px" }}>
+            <div className="eyebrow" style={{ marginBottom: "8px" }}>
               Third-party components
             </div>
-            <h1 className="hero-h1" style={{ margin: "0 0 16px" }}>
+            <h1 className="hero-h1" style={{ margin: "0 0 12px", fontSize: "clamp(30px, 3.4vw, 42px)" }}>
               Software Bill of Materials
             </h1>
             <p className="lead-p" style={{ margin: 0 }}>
