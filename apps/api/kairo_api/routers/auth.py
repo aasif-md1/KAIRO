@@ -154,7 +154,7 @@ async def github_auth_callback(
         value=token_str,
         httponly=True,
         secure=settings.COOKIE_SECURE,
-        samesite="lax",
+        samesite="none" if settings.COOKIE_SECURE else "lax",
         max_age=settings.SESSION_MAX_AGE_SECONDS,
         path="/",
     )
