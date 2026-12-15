@@ -47,3 +47,5 @@ services:
         value: mock
       - key: MODEL_API_KEY
         sync: false
+      - key: EXTERNAL_WORKER
+        value: "true"

@@ -46,6 +46,9 @@ class Settings(BaseSettings):
     MODEL_API_KEY: str = ""
     MODEL_BASE_URL: str = ""
 
+    # Worker delegation
+    EXTERNAL_WORKER: bool = False
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

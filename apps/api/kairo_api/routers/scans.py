@@ -52,14 +52,15 @@ async def start_scan(
     scan_id = f"scn_{secrets.token_hex(12)}"
     layers = req.layers or ["static", "dynamic"]
 
+    external_worker = settings.EXTERNAL_WORKER
     scan = Scan(
         id=scan_id,
         project_id=project.id,
         user_id=current_user.id,
-        status="running",
+        status="queued" if external_worker else "running",
         commit_hash=req.commit_hash or "head",
         layers_requested_json=json.dumps(layers),
-        started_at=datetime.datetime.now(datetime.timezone.utc),
+        started_at=None if external_worker else datetime.datetime.now(datetime.timezone.utc),
     )
     db.add(scan)
 
@@ -72,12 +73,13 @@ async def start_scan(
     stages.extend(["merge", "report"])
 
     for s_name in stages:
+        is_first_running = (not external_worker) and (s_name == "prepare")
         stage = Stage(
             id=f"stg_{secrets.token_hex(12)}",
             scan_id=scan_id,
             name=s_name,
-            status="pending" if s_name != "prepare" else "running",
-            started_at=datetime.datetime.now(datetime.timezone.utc) if s_name == "prepare" else None,
+            status="running" if is_first_running else "pending",
+            started_at=datetime.datetime.now(datetime.timezone.utc) if is_first_running else None,
         )
         db.add(stage)
 
@@ -92,9 +94,10 @@ async def start_scan(
     db.add(audit)
     await db.commit()
 
-    # Enqueue pipeline execution in background worker
-    from kairo_worker.worker import run_scan_job
-    background_tasks.add_task(run_scan_job, scan_id)
+    # Enqueue pipeline execution in background worker unless delegated to external worker
+    if not external_worker:
+        from kairo_worker.worker import run_scan_job
+        background_tasks.add_task(run_scan_job, scan_id)
 
     return {
         "id": scan.id,
