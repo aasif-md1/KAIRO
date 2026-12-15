@@ -58,6 +58,7 @@ class PrepareStage(BaseStage):
         else:
             # Check if project is a GitHub repository to clone
             from kairo_api.models.project import Project
+            from kairo_api.models.user import User
             import subprocess
 
             stmt_proj = select(Project).where(Project.id == ctx.project_id)
@@ -66,8 +67,16 @@ class PrepareStage(BaseStage):
 
             cloned = False
             if project and project.repo_full_name:
+                stmt_user = select(User).where(User.id == ctx.user_id)
+                res_user = await db.execute(stmt_user)
+                owner_user = res_user.scalar_one_or_none()
+                gh_token = getattr(owner_user, "github_access_token", None) if owner_user else None
+
                 extracted_dir.mkdir(parents=True, exist_ok=True)
-                clone_url = f"https://github.com/{project.repo_full_name}.git"
+                if gh_token:
+                    clone_url = f"https://x-access-token:{gh_token}@github.com/{project.repo_full_name}.git"
+                else:
+                    clone_url = f"https://github.com/{project.repo_full_name}.git"
                 try:
                     subprocess.run(
                         ["git", "clone", "--depth", "1", clone_url, str(extracted_dir)],
@@ -78,7 +87,8 @@ class PrepareStage(BaseStage):
                     ctx.source_dir = extracted_dir
                     cloned = True
                 except Exception as e:
-                    ctx.warnings.append(f"Failed to clone GitHub repo {project.repo_full_name}: {e}")
+                    safe_err = str(e).replace(gh_token, "<REDACTED>") if gh_token else str(e)
+                    ctx.warnings.append(f"Failed to clone GitHub repo {project.repo_full_name}: {safe_err}")
 
             if not cloned:
                 # Fallback: create empty placeholder directory so engine runs safely

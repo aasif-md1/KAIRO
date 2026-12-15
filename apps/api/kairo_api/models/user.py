@@ -20,6 +20,7 @@ class User(Base):
     name: Mapped[Optional[str]] = mapped_column(String(200), nullable=True)
     email: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     avatar_url: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
+    github_access_token: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
     # Terms acceptance (LR-4)
     terms_accepted_at: Mapped[Optional[datetime.datetime]] = mapped_column(DateTime(timezone=True), nullable=True)

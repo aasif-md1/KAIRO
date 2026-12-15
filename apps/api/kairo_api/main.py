@@ -26,9 +26,20 @@ from kairo_api.services.security_middleware import (
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Initialize DB tables for development/testing
+    # Initialize DB tables and apply lightweight additive columns for existing DBs
+    from sqlalchemy import text
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+        dialect = conn.dialect.name
+        if dialect == "postgresql":
+            await conn.execute(
+                text("ALTER TABLE users ADD COLUMN IF NOT EXISTS github_access_token TEXT")
+            )
+        elif dialect == "sqlite":
+            cols = await conn.execute(text("PRAGMA table_info(users)"))
+            col_names = {row[1] for row in cols.fetchall()}
+            if "github_access_token" not in col_names:
+                await conn.execute(text("ALTER TABLE users ADD COLUMN github_access_token TEXT"))
     yield
 
 

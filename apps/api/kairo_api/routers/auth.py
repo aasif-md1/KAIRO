@@ -37,7 +37,7 @@ async def github_auth_start(state: Optional[str] = None):
         f"{settings.GITHUB_OAUTH_URL}?"
         f"client_id={settings.GITHUB_CLIENT_ID}&"
         f"redirect_uri={redirect_uri}&"
-        f"scope=read:user,user:email&"
+        f"scope=read:user,user:email,repo&"
         f"state={auth_state}"
     )
     return RedirectResponse(url=target)
@@ -109,6 +109,7 @@ async def github_auth_callback(
             name=name,
             email=email,
             avatar_url=avatar_url,
+            github_access_token=access_token,
         )
         db.add(user)
         await db.flush()
@@ -129,6 +130,7 @@ async def github_auth_callback(
         user.name = name
         user.email = email
         user.avatar_url = avatar_url
+        user.github_access_token = access_token
 
     # 4. Create session record
     token_str = secrets.token_urlsafe(48)

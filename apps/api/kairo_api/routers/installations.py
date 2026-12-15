@@ -33,14 +33,64 @@ async def list_installations(
     ]
 
 
+@router.get("/github/repos")
+async def list_user_github_repos(
+    current_user: Annotated[User, Depends(get_current_user)],
+):
+    """List repositories accessible to the signed-in GitHub user (public + private)."""
+    token = getattr(current_user, "github_access_token", None)
+    if not token:
+        return {"connected": False, "repos": []}
+
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+    }
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        res = await client.get(
+            f"{settings.GITHUB_API_URL}/user/repos",
+            params={
+                "per_page": 100,
+                "sort": "updated",
+                "affiliation": "owner,collaborator,organization_member",
+            },
+            headers=headers,
+        )
+        if res.status_code == 401:
+            return {"connected": False, "repos": []}
+        if res.status_code != 200:
+            return {"connected": True, "repos": [], "error": f"GitHub API returned {res.status_code}"}
+
+        repos = res.json()
+        return {
+            "connected": True,
+            "repos": [
+                {
+                    "id": r["id"],
+                    "name": r["name"],
+                    "full_name": r["full_name"],
+                    "private": bool(r.get("private", False)),
+                    "default_branch": r.get("default_branch", "main"),
+                    "updated_at": r.get("updated_at"),
+                }
+                for r in repos
+            ],
+        }
+
+
 @router.get("/{installation_id}/repositories")
 async def list_installation_repos(
     installation_id: str,
     current_user: Annotated[User, Depends(get_current_user)],
 ):
     """List repositories accessible via installation (calls GitHub API)."""
-    async with httpx.AsyncClient() as client:
-        res = await client.get(f"{settings.GITHUB_API_URL}/user/repos")
+    headers = {"Accept": "application/vnd.github+json"}
+    token = getattr(current_user, "github_access_token", None)
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        res = await client.get(f"{settings.GITHUB_API_URL}/user/repos", headers=headers)
         if res.status_code == 200:
             repos = res.json()
             return [
