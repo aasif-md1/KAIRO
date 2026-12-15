@@ -52,7 +52,7 @@ async def list_user_github_repos(
             params={
                 "per_page": 100,
                 "sort": "updated",
-                "affiliation": "owner,collaborator,organization_member",
+                "affiliation": "owner",
             },
             headers=headers,
         )
@@ -62,6 +62,11 @@ async def list_user_github_repos(
             return {"connected": True, "repos": [], "error": f"GitHub API returned {res.status_code}"}
 
         repos = res.json()
+        owner_login = (current_user.login or "").lower()
+        owned_repos = [
+            r for r in repos
+            if not owner_login or r.get("owner", {}).get("login", "").lower() == owner_login
+        ]
         return {
             "connected": True,
             "repos": [
@@ -73,7 +78,7 @@ async def list_user_github_repos(
                     "default_branch": r.get("default_branch", "main"),
                     "updated_at": r.get("updated_at"),
                 }
-                for r in repos
+                for r in owned_repos
             ],
         }
 
