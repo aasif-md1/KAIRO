@@ -4,6 +4,7 @@ import { Container } from "@/components/Container";
 import { WindowFrame } from "@/components/WindowFrame";
 import { WalkthroughStage } from "@/components/stages/WalkthroughStage";
 import { LayerDiagram } from "@/components/stages/LayerDiagram";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 export const metadata = {
   title: "How It Works: KAIRO Access-Control Audit Walkthrough",
@@ -37,6 +38,7 @@ export default function HowItWorksPage() {
 
             {/* Scan Timeline Graphic (Horizontal Strip) */}
             <div className="col-5">
+              <ScrollReveal>
               <div
                 style={{
                   backgroundColor: "var(--sunken)",
@@ -75,6 +77,7 @@ export default function HowItWorksPage() {
                   </div>
                 </div>
               </div>
+              </ScrollReveal>
             </div>
           </div>
         </Container>

@@ -9,7 +9,7 @@ export function WalkthroughStage({ step }: WalkthroughStageProps) {
   if (step === 1) {
     // Step 1: Connect Repository
     return (
-      <div style={{ position: "relative", width: "100%", minWidth: "560px" }} aria-hidden="true">
+      <div style={{ position: "relative", width: "100%", maxWidth: "100%" }} aria-hidden="true">
         <WindowFrame path="app.kairo.dev/connect">
           <div style={{ padding: "20px 24px", backgroundColor: "var(--surface)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
@@ -124,7 +124,7 @@ export function WalkthroughStage({ step }: WalkthroughStageProps) {
   if (step === 2) {
     // Step 2: Three Analysis Stages
     return (
-      <div style={{ position: "relative", width: "100%", minWidth: "560px" }} aria-hidden="true">
+      <div style={{ position: "relative", width: "100%", maxWidth: "100%" }} aria-hidden="true">
         <WindowFrame path="app.kairo.dev/scans/scn_98b2c4/progress">
           <div style={{ padding: "20px 24px", backgroundColor: "var(--surface)" }}>
             <div style={{ fontSize: "14px", fontWeight: 600, color: "var(--text)", marginBottom: "16px" }}>
@@ -237,7 +237,7 @@ export function WalkthroughStage({ step }: WalkthroughStageProps) {
 
   // Step 3: Calibrated Findings Report
   return (
-    <div style={{ position: "relative", width: "100%", minWidth: "560px" }} aria-hidden="true">
+    <div style={{ position: "relative", width: "100%", maxWidth: "100%" }} aria-hidden="true">
       <WindowFrame path="app.kairo.dev/scans/scn_98b2c4/findings/KR-V01">
         <div style={{ padding: "20px 24px", backgroundColor: "var(--surface)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "16px" }}>

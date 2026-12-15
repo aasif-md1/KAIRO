@@ -46,7 +46,7 @@ function SignInContent({ error }: { error?: string }) {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
             gap: "32px",
             alignItems: "stretch",
           }}

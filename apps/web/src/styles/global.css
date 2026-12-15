@@ -653,3 +653,94 @@ main,
   }
 }
 
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hero Coordinated Entrance */
+@keyframes kairo-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter-1 { animation: kairo-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-enter-2 { animation: kairo-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 60ms both; }
+.hero-enter-3 { animation: kairo-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+.hero-enter-4 { animation: kairo-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
+.hero-enter-5 { animation: kairo-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 220ms both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter-1, .hero-enter-2, .hero-enter-3, .hero-enter-4, .hero-enter-5 {
+    animation: none;
+  }
+}
+
+/* Technical SVG & Pipeline Animations */
+@keyframes kairo-beam-flow {
+  0% { stroke-dashoffset: 32; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.kairo-beam-path {
+  stroke-dasharray: 6 10;
+  animation: kairo-beam-flow 1.4s linear infinite;
+}
+
+@keyframes kairo-scan-sweep {
+  0% { transform: translateY(-100%); opacity: 0; }
+  20% { opacity: 0.7; }
+  80% { opacity: 0.7; }
+  100% { transform: translateY(400%); opacity: 0; }
+}
+
+.kairo-scan-line {
+  animation: kairo-scan-sweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kairo-beam-path,
+  .kairo-scan-line {
+    animation: none;
+  }
+}
+
+/* Responsive Grids for Diagrams & Hero */
+.layer-lanes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.hero-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 840px) {
+  .layer-lanes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+

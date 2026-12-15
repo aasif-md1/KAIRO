@@ -1,9 +1,111 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import { WindowFrame } from "../WindowFrame";
 
+interface SampleFinding {
+  id: string;
+  title: string;
+  location: string;
+  confidenceLabel: string;
+  confidenceConfirmed: boolean;
+  severityLabel: string;
+  severityClass: string;
+  filePath: string;
+  snippet: string;
+  replayTitle: string;
+  requestLabel: string;
+  requestValue: string;
+  responseLabel: string;
+  responseValue: string;
+}
+
+const SAMPLE_FINDINGS: SampleFinding[] = [
+  {
+    id: "KR-V01",
+    title: "State-changing route without authentication",
+    location: "POST /api/orders routes/orders.js:42",
+    confidenceLabel: "Confirmed by test",
+    confidenceConfirmed: true,
+    severityLabel: "▲ HIGH",
+    severityClass: "badge-high",
+    filePath: "routes/orders.js:42",
+    snippet: `router.post('/orders', async (req, res) => {
+  // Missing requireAuth middleware
+  const order = await db.orders.create(req.body);
+  return res.json(order);
+});`,
+    replayTitle: "Sandbox Replay Execution",
+    requestLabel: "REQUEST (No Auth)",
+    requestValue: "POST /api/orders",
+    responseLabel: "RESPONSE 200 OK",
+    responseValue: '{"order_id": 9812}',
+  },
+  {
+    id: "KR-V05",
+    title: "Hardcoded Stripe secret key in repository file",
+    location: "config/payment.js:14",
+    confidenceLabel: "Confirmed",
+    confidenceConfirmed: true,
+    severityLabel: "◆ CRITICAL",
+    severityClass: "badge-critical",
+    filePath: "config/payment.js:14",
+    snippet: `export const stripeConfig = {
+  // Secret literal committed to source
+  secretKey: "<REDACTED_SECRET_KEY>",
+  webhookTolerance: 300,
+};`,
+    replayTitle: "Static Entropy & Rule Match",
+    requestLabel: "AST RULE",
+    requestValue: "high_entropy_literal",
+    responseLabel: "EXPOSURE RISK",
+    responseValue: "Secret in repo",
+  },
+  {
+    id: "KR-V08",
+    title: "SQL injection via unescaped string concatenation",
+    location: "GET /api/products/search services/db.js:88",
+    confidenceLabel: "Likely",
+    confidenceConfirmed: false,
+    severityLabel: "◆ CRITICAL",
+    severityClass: "badge-critical",
+    filePath: "services/db.js:88",
+    snippet: `const q = req.query.q;
+const sql = \`SELECT * FROM products WHERE name LIKE '%\${q}%'\`;
+return db.query(sql); // Unparameterized`,
+    replayTitle: "Sandbox Error-Leak Probe",
+    requestLabel: "PROBE (q=' OR 1=1)",
+    requestValue: "GET /api/products/search",
+    responseLabel: "SQL ERROR 500",
+    responseValue: "syntax error near '''",
+  },
+  {
+    id: "KR-V10",
+    title: "Permissive CORS wildcard with credentials allowed",
+    location: "ALL /api/* server.js:29",
+    confidenceLabel: "Confirmed",
+    confidenceConfirmed: true,
+    severityLabel: "● MEDIUM",
+    severityClass: "badge-medium",
+    filePath: "server.js:29",
+    snippet: `app.use(cors({
+  origin: true,        // Reflects arbitrary Origin
+  credentials: true,   // Allows session cookies
+}));`,
+    replayTitle: "CORS Origin Reflection Probe",
+    requestLabel: "ORIGIN HEADER",
+    requestValue: "https://untrusted.test",
+    responseLabel: "ALLOW-ORIGIN",
+    responseValue: "Reflected + Creds",
+  },
+];
+
 export function HeroStage() {
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  const active = SAMPLE_FINDINGS[selectedIdx];
+
   return (
-    <div className="hero-stage-container" aria-hidden="true">
+    <div className="hero-stage-container">
       <div className="hero-stage-bleed" style={{ position: "relative" }}>
         {/* Main Report Window */}
         <WindowFrame
@@ -22,13 +124,15 @@ export function HeroStage() {
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
+                flexWrap: "wrap",
+                gap: "12px",
                 borderBottom: "1px solid var(--line)",
                 paddingBottom: "14px",
                 marginBottom: "16px",
               }}
             >
               <div>
-                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                   <span style={{ fontSize: "15px", fontWeight: 600, color: "var(--text)" }}>
                     acme-storefront-api
                   </span>
@@ -40,7 +144,7 @@ export function HeroStage() {
                   Audit completed in 42s with 3 analysis layers
                 </div>
               </div>
-              <div style={{ display: "flex", gap: "8px" }}>
+              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                 <span
                   style={{
                     fontSize: "12px",
@@ -72,14 +176,7 @@ export function HeroStage() {
             </div>
 
             {/* Metric Overview Counters */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(4, 1fr)",
-                gap: "12px",
-                marginBottom: "18px",
-              }}
-            >
+            <div className="hero-metrics-grid">
               <div
                 style={{
                   padding: "10px 14px",
@@ -145,193 +242,73 @@ export function HeroStage() {
               </div>
             </div>
 
-            {/* Findings List (4 Real Flaws) */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "8px", paddingBottom: "32px" }}>
-              {/* Finding 1 */}
-              <div
-                style={{
-                  padding: "10px 14px",
-                  backgroundColor: "var(--sunken)",
-                  border: "1px solid var(--accent)",
-                  borderRadius: "var(--radius-control)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                }}
-              >
-                <div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--accent-text)", fontWeight: 600 }}>
-                      KR-V01
-                    </span>
-                    <span style={{ fontSize: "13px", fontWeight: 600, color: "var(--text)" }}>
-                      State-changing route without authentication
-                    </span>
-                  </div>
-                  <div style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--muted)", marginTop: "2px" }}>
-                    POST /api/orders routes/orders.js:42
-                  </div>
-                </div>
-                <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
-                  <span
+            {/* Interactive Findings List */}
+            <div role="listbox" aria-label="Sample audit findings" style={{ display: "flex", flexDirection: "column", gap: "8px", paddingBottom: "32px" }}>
+              {SAMPLE_FINDINGS.map((f, idx) => {
+                const isSelected = idx === selectedIdx;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    onClick={() => setSelectedIdx(idx)}
                     style={{
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "11px",
-                      padding: "2px 6px",
-                      backgroundColor: "var(--accent-tint)",
-                      color: "var(--accent-text)",
-                      border: "1px solid var(--accent)",
-                      borderRadius: "var(--radius-label)",
+                      width: "100%",
+                      padding: "10px 14px",
+                      backgroundColor: isSelected ? "var(--sunken)" : "var(--surface)",
+                      border: isSelected ? "1px solid var(--accent)" : "1px solid var(--line)",
+                      borderRadius: "var(--radius-control)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      flexWrap: "wrap",
+                      gap: "8px",
+                      cursor: "pointer",
+                      textAlign: "left",
+                      transition: "border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease)",
                     }}
                   >
-                    Confirmed by test
-                  </span>
-                  <span className="badge-severity badge-high">
-                    ▲ HIGH
-                  </span>
-                </div>
-              </div>
-
-              {/* Finding 2 */}
-              <div
-                style={{
-                  padding: "10px 14px",
-                  backgroundColor: "var(--surface)",
-                  border: "1px solid var(--line)",
-                  borderRadius: "var(--radius-control)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                }}
-              >
-                <div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--accent-text)", fontWeight: 600 }}>
-                      KR-V05
-                    </span>
-                    <span style={{ fontSize: "13px", fontWeight: 600, color: "var(--text)" }}>
-                      Hardcoded Stripe secret key in repository file
-                    </span>
-                  </div>
-                  <div style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--muted)", marginTop: "2px" }}>
-                    config/payment.js:14
-                  </div>
-                </div>
-                <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
-                  <span
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "11px",
-                      padding: "2px 6px",
-                      backgroundColor: "var(--sunken)",
-                      color: "var(--text-2)",
-                      border: "1px solid var(--line)",
-                      borderRadius: "var(--radius-label)",
-                    }}
-                  >
-                    Confirmed
-                  </span>
-                  <span className="badge-severity badge-critical">
-                    ◆ CRITICAL
-                  </span>
-                </div>
-              </div>
-
-              {/* Finding 3 */}
-              <div
-                style={{
-                  padding: "10px 14px",
-                  backgroundColor: "var(--surface)",
-                  border: "1px solid var(--line)",
-                  borderRadius: "var(--radius-control)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                }}
-              >
-                <div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--accent-text)", fontWeight: 600 }}>
-                      KR-V08
-                    </span>
-                    <span style={{ fontSize: "13px", fontWeight: 600, color: "var(--text)" }}>
-                      SQL injection via unescaped string concatenation
-                    </span>
-                  </div>
-                  <div style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--muted)", marginTop: "2px" }}>
-                    GET /api/products/search services/db.js:88
-                  </div>
-                </div>
-                <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
-                  <span
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "11px",
-                      padding: "2px 6px",
-                      backgroundColor: "var(--sunken)",
-                      color: "var(--text-2)",
-                      border: "1px solid var(--line)",
-                      borderRadius: "var(--radius-label)",
-                    }}
-                  >
-                    Likely
-                  </span>
-                  <span className="badge-severity badge-critical">
-                    ◆ CRITICAL
-                  </span>
-                </div>
-              </div>
-
-              {/* Finding 4 */}
-              <div
-                style={{
-                  padding: "10px 14px",
-                  backgroundColor: "var(--surface)",
-                  border: "1px solid var(--line)",
-                  borderRadius: "var(--radius-control)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                }}
-              >
-                <div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--accent-text)", fontWeight: 600 }}>
-                      KR-V10
-                    </span>
-                    <span style={{ fontSize: "13px", fontWeight: 600, color: "var(--text)" }}>
-                      Permissive CORS wildcard with credentials allowed
-                    </span>
-                  </div>
-                  <div style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--muted)", marginTop: "2px" }}>
-                    ALL /api/* server.js:29
-                  </div>
-                </div>
-                <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
-                  <span
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "11px",
-                      padding: "2px 6px",
-                      backgroundColor: "var(--sunken)",
-                      color: "var(--text-2)",
-                      border: "1px solid var(--line)",
-                      borderRadius: "var(--radius-label)",
-                    }}
-                  >
-                    Confirmed
-                  </span>
-                  <span className="badge-severity badge-medium">
-                    ● MEDIUM
-                  </span>
-                </div>
-              </div>
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                        <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--accent-text)", fontWeight: 600 }}>
+                          {f.id}
+                        </span>
+                        <span style={{ fontSize: "13px", fontWeight: 600, color: "var(--text)" }}>
+                          {f.title}
+                        </span>
+                      </div>
+                      <div style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--muted)", marginTop: "2px", wordBreak: "break-word" }}>
+                        {f.location}
+                      </div>
+                    </div>
+                    <div style={{ display: "flex", gap: "6px", alignItems: "center", flexShrink: 0 }}>
+                      <span
+                        style={{
+                          fontFamily: "var(--font-mono)",
+                          fontSize: "11px",
+                          padding: "2px 6px",
+                          backgroundColor: f.confidenceConfirmed ? "var(--accent-tint)" : "var(--sunken)",
+                          color: f.confidenceConfirmed ? "var(--accent-text)" : "var(--text-2)",
+                          border: f.confidenceConfirmed ? "1px solid var(--accent)" : "1px solid var(--line)",
+                          borderRadius: "var(--radius-label)",
+                        }}
+                      >
+                        {f.confidenceLabel}
+                      </span>
+                      <span className={`badge-severity ${f.severityClass}`}>
+                        {f.severityLabel}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </WindowFrame>
 
-        {/* Overlapping Inset Detail Card (55% width, borders only, no shadows) */}
-        <div className="stage-inset-overlay">
+        {/* Overlapping Inset Detail Card */}
+        <div className="stage-inset-overlay" style={{ overflow: "hidden" }}>
           <div
             style={{
               padding: "6px 12px",
@@ -345,39 +322,49 @@ export function HeroStage() {
               color: "var(--text-2)",
             }}
           >
-            <span>EVIDENCE // KR-V01</span>
-            <span style={{ color: "var(--accent-text)", fontWeight: 600 }}>CONFIRMED TEST</span>
+            <span>EVIDENCE // {active.id}</span>
+            <span style={{ color: "var(--accent-text)", fontWeight: 600 }}>
+              {active.confidenceConfirmed ? "CONFIRMED TEST" : "STATIC + LOGIC"}
+            </span>
           </div>
 
-          <div style={{ padding: "12px 14px" }}>
-            {/* Cited code snippet */}
+          <div style={{ padding: "12px 14px", position: "relative" }}>
             <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--muted)", marginBottom: "4px" }}>
-              routes/orders.js:42
+              {active.filePath}
             </div>
-            <pre
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "11px",
-                lineHeight: "1.45",
-                backgroundColor: "var(--sunken)",
-                padding: "8px 10px",
-                border: "1px solid var(--line)",
-                borderRadius: "var(--radius-control)",
-                color: "var(--text)",
-                marginBottom: "10px",
-                overflowX: "auto",
-              }}
-            >
-              <code>{`router.post('/orders', async (req, res) => {
-  // Missing requireAuth middleware
-  const order = await db.orders.create(req.body);
-  return res.json(order);
-});`}</code>
-            </pre>
+            <div style={{ position: "relative", overflow: "hidden", borderRadius: "var(--radius-control)", marginBottom: "10px" }}>
+              <div
+                aria-hidden="true"
+                className="kairo-scan-line"
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  right: 0,
+                  height: "18px",
+                  background: "linear-gradient(180deg, transparent, var(--accent-tint), transparent)",
+                  pointerEvents: "none",
+                }}
+              />
+              <pre
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "11px",
+                  lineHeight: "1.45",
+                  backgroundColor: "var(--sunken)",
+                  padding: "8px 10px",
+                  border: "1px solid var(--line)",
+                  borderRadius: "var(--radius-control)",
+                  color: "var(--text)",
+                  margin: 0,
+                  overflowX: "auto",
+                }}
+              >
+                <code>{active.snippet}</code>
+              </pre>
+            </div>
 
-            {/* Replay Test Execution */}
             <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--muted)", marginBottom: "4px" }}>
-              Sandbox Replay Execution
+              {active.replayTitle}
             </div>
             <div
               style={{
@@ -396,8 +383,8 @@ export function HeroStage() {
                   borderRadius: "var(--radius-control)",
                 }}
               >
-                <div style={{ color: "var(--muted)" }}>REQUEST (No Auth)</div>
-                <div style={{ color: "var(--text)", marginTop: "2px" }}>POST /api/orders</div>
+                <div style={{ color: "var(--muted)" }}>{active.requestLabel}</div>
+                <div style={{ color: "var(--text)", marginTop: "2px" }}>{active.requestValue}</div>
               </div>
               <div
                 style={{
@@ -408,8 +395,8 @@ export function HeroStage() {
                   borderRadius: "var(--radius-control)",
                 }}
               >
-                <div style={{ color: "var(--sev-critical)", fontWeight: 600 }}>RESPONSE 200 OK</div>
-                <div style={{ color: "var(--text)", marginTop: "2px" }}>{`{"order_id": 9812}`}</div>
+                <div style={{ color: "var(--sev-critical)", fontWeight: 600 }}>{active.responseLabel}</div>
+                <div style={{ color: "var(--text)", marginTop: "2px" }}>{active.responseValue}</div>
               </div>
             </div>
           </div>
@@ -417,7 +404,7 @@ export function HeroStage() {
       </div>
 
       <div style={{ marginTop: "32px", fontSize: "13px", color: "var(--muted)", textAlign: "right" }}>
-        Caption: Sample data from synthetic test harness
+        Click any finding above to inspect sample evidence · Synthetic test harness data
       </div>
     </div>
   );

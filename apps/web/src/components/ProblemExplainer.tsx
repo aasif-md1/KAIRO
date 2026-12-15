@@ -1,9 +1,25 @@
 "use client";
 
 import React, { useState } from "react";
+import { Check, Copy } from "lucide-react";
 
 export function ProblemExplainer() {
   const [hasCheck, setHasCheck] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const codeText = hasCheck
+    ? `// Route handler\napp.get('/invoices/:id', auth, async (req, res) => {\n  const invId = req.params.id;\n  // Verified ownership check\n  const inv = await db.invoices.findFirst({\n    where: { id: invId, tenantId: req.user.tenantId }\n  });\n  if (!inv) return res.status(404).send();\n  res.json(inv);\n});`
+    : `// Route handler\napp.get('/invoices/:id', auth, async (req, res) => {\n  const invId = req.params.id;\n  // Missing tenant ownership check\n  const inv = await db.invoices.findFirst({\n    where: { id: invId }\n  });\n  res.json(inv);\n});`;
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(codeText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   return (
     <div
@@ -76,11 +92,55 @@ export function ProblemExplainer() {
         {hasCheck ? "Showing code with ownership check. Request refused with 404 Not Found." : "Showing code without ownership check. Data exposed to unauthorized user."}
       </div>
 
+      {/* Synchronized Request Execution Trace */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "8px",
+          flexWrap: "wrap",
+          padding: "10px 12px",
+          backgroundColor: "var(--sunken)",
+          border: "1px solid var(--line)",
+          borderRadius: "var(--radius-control)",
+          fontFamily: "var(--font-mono)",
+          fontSize: "11px",
+        }}
+      >
+        <span style={{ color: "var(--text)", fontWeight: 600 }}>User B</span>
+        <span style={{ color: "var(--muted)" }}>&rarr;</span>
+        <span style={{ padding: "2px 6px", backgroundColor: "var(--surface)", border: "1px solid var(--line)", borderRadius: "var(--radius-label)", color: "var(--text-2)" }}>
+          auth() valid
+        </span>
+        <span style={{ color: "var(--muted)" }}>&rarr;</span>
+        <span
+          style={{
+            padding: "2px 6px",
+            backgroundColor: hasCheck ? "var(--status-fixed-bg)" : "var(--sev-critical-bg)",
+            border: `1px solid ${hasCheck ? "var(--accent)" : "var(--sev-critical)"}`,
+            borderRadius: "var(--radius-label)",
+            color: hasCheck ? "var(--status-fixed)" : "var(--sev-critical)",
+            fontWeight: 600,
+          }}
+        >
+          {hasCheck ? "tenantId === req.user.tenantId" : "No tenantId filter"}
+        </span>
+        <span style={{ color: "var(--muted)" }}>&rarr;</span>
+        <span
+          style={{
+            color: hasCheck ? "var(--status-fixed)" : "var(--sev-critical)",
+            fontWeight: 600,
+          }}
+        >
+          {hasCheck ? "404 Not Found (Blocked)" : "200 OK (User A Data Exposed)"}
+        </span>
+      </div>
+
       {/* Split Code and Outcome */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
           gap: "16px",
         }}
       >
@@ -99,6 +159,9 @@ export function ProblemExplainer() {
         >
           <div
             style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
               color: "var(--muted)",
               fontSize: "11px",
               marginBottom: "8px",
@@ -106,7 +169,28 @@ export function ProblemExplainer() {
               borderBottom: "1px solid var(--line)",
             }}
           >
-            routes/invoices.js
+            <span>routes/invoices.js</span>
+            <button
+              type="button"
+              onClick={handleCopy}
+              aria-label="Copy example code"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "4px",
+                padding: "2px 6px",
+                fontSize: "11px",
+                fontFamily: "var(--font-mono)",
+                backgroundColor: "var(--surface)",
+                border: "1px solid var(--line)",
+                borderRadius: "var(--radius-label)",
+                color: copied ? "var(--accent-text)" : "var(--text-2)",
+                cursor: "pointer",
+              }}
+            >
+              {copied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
+              <span>{copied ? "Copied" : "Copy"}</span>
+            </button>
           </div>
           <pre style={{ margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word", color: "var(--text)" }}>
             <code>

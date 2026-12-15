@@ -31,17 +31,18 @@ export default function HomePage() {
           <div className="grid-12" style={{ alignItems: "center" }}>
             {/* Left 5 Columns */}
             <div className="col-5">
-              <span className="eyebrow">Platform v1.0 Production Hardened</span>
+              <span className="eyebrow hero-enter-1">Platform v1.0 Production Hardened</span>
 
-              <h1 className="hero-h1">
+              <h1 className="hero-h1 hero-enter-2">
                 Find access-control flaws in AI-built apps before you launch.
               </h1>
 
-              <p className="lead-p">
+              <p className="lead-p hero-enter-3">
                 KAIRO reads your code, reviews the logic that decides who can see what, and tests a running copy in an isolated sandbox. Every finding comes with evidence, a fix and a re-check.
               </p>
 
               <div
+                className="hero-enter-4"
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -98,7 +99,7 @@ export default function HomePage() {
             </div>
 
             {/* Right 7 Columns (Bleeding) */}
-            <div className="col-7">
+            <div className="col-7 hero-enter-5">
               <HeroStage />
             </div>
           </div>
