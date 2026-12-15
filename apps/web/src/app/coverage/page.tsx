@@ -541,12 +541,12 @@ export default function CoveragePage() {
 
                 {/* Vulnerable vs Fixed Code Toggle */}
                 <div style={{ marginBottom: "32px" }}>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
                     <div style={{ fontSize: "14px", fontWeight: 600, color: "var(--text)" }}>
                       Code Demonstration
                     </div>
 
-                    <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+                    <div style={{ display: "flex", gap: "6px" }}>
                       <button
                         type="button"
                         onClick={() => setCodeMode("vulnerable")}

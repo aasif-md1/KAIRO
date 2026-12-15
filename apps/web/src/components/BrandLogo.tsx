@@ -28,18 +28,18 @@ export function BrandLogo({ variant = "navbar", height, width, showText = true, 
     return (
       <div className={className} style={{ display: "inline-block" }}>
         <img
-          src="/footer-logo-dark-cut.png"
+          src="/footer-logo-dark-transparent.png"
           alt="KAIRO"
           className="brand-dark"
-          width={footerHeight}
+          width={footerHeight * 1.5}
           height={footerHeight}
           style={{ height: `${footerHeight}px`, width: "auto" }}
         />
         <img
-          src="/footer-logo-light-cut.png"
+          src="/footer-logo-light-transparent.png"
           alt="KAIRO"
           className="brand-light"
-          width={footerHeight}
+          width={footerHeight * 1.5}
           height={footerHeight}
           style={{ height: `${footerHeight}px`, width: "auto" }}
         />
@@ -52,18 +52,18 @@ export function BrandLogo({ variant = "navbar", height, width, showText = true, 
   return (
     <div className={className} style={{ display: "inline-flex", alignItems: "center" }}>
       <img
-        src="/navbar-logo-dark-cut.png"
+        src="/navbar-logo-dark-transparent.png"
         alt="KAIRO"
         className="brand-dark"
-        width={Math.round(navHeight * 3.31)}
+        width={navHeight * 3.5}
         height={navHeight}
         style={{ height: `${navHeight}px`, width: "auto" }}
       />
       <img
-        src="/navbar-logo-light-cut.png"
+        src="/navbar-logo-light-transparent.png"
         alt="KAIRO"
         className="brand-light"
-        width={Math.round(navHeight * 3.31)}
+        width={navHeight * 3.5}
         height={navHeight}
         style={{ height: `${navHeight}px`, width: "auto" }}
       />

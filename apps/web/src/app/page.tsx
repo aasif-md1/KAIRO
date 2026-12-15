@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Container } from "@/components/Container";
+import { BrandGeometry } from "@/components/BrandGeometry";
 import { ProblemExplainer } from "@/components/ProblemExplainer";
 import { TabbedCoverage } from "@/components/TabbedCoverage";
 import { FAQAccordion } from "@/components/FAQAccordion";
@@ -25,24 +26,41 @@ export default function HomePage() {
     <div style={{ position: "relative", overflowX: "clip" }}>
       {/* 1) HERO SECTION */}
       <section className="hero-section" style={{ borderBottom: "1px solid var(--line)" }}>
+        <BrandGeometry />
+
         <Container style={{ position: "relative", zIndex: 1 }}>
-          <div className="grid-12 home-intro">
+          <div className="grid-12" style={{ alignItems: "start" }}>
             {/* Left 5 Columns */}
-            <div className="col-5 home-copy">
+            <div className="col-5" style={{ paddingTop: "8px" }}>
               <span className="eyebrow hero-enter-1">Access-Control & Secret Audit Platform</span>
 
-              <h1 className="hero-h1 hero-enter-2">
+              <h1 className="hero-h1 hero-enter-2" style={{ fontSize: "clamp(38px, 4.2vw, 58px)", marginBottom: "18px" }}>
                 Find access-control flaws in AI-built apps before you launch.
               </h1>
 
               <p className="lead-p hero-enter-3" style={{ fontSize: "clamp(17px, 1.4vw, 19px)", marginBottom: "24px" }}>
-                KAIRO checks your code and tests a running copy in an isolated sandbox. See who can access what, review the evidence and verify each fix.
+                KAIRO reads your code, reviews the logic that decides who can see what, and tests a running copy in an isolated sandbox. Every finding comes with evidence, a fix and a re-check.
               </p>
 
-              <div className="hero-enter-4 home-actions">
+              <div
+                className="hero-enter-4"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: "14px",
+                  marginBottom: "24px",
+                }}
+              >
                 <Link
                   href="/sign-in"
                   className="btn btn-primary"
+                  style={{
+                    height: "46px",
+                    padding: "0 22px",
+                    fontSize: "15px",
+                    fontWeight: 600,
+                  }}
                   id="hero-cta-github"
                 >
                   <svg
@@ -65,18 +83,23 @@ export default function HomePage() {
                 <a
                   href="#how-it-works"
                   className="btn btn-secondary"
+                  style={{
+                    height: "46px",
+                    padding: "0 20px",
+                    fontSize: "15px",
+                  }}
                   id="hero-cta-how-it-works"
                 >
                   See how it works
                 </a>
               </div>
 
-              <div className="caption-p">
-                Read-only access. No tracking cookies. We delete your code when the scan ends and never keep it longer than 24 hours.
+              <div className="caption-p" style={{ fontFamily: "var(--font-mono)" }}>
+                Read-only access. Source code deleted when the scan ends and never kept longer than 24 hours. No tracking cookies.
               </div>
             </div>
 
-            {/* Interactive sample report */}
+            {/* Right 7 Columns (Bleeding) */}
             <div className="col-7 hero-enter-5">
               <HeroStage />
             </div>
@@ -277,7 +300,7 @@ export default function HomePage() {
             <span className="eyebrow">Analysis pipeline</span>
             <h2 className="section-h2">Three layers, one report</h2>
             <p className="lead-p" style={{ margin: 0 }}>
-              KAIRO combines static checks and isolated sandbox tests in one report. AI-assisted logic review is disabled for user code.
+              KAIRO cross-references static syntax, AI-assisted semantic logic, and empirical sandbox testing into a single calibrated report.
             </p>
           </div>
 

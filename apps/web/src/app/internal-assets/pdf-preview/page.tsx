@@ -8,8 +8,7 @@ export default function AssetPdfPreviewScreen() {
         padding: "40px 20px",
         minHeight: "100vh",
         display: "flex",
-        justifyContent: "safe center",
-        overflowX: "auto",
+        justifyContent: "center",
         alignItems: "flex-start",
         fontFamily: "var(--font-sans)",
       }}
@@ -18,7 +17,6 @@ export default function AssetPdfPreviewScreen() {
       <div
         style={{
           width: "595px",
-          flexShrink: 0,
           minHeight: "842px",
           backgroundColor: "#FFFFFF",
           color: "#181A1B",

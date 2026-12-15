@@ -26,7 +26,7 @@ const LANES: LaneInfo[] = [
   {
     id: "logic",
     tag: "LANE 02 // SEMANTIC",
-    title: "AI-Assisted Logic Review · Disabled",
+    title: "AI-Assisted Logic Review",
     desc: "Examines business intent and authorization rules. Identifies IDOR logic gaps where user context is unchecked.",
     outputTitle: "Output: Cited JSON logic verdict",
     outputSub: "Predicate check flagged",
@@ -78,7 +78,7 @@ export function LayerDiagram() {
         }}
       >
         <span style={{ fontFamily: "var(--font-mono)", fontSize: "13px", fontWeight: 600, color: "var(--accent-text)" }}>
-          REPOSITORY INTAKE · EXAMPLE
+          REPOSITORY INTAKE
         </span>
         <span style={{ fontSize: "14px", color: "var(--text)" }}>
           Read-only AST extraction across 28 routes

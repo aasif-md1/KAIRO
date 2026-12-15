@@ -2,7 +2,7 @@ import React from "react";
 
 export function TrustDiagram() {
   return (
-    <div className="trust-grid" style={{ width: "100%", boxSizing: "border-box" }} aria-label="KAIRO Three-Zone Trust Architecture and Data Lifecycle">
+    <div style={{ width: "100%", boxSizing: "border-box" }} aria-label="KAIRO Three-Zone Trust Architecture and Data Lifecycle">
       {/* 3-Zone Topology Grid */}
       <div
         style={{

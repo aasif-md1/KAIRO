@@ -21,7 +21,7 @@ const STEPS: WorkflowStep[] = [
     step: 2,
     num: "02",
     title: "Three-layer security audit",
-    desc: "Static AST checks map missing guards and secrets. The isolated sandbox replays HTTP requests. AI-assisted logic review is disabled.",
+    desc: "Static AST checks map missing guards and secrets, semantic logic review traces ownership checks, and the isolated sandbox replays real HTTP requests.",
   },
   {
     step: 3,

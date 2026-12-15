@@ -13,15 +13,43 @@ export function CTASection({
 }: CTASectionProps) {
   return (
     <section className="section section-inverted" style={{ position: "relative", overflow: "hidden" }}>
+      {/* Decorative Chamfered Tile Outline at Right */}
+      <svg
+        aria-hidden="true"
+        width="280"
+        height="280"
+        viewBox="0 0 280 280"
+        fill="none"
+        style={{
+          position: "absolute",
+          right: "-40px",
+          top: "50%",
+          transform: "translateY(-50%)",
+          opacity: 0.15,
+          pointerEvents: "none",
+        }}
+      >
+        <path
+          d="M 60 10 L 260 10 L 270 20 L 270 260 L 260 270 L 20 270 L 10 260 L 10 60 Z"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
+        <path
+          d="M 90 40 L 230 40 L 240 50 L 240 230 L 230 240 L 50 240 L 40 230 L 40 90 Z"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeDasharray="4 4"
+        />
+      </svg>
+
       <Container style={{ position: "relative", zIndex: 1 }}>
-        <div style={{ maxWidth: "840px" }}>
+        <div style={{ maxWidth: "760px" }}>
           <h2
             style={{
               fontSize: "clamp(32px, 4vw, 48px)",
               fontWeight: 600,
               lineHeight: 1.12,
               letterSpacing: "-0.02em",
-              textWrap: "balance",
               marginBottom: "16px",
             }}
           >

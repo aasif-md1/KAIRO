@@ -88,7 +88,7 @@ export default function AssetFindingDetailScreen() {
             }}
           >
             <div style={{ color: "var(--muted)", marginBottom: "6px", fontSize: "11px" }}>routes/orders.js</div>
-            <pre tabIndex={0} style={{ overflowX: "auto", margin: 0 }}>
+            <pre style={{ margin: 0 }}>
               <code>
 {`41: // Order creation route
 42: router.post('/api/orders', async (req, res) => {
@@ -125,8 +125,7 @@ export default function AssetFindingDetailScreen() {
               fontSize: "12px",
               lineHeight: "20px",
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
-              overflowWrap: "anywhere",
+              gridTemplateColumns: "1fr 1fr",
               gap: "16px",
             }}
           >
@@ -176,7 +175,7 @@ export default function AssetFindingDetailScreen() {
               lineHeight: "22px",
             }}
           >
-            <pre tabIndex={0} style={{ overflowX: "auto", margin: 0, color: "var(--accent-text)" }}>
+            <pre style={{ margin: 0, color: "var(--accent-text)" }}>
               <code>
 {`// Attach authentication middleware to enforce token verification
 router.post('/api/orders', requireAuth, async (req, res) => {

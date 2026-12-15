@@ -103,8 +103,8 @@ export function Header({ user }: HeaderProps) {
         top: 0,
         zIndex: 50,
         backgroundColor: scrolled ? "color-mix(in srgb, var(--bg) 88%, transparent)" : "var(--bg)",
-        backdropFilter: scrolled && !mobileMenuOpen ? "blur(12px)" : "none",
-        WebkitBackdropFilter: scrolled && !mobileMenuOpen ? "blur(12px)" : "none",
+        backdropFilter: scrolled ? "blur(12px)" : "none",
+        WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
         borderBottom: scrolled ? "1px solid var(--line)" : "1px solid transparent",
         transition: "border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease)",
       }}

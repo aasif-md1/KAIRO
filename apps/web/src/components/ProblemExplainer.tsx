@@ -140,7 +140,7 @@ export function ProblemExplainer() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
           gap: "16px",
         }}
       >
@@ -192,7 +192,7 @@ export function ProblemExplainer() {
               <span>{copied ? "Copied" : "Copy"}</span>
             </button>
           </div>
-          <pre tabIndex={0} style={{ margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word", color: "var(--text)" }}>
+          <pre style={{ margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word", color: "var(--text)" }}>
             <code>
 {`// Route handler
 app.get('/invoices/:id', auth, async (req, res) => {

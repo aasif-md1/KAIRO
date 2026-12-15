@@ -447,6 +447,24 @@ main,
   }
 }
 
+/* Hero Stage Presentation (Cleanly contained in grid column) */
+.hero-stage-container {
+  width: 100%;
+  position: relative;
+}
+
+.hero-stage-bleed {
+  width: 100%;
+  position: relative;
+}
+
+/* Inset visual cleanly docked without blocking interactive rows */
+.stage-inset-overlay {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  background-color: var(--bg);
+}
+
 /* SVG 45-degree hatched line texture (pure SVG, zero gradients) */
 .pattern-diagonal-svg {
   background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='0' y1='16' x2='16' y2='0' stroke='%2330363D' stroke-width='1' stroke-opacity='0.4'/%3E%3C/svg%3E");
@@ -730,9 +748,22 @@ html {
   margin-bottom: 24px;
 }
 
+.hero-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
 @media (max-width: 840px) {
   .layer-lanes-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -747,62 +778,3 @@ html {
   }
 }
 
-@media (max-width: 1024px) {
-  .grid-12 { column-gap: 0; }
-}
-
-@media (max-width: 840px) {
-  .trust-grid > div { grid-template-columns: 1fr !important; }
-}
-
-.home-intro {
-  align-items: center;
-}
-
-.home-copy {
-  max-width: 620px;
-}
-
-.home-copy .hero-h1 {
-  font-size: clamp(38px, 4vw, 60px);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  margin-bottom: 20px;
-  text-wrap: balance;
-}
-
-.home-copy .lead-p {
-  max-width: 47ch;
-  text-wrap: pretty;
-}
-
-.home-copy .caption-p {
-  max-width: 54ch;
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-
-@media (max-width: 1024px) {
-  .home-copy .hero-h1 { font-size: clamp(32px, 8.9vw, 54px); }
-}
-
-.home-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 24px;
-}
-
-.home-actions .btn {
-  height: 46px;
-  padding-inline: 20px;
-  font-size: 15px;
-}
-
-.home-actions .btn-primary { font-weight: 600; }
-
-@media (max-width: 520px) {
-  .home-actions { gap: 10px; }
-  .home-actions .btn { flex: auto; padding-inline: 10px; font-size: 14px; }
-}

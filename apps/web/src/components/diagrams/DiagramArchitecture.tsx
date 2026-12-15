@@ -2,7 +2,7 @@ import React from "react";
 
 export function DiagramArchitecture() {
   return (
-    <div tabIndex={0} role="region" aria-label="Three-zone architecture"
+    <div
       style={{
         backgroundColor: "var(--sunken)",
         border: "1px solid var(--line)",

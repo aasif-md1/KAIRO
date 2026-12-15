@@ -16,7 +16,6 @@ export default function AssetProjectSettingsScreen() {
         <div
           style={{
             display: "flex",
-            flexWrap: "wrap",
             alignItems: "center",
             gap: "24px",
             borderBottom: "1px solid var(--line)",
@@ -110,7 +109,6 @@ export default function AssetProjectSettingsScreen() {
                 fontFamily: "var(--font-mono)",
                 fontSize: "12px",
                 lineHeight: "20px",
-                overflowWrap: "anywhere",
               }}
             >
               <div>NODE_ENV=test</div>
