@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: kairo-api
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /health
+    buildCommand: >-
+      pip install --upgrade pip &&
+      pip install -e packages/findings -e packages/rules -e packages/analysis
+      -e packages/model_client -e packages/tester -e packages/reports
+      -e apps/runner -e apps/worker -e apps/api
+    startCommand: uvicorn kairo_api.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: ENVIRONMENT
+        value: production
+      - key: SESSION_COOKIE_NAME
+        value: kairo_session
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: NEXT_PUBLIC_API_URL
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: GITHUB_OAUTH_URL
+        value: https://github.com/login/oauth/authorize
+      - key: GITHUB_TOKEN_URL
+        value: https://github.com/login/oauth/access_token
+      - key: GITHUB_API_URL
+        value: https://api.github.com
+      - key: AI_REVIEW_ENABLED
+        value: "false"
+      - key: MODEL_PROVIDER
+        value: mock
+      - key: MODEL_API_KEY
+        sync: false
