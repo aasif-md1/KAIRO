@@ -99,12 +99,15 @@ export default function ScanReportPage({
   const [shareLoading, setShareLoading] = useState(false);
   const [shareUrl, setShareUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
   useEffect(() => {
     async function fetchReport() {
       try {
         setLoading(true);
-        const res = await fetch(`/api/scans/${scanId}/report`);
+        const res = await fetch(`${apiBase}/scans/${scanId}/report`, {
+          credentials: "include",
+        });
         if (!res.ok) {
           throw new Error(`Failed to load audit report (HTTP ${res.status})`);
         }
@@ -117,24 +120,26 @@ export default function ScanReportPage({
       }
     }
     fetchReport();
-  }, [scanId]);
+  }, [apiBase, scanId]);
 
   const handleCreateShareLink = async () => {
     try {
       setShareLoading(true);
       // 1. Ensure report artifact exists
-      const genRes = await fetch(`/api/scans/${scanId}/reports`, {
+      const genRes = await fetch(`${apiBase}/scans/${scanId}/reports`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify({ format: "json" }),
       });
       if (!genRes.ok) throw new Error("Could not initialize report artifact");
       const repData = await genRes.json();
 
       // 2. Create share link
-      const shareRes = await fetch(`/api/reports/${repData.id}/share`, {
+      const shareRes = await fetch(`${apiBase}/reports/${repData.id}/share`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify({ expiry_days: 14 }),
       });
       if (!shareRes.ok) throw new Error("Could not generate share link");
@@ -215,7 +220,7 @@ export default function ScanReportPage({
         {/* Action Buttons */}
         <div style={{ display: "flex", gap: "0.625rem", flexWrap: "wrap", alignItems: "center" }}>
           <a
-            href={`/api/scans/${scanId}/export/pdf`}
+            href={`${apiBase}/scans/${scanId}/export/pdf`}
             download
             className="btn btn-primary"
             style={{ fontSize: "0.8125rem", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}
@@ -228,7 +233,7 @@ export default function ScanReportPage({
             Download PDF
           </a>
           <a
-            href={`/api/scans/${scanId}/export/sarif`}
+            href={`${apiBase}/scans/${scanId}/export/sarif`}
             download
             className="btn btn-secondary"
             style={{ fontSize: "0.8125rem", textDecoration: "none" }}
@@ -236,7 +241,7 @@ export default function ScanReportPage({
             Export SARIF 2.1.0
           </a>
           <a
-            href={`/api/scans/${scanId}/export/json`}
+            href={`${apiBase}/scans/${scanId}/export/json`}
             download
             className="btn btn-secondary"
             style={{ fontSize: "0.8125rem", textDecoration: "none" }}
@@ -244,7 +249,7 @@ export default function ScanReportPage({
             Export JSON
           </a>
           <a
-            href={`/api/scans/${scanId}/export/html`}
+            href={`${apiBase}/scans/${scanId}/export/html`}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-secondary"

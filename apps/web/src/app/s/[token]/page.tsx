@@ -65,18 +65,13 @@ export default function SharedReportPage({
   const [report, setReport] = useState<ReportDocument | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
   useEffect(() => {
     async function fetchSharedReport() {
       try {
         setLoading(true);
-        let res = await fetch(`/api/s/${token}`);
-        if (!res.ok) {
-          const directRes = await fetch(`http://localhost:8000/s/${token}`).catch(() => null);
-          if (directRes && directRes.ok) {
-            res = directRes;
-          }
-        }
+        const res = await fetch(`${apiBase}/s/${token}`);
         if (!res.ok) {
           if (res.status === 404) {
             throw new Error("This shared security report link has expired, been revoked, or does not exist.");
@@ -92,7 +87,7 @@ export default function SharedReportPage({
       }
     }
     fetchSharedReport();
-  }, [token]);
+  }, [apiBase, token]);
 
   if (loading) {
     return (
@@ -158,7 +153,7 @@ export default function SharedReportPage({
           {/* Export Action Buttons */}
           <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
             <a
-              href={`/api/s/${token}/export/pdf`}
+              href={`${apiBase}/s/${token}/export/pdf`}
               download
               className="btn btn-primary"
               style={{ fontSize: "0.8125rem", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}
@@ -171,7 +166,7 @@ export default function SharedReportPage({
               Download PDF
             </a>
             <a
-              href={`/api/s/${token}/export/sarif`}
+              href={`${apiBase}/s/${token}/export/sarif`}
               download
               className="btn btn-secondary"
               style={{ fontSize: "0.8125rem", textDecoration: "none" }}
@@ -179,7 +174,7 @@ export default function SharedReportPage({
               Export SARIF
             </a>
             <a
-              href={`/api/s/${token}/export/json`}
+              href={`${apiBase}/s/${token}/export/json`}
               download
               className="btn btn-secondary"
               style={{ fontSize: "0.8125rem", textDecoration: "none" }}
@@ -187,7 +182,7 @@ export default function SharedReportPage({
               Export JSON
             </a>
             <a
-              href={`/api/s/${token}/export/html`}
+              href={`${apiBase}/s/${token}/export/html`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-secondary"
