@@ -23,9 +23,23 @@ def _find_free_port() -> int:
 
 def detect_runtime_image(workspace_dir: Path) -> str:
     """Select an appropriate base Docker image for the target application."""
-    if (workspace_dir / "package.json").exists():
+    node_candidates = [
+        workspace_dir / "package.json",
+        workspace_dir / "server" / "package.json",
+        workspace_dir / "backend" / "package.json",
+        workspace_dir / "api" / "package.json",
+        workspace_dir / "client" / "package.json",
+    ]
+    if any(p.exists() for p in node_candidates):
         return "node:20-alpine"
-    if (workspace_dir / "pyproject.toml").exists() or (workspace_dir / "requirements.txt").exists():
+    py_candidates = [
+        workspace_dir / "pyproject.toml",
+        workspace_dir / "requirements.txt",
+        workspace_dir / "server" / "requirements.txt",
+        workspace_dir / "backend" / "requirements.txt",
+        workspace_dir / "api" / "requirements.txt",
+    ]
+    if any(p.exists() for p in py_candidates):
         return "python:3.12-slim"
     return "alpine:3.20"
 
@@ -247,7 +261,14 @@ class DockerSandboxRuntime:
 
                 try:
                     resp = await client.get(health_url)
-                    if resp.status_code in (200, 204):
+                    if resp.status_code < 500:
+                        return self.base_url
+                except Exception:
+                    pass
+
+                try:
+                    root_resp = await client.get(f"{self.base_url}/")
+                    if root_resp.status_code < 500:
                         return self.base_url
                 except Exception:
                     pass
