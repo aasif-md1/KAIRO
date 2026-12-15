@@ -29,16 +29,16 @@ export default function HomePage() {
         <BrandGeometry />
 
         <Container style={{ position: "relative", zIndex: 1 }}>
-          <div className="grid-12" style={{ alignItems: "center" }}>
+          <div className="grid-12" style={{ alignItems: "start" }}>
             {/* Left 5 Columns */}
-            <div className="col-5">
+            <div className="col-5" style={{ paddingTop: "8px" }}>
               <span className="eyebrow hero-enter-1">Access-Control & Secret Audit Platform</span>
 
-              <h1 className="hero-h1 hero-enter-2">
+              <h1 className="hero-h1 hero-enter-2" style={{ fontSize: "clamp(38px, 4.2vw, 58px)", marginBottom: "18px" }}>
                 Find access-control flaws in AI-built apps before you launch.
               </h1>
 
-              <p className="lead-p hero-enter-3">
+              <p className="lead-p hero-enter-3" style={{ fontSize: "clamp(17px, 1.4vw, 19px)", marginBottom: "24px" }}>
                 KAIRO reads your code, reviews the logic that decides who can see what, and tests a running copy in an isolated sandbox. Every finding comes with evidence, a fix and a re-check.
               </p>
 

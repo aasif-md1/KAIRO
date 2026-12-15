@@ -242,169 +242,174 @@ export function HeroStage() {
               </div>
             </div>
 
-            {/* Interactive Findings List */}
-            <div role="listbox" aria-label="Sample audit findings" style={{ display: "flex", flexDirection: "column", gap: "8px", paddingBottom: "16px" }}>
-              {SAMPLE_FINDINGS.map((f, idx) => {
-                const isSelected = idx === selectedIdx;
-                return (
-                  <button
-                    key={f.id}
-                    type="button"
-                    role="option"
-                    aria-selected={isSelected}
-                    onClick={() => setSelectedIdx(idx)}
-                    style={{
-                      width: "100%",
-                      padding: "10px 14px",
-                      backgroundColor: isSelected ? "var(--sunken)" : "var(--surface)",
-                      border: isSelected ? "1px solid var(--accent)" : "1px solid var(--line)",
-                      borderRadius: "var(--radius-control)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      flexWrap: "wrap",
-                      gap: "8px",
-                      cursor: "pointer",
-                      textAlign: "left",
-                      transition: "border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease)",
-                    }}
-                  >
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                        <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--accent-text)", fontWeight: 600 }}>
+            {/* Compact Split: Findings Selector (Left) + Live Evidence Inspector (Right) */}
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+                gap: "12px",
+                alignItems: "stretch",
+              }}
+            >
+              {/* Interactive Findings List */}
+              <div role="listbox" aria-label="Sample audit findings" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                {SAMPLE_FINDINGS.map((f, idx) => {
+                  const isSelected = idx === selectedIdx;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      role="option"
+                      aria-selected={isSelected}
+                      onClick={() => setSelectedIdx(idx)}
+                      style={{
+                        width: "100%",
+                        padding: "9px 11px",
+                        backgroundColor: isSelected ? "var(--sunken)" : "var(--surface)",
+                        border: isSelected ? "1.5px solid var(--accent)" : "1px solid var(--line)",
+                        borderRadius: "var(--radius-control)",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "4px",
+                        cursor: "pointer",
+                        textAlign: "left",
+                        transition: "border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease)",
+                      }}
+                    >
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", width: "100%" }}>
+                        <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "var(--accent-text)", fontWeight: 600 }}>
                           {f.id}
                         </span>
-                        <span style={{ fontSize: "13px", fontWeight: 600, color: "var(--text)" }}>
-                          {f.title}
+                        <span className={`badge-severity ${f.severityClass}`}>
+                          {f.severityLabel}
                         </span>
                       </div>
-                      <div style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--muted)", marginTop: "2px", wordBreak: "break-word" }}>
+                      <div style={{ fontSize: "12.5px", fontWeight: 600, color: "var(--text)", lineHeight: 1.35 }}>
+                        {f.title}
+                      </div>
+                      <div style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "var(--muted)", wordBreak: "break-word" }}>
                         {f.location}
                       </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Docked Evidence Detail Panel (Side-by-Side on Desktop) */}
+              <div
+                className="stage-inset-overlay"
+                style={{
+                  border: "1px solid var(--line)",
+                  borderRadius: "var(--radius-control)",
+                  overflow: "hidden",
+                  display: "flex",
+                  flexDirection: "column",
+                }}
+              >
+                <div
+                  style={{
+                    padding: "7px 12px",
+                    backgroundColor: "var(--sunken)",
+                    borderBottom: "1px solid var(--line)",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    fontSize: "11px",
+                    fontFamily: "var(--font-mono)",
+                    color: "var(--text-2)",
+                  }}
+                >
+                  <span>EVIDENCE // {active.id}</span>
+                  <span style={{ color: "var(--accent-text)", fontWeight: 600 }}>
+                    {active.confidenceConfirmed ? "CONFIRMED TEST" : "STATIC + LOGIC"}
+                  </span>
+                </div>
+
+                <div style={{ padding: "12px", position: "relative", flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "10px" }}>
+                  <div>
+                    <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--muted)", marginBottom: "4px" }}>
+                      {active.filePath}
                     </div>
-                    <div style={{ display: "flex", gap: "6px", alignItems: "center", flexShrink: 0 }}>
-                      <span
+                    <div style={{ position: "relative", overflow: "hidden", borderRadius: "var(--radius-control)" }}>
+                      <div
+                        aria-hidden="true"
+                        className="kairo-scan-line"
+                        style={{
+                          position: "absolute",
+                          left: 0,
+                          right: 0,
+                          height: "16px",
+                          background: "linear-gradient(180deg, transparent, var(--accent-tint), transparent)",
+                          pointerEvents: "none",
+                        }}
+                      />
+                      <pre
                         style={{
                           fontFamily: "var(--font-mono)",
                           fontSize: "11px",
-                          padding: "2px 6px",
-                          backgroundColor: f.confidenceConfirmed ? "var(--accent-tint)" : "var(--sunken)",
-                          color: f.confidenceConfirmed ? "var(--accent-text)" : "var(--text-2)",
-                          border: f.confidenceConfirmed ? "1px solid var(--accent)" : "1px solid var(--line)",
-                          borderRadius: "var(--radius-label)",
+                          lineHeight: "1.45",
+                          backgroundColor: "var(--sunken)",
+                          padding: "8px 10px",
+                          border: "1px solid var(--line)",
+                          borderRadius: "var(--radius-control)",
+                          color: "var(--text)",
+                          margin: 0,
+                          overflowX: "auto",
                         }}
                       >
-                        {f.confidenceLabel}
-                      </span>
-                      <span className={`badge-severity ${f.severityClass}`}>
-                        {f.severityLabel}
-                      </span>
+                        <code>{active.snippet}</code>
+                      </pre>
                     </div>
-                  </button>
-                );
-              })}
-            </div>
-        {/* Docked Evidence Detail Panel (Non-overlapping) */}
-        <div className="stage-inset-overlay">
-          <div
-            style={{
-              padding: "8px 14px",
-              backgroundColor: "var(--sunken)",
-              borderBottom: "1px solid var(--line)",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              fontSize: "11px",
-              fontFamily: "var(--font-mono)",
-              color: "var(--text-2)",
-            }}
-          >
-            <span>EVIDENCE // {active.id}</span>
-            <span style={{ color: "var(--accent-text)", fontWeight: 600 }}>
-              {active.confidenceConfirmed ? "CONFIRMED TEST" : "STATIC + LOGIC"}
-            </span>
-          </div>
+                  </div>
 
-          <div style={{ padding: "14px 20px", position: "relative" }}>
-            <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--muted)", marginBottom: "4px" }}>
-              {active.filePath}
-            </div>
-            <div style={{ position: "relative", overflow: "hidden", borderRadius: "var(--radius-control)", marginBottom: "10px" }}>
-              <div
-                aria-hidden="true"
-                className="kairo-scan-line"
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  right: 0,
-                  height: "18px",
-                  background: "linear-gradient(180deg, transparent, var(--accent-tint), transparent)",
-                  pointerEvents: "none",
-                }}
-              />
-              <pre
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "11px",
-                  lineHeight: "1.45",
-                  backgroundColor: "var(--sunken)",
-                  padding: "8px 10px",
-                  border: "1px solid var(--line)",
-                  borderRadius: "var(--radius-control)",
-                  color: "var(--text)",
-                  margin: 0,
-                  overflowX: "auto",
-                }}
-              >
-                <code>{active.snippet}</code>
-              </pre>
-            </div>
-
-            <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--muted)", marginBottom: "4px" }}>
-              {active.replayTitle}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "8px",
-                fontFamily: "var(--font-mono)",
-                fontSize: "11px",
-              }}
-            >
-              <div
-                style={{
-                  flex: "1 1 160px",
-                  padding: "6px 8px",
-                  backgroundColor: "var(--sunken)",
-                  border: "1px solid var(--line)",
-                  borderRadius: "var(--radius-control)",
-                }}
-              >
-                <div style={{ color: "var(--muted)" }}>{active.requestLabel}</div>
-                <div style={{ color: "var(--text)", marginTop: "2px" }}>{active.requestValue}</div>
-              </div>
-              <div
-                style={{
-                  flex: "1 1 160px",
-                  padding: "6px 8px",
-                  backgroundColor: "var(--sev-critical-bg)",
-                  border: "1px solid var(--sev-critical)",
-                  borderRadius: "var(--radius-control)",
-                }}
-              >
-                <div style={{ color: "var(--sev-critical)", fontWeight: 600 }}>{active.responseLabel}</div>
-                <div style={{ color: "var(--text)", marginTop: "2px" }}>{active.responseValue}</div>
+                  <div>
+                    <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--muted)", marginBottom: "4px" }}>
+                      {active.replayTitle}
+                    </div>
+                    <div
+                      style={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        gap: "6px",
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "11px",
+                      }}
+                    >
+                      <div
+                        style={{
+                          flex: "1 1 120px",
+                          padding: "6px 8px",
+                          backgroundColor: "var(--sunken)",
+                          border: "1px solid var(--line)",
+                          borderRadius: "var(--radius-control)",
+                        }}
+                      >
+                        <div style={{ color: "var(--muted)", fontSize: "10px" }}>{active.requestLabel}</div>
+                        <div style={{ color: "var(--text)", marginTop: "2px" }}>{active.requestValue}</div>
+                      </div>
+                      <div
+                        style={{
+                          flex: "1 1 120px",
+                          padding: "6px 8px",
+                          backgroundColor: "var(--sev-critical-bg)",
+                          border: "1px solid var(--sev-critical)",
+                          borderRadius: "var(--radius-control)",
+                        }}
+                      >
+                        <div style={{ color: "var(--sev-critical)", fontWeight: 600, fontSize: "10px" }}>{active.responseLabel}</div>
+                        <div style={{ color: "var(--text)", marginTop: "2px" }}>{active.responseValue}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
           </div>
         </WindowFrame>
       </div>
 
-      <div style={{ marginTop: "12px", fontSize: "13px", color: "var(--muted)", textAlign: "right" }}>
-        Click any finding above to inspect sample evidence · Synthetic test harness data
+      <div style={{ marginTop: "10px", fontSize: "12px", color: "var(--muted)", textAlign: "right" }}>
+        Click any finding to inspect sample evidence · Synthetic test harness data
       </div>
     </div>
   );

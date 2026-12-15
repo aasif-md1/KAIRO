@@ -28,7 +28,7 @@ export function BrandLogo({ variant = "navbar", height, width, showText = true, 
     return (
       <div className={className} style={{ display: "inline-block" }}>
         <img
-          src="/footer-logo-dark.png"
+          src="/footer-logo-dark-transparent.png"
           alt="KAIRO"
           className="brand-dark"
           width={footerHeight * 1.5}
@@ -36,7 +36,7 @@ export function BrandLogo({ variant = "navbar", height, width, showText = true, 
           style={{ height: `${footerHeight}px`, width: "auto" }}
         />
         <img
-          src="/footer-logo-light.png"
+          src="/footer-logo-light-transparent.png"
           alt="KAIRO"
           className="brand-light"
           width={footerHeight * 1.5}
@@ -52,7 +52,7 @@ export function BrandLogo({ variant = "navbar", height, width, showText = true, 
   return (
     <div className={className} style={{ display: "inline-flex", alignItems: "center" }}>
       <img
-        src="/navbar-logo-dark.png"
+        src="/navbar-logo-dark-transparent.png"
         alt="KAIRO"
         className="brand-dark"
         width={navHeight * 3.5}
@@ -60,7 +60,7 @@ export function BrandLogo({ variant = "navbar", height, width, showText = true, 
         style={{ height: `${navHeight}px`, width: "auto" }}
       />
       <img
-        src="/navbar-logo-light.png"
+        src="/navbar-logo-light-transparent.png"
         alt="KAIRO"
         className="brand-light"
         width={navHeight * 3.5}

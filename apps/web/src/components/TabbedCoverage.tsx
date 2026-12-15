@@ -38,8 +38,8 @@ export function TabbedCoverage() {
         },
         {
           id: "KR-V04",
-          name: "Mass assignment of role or permission fields",
-          desc: "User registration or profile update endpoints accepting arbitrary permission flags.",
+          name: "Client-side-only access control",
+          desc: "Security checks implemented in frontend components without corresponding server-side enforcement.",
           severity: "high",
         },
       ],

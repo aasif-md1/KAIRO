@@ -320,18 +320,18 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Hero Section: 96px above, 80px below */
+/* Hero Section: Balanced above-the-fold composition */
 .hero-section {
-  padding-top: 96px;
-  padding-bottom: 80px;
+  padding-top: 44px;
+  padding-bottom: 56px;
   position: relative;
   content-visibility: visible;
 }
 
 @media (max-width: 1024px) {
   .hero-section {
-    padding-top: 64px;
-    padding-bottom: 64px;
+    padding-top: 32px;
+    padding-bottom: 48px;
   }
 }
 

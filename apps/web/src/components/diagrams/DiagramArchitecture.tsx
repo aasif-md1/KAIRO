@@ -36,8 +36,8 @@ export function DiagramArchitecture() {
         </text>
 
         {/* Arrow Zone 1 to Zone 2 */}
-        <line x1="260" y1="130" x2="310" y2="130" stroke="var(--line-strong)" strokeWidth="1.5" />
-        <polygon points="310,130 304,126 304,134" fill="var(--line-strong)" />
+        <line x1="260" y1="130" x2="310" y2="130" stroke="var(--accent)" strokeWidth="1.75" className="kairo-beam-path" />
+        <polygon points="310,130 304,126 304,134" fill="var(--accent)" />
         <text x="285" y="120" fill="var(--muted)" fontSize="10" textAnchor="middle" fontFamily="var(--font-mono)">
           HTTPS
         </text>
@@ -60,8 +60,8 @@ export function DiagramArchitecture() {
         </text>
 
         {/* Arrow Zone 2 to Zone 3 */}
-        <line x1="560" y1="130" x2="610" y2="130" stroke="var(--line-strong)" strokeWidth="1.5" />
-        <polygon points="610,130 604,126 604,134" fill="var(--line-strong)" />
+        <line x1="560" y1="130" x2="610" y2="130" stroke="var(--accent)" strokeWidth="1.75" className="kairo-beam-path" />
+        <polygon points="610,130 604,126 604,134" fill="var(--accent)" />
         <text x="585" y="120" fill="var(--muted)" fontSize="10" textAnchor="middle" fontFamily="var(--font-mono)">
           Queue
         </text>
