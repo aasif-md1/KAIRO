@@ -93,6 +93,20 @@ export default function AssetRepoPickerScreen() {
                   <span style={{ fontSize: "15px", fontWeight: 600, fontFamily: "var(--font-mono)" }}>
                     {repo.name}
                   </span>
+                  {repo.active && (
+                    <span
+                      style={{
+                        fontSize: "11px",
+                        fontFamily: "var(--font-mono)",
+                        padding: "2px 6px",
+                        backgroundColor: "var(--accent-subtle)",
+                        color: "var(--accent-text)",
+                        borderRadius: "2px",
+                      }}
+                    >
+                      Selected
+                    </span>
+                  )}
                 </div>
                 <div style={{ display: "flex", gap: "12px", fontSize: "12px", color: "var(--muted)", fontFamily: "var(--font-mono)" }}>
                   <span>branch: {repo.defaultBranch}</span>
@@ -101,19 +115,21 @@ export default function AssetRepoPickerScreen() {
               </div>
 
               <div>
-                <span
+                <button
+                  type="button"
                   style={{
                     backgroundColor: repo.active ? "var(--accent)" : "var(--sunken)",
-                    color: repo.active ? "var(--on-accent)" : "var(--text)",
+                    color: repo.active ? "var(--accent-contrast)" : "var(--text)",
                     border: "1px solid " + (repo.active ? "var(--accent)" : "var(--line)"),
                     padding: "6px 14px",
                     borderRadius: "var(--radius-control)",
                     fontSize: "13px",
                     fontWeight: 500,
+                    cursor: "pointer",
                   }}
                 >
-                  {repo.active ? "Selected" : "Available"}
-                </span>
+                  {repo.active ? "Start Audit" : "Select"}
+                </button>
               </div>
             </div>
           ))}

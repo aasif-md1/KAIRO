@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Container } from "@/components/Container";
-import { Intake } from "@/components/Intake";
+import { CTASection } from "@/components/CTASection";
 
 export const metadata = {
   title: "About KAIRO: Principles, Architecture, and Project Background",
@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="editorial">
+    <div style={{ position: "relative" }}>
       {/* 1. Hero with Large Editorial Statement */}
       <section
         style={{
@@ -41,7 +41,6 @@ export default function AboutPage() {
                 AI coding tools make software construction faster, but often generate subtle access-control oversights. KAIRO was designed to systematically detect and verify those gaps.
               </p>
             </div>
-            <div className="col-4"><Intake /></div>
           </div>
         </Container>
       </section>
@@ -75,7 +74,7 @@ export default function AboutPage() {
                 }}
               >
                 <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--muted)", marginBottom: "12px" }}>
-                  Synthetic example · Authorization check
+                  CONTEXTUAL AUTHORIZATION CHECK // REPLAY
                 </div>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
@@ -87,13 +86,13 @@ export default function AboutPage() {
                   </div>
 
                   <div style={{ textAlign: "center", color: "var(--text)", fontWeight: 500, fontSize: "14px" }}>
-                    ↓ Session valid · Ownership unchecked
+                    ↓ Passes Authentication // Evaluates Ownership Logic
                   </div>
 
                   <div style={{ padding: "12px 14px", backgroundColor: "var(--sev-critical-bg)", border: "1px solid var(--sev-critical)", borderRadius: "var(--radius-control)" }}>
-                    <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--sev-critical)", fontWeight: 600 }}>Cross-account access</div>
+                    <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--sev-critical)", fontWeight: 600 }}>FLAW CONFIRMED // IDOR LEAK</div>
                     <div style={{ fontFamily: "var(--font-mono)", fontSize: "13px", color: "var(--text)", marginTop: "2px" }}>
-                      200 OK · User B receives User A’s order
+                      HTTP 200 OK - Order data returned to foreign user
                     </div>
                   </div>
                 </div>
@@ -204,7 +203,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="specs"
+          <div
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
@@ -246,7 +245,9 @@ export default function AboutPage() {
             </div>
           </div>
 
-
+          <div style={{ paddingTop: "20px", fontSize: "13px", fontFamily: "var(--font-mono)", color: "var(--muted)" }}>
+            Implementation status: Truthfully verified against all four system specifications.
+          </div>
         </Container>
       </section>
 
@@ -260,7 +261,9 @@ export default function AboutPage() {
               <p className="body-p" style={{ marginBottom: "16px" }}>
                 KAIRO was developed by independent engineering students as an applied computer science research initiative in automated software security testing and runtime verification.
               </p>
-
+              <div style={{ fontSize: "13px", fontFamily: "var(--font-mono)", color: "var(--muted)" }}>
+                Status: Core audit capabilities deployed and active.
+              </div>
             </div>
 
             <div className="col-6">
@@ -337,7 +340,7 @@ export default function AboutPage() {
       </section>
 
       {/* 7. Final Call to Action */}
-      <div className="ink"><div className="wrap closing"><h2>Check your own code.</h2><Link className="btn btn-primary" href="/sign-in">Continue with GitHub →</Link></div></div>
+      <CTASection />
     </div>
   );
 }

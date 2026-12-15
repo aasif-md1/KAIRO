@@ -200,11 +200,77 @@ export function ScanSubnav({
       </div>
 
       {/* Navigation tabs */}
-      <nav className="scan-links" aria-label="Scan views">
-        <Link href={`/scans/${scanId}`} aria-current={isProgress ? "page" : undefined}>Scan Progress</Link>
-        <Link href={`/scans/${scanId}/routes`} aria-current={isRoutes ? "page" : undefined}>Route Inventory</Link>
-        <Link href={`/scans/${scanId}/findings`} aria-current={isFindings ? "page" : undefined}>Findings &amp; Flaws</Link>
-        <Link href={`/scans/${scanId}/report`} aria-current={pathname === `/scans/${scanId}/report` ? "page" : undefined}>Audit Report</Link>
+      <nav
+        style={{
+          display: "flex",
+          gap: "0.5rem",
+          marginTop: "1rem",
+        }}
+      >
+        <Link
+          href={`/scans/${scanId}`}
+          style={{
+            padding: "0.5rem 0.875rem",
+            fontSize: "0.875rem",
+            fontWeight: isProgress ? 600 : 500,
+            textDecoration: "none",
+            borderRadius: "var(--radius-control)",
+            color: isProgress ? "var(--accent)" : "var(--text-2)",
+            backgroundColor: isProgress ? "var(--accent-tint)" : "transparent",
+            border: isProgress ? "1px solid var(--accent)" : "1px solid transparent",
+            transition: "all 0.15s ease",
+          }}
+        >
+          Scan Progress
+        </Link>
+        <Link
+          href={`/scans/${scanId}/routes`}
+          style={{
+            padding: "0.5rem 0.875rem",
+            fontSize: "0.875rem",
+            fontWeight: isRoutes ? 600 : 500,
+            textDecoration: "none",
+            borderRadius: "var(--radius-control)",
+            color: isRoutes ? "var(--accent)" : "var(--text-2)",
+            backgroundColor: isRoutes ? "var(--accent-tint)" : "transparent",
+            border: isRoutes ? "1px solid var(--accent)" : "1px solid transparent",
+            transition: "all 0.15s ease",
+          }}
+        >
+          Route Inventory
+        </Link>
+        <Link
+          href={`/scans/${scanId}/findings`}
+          style={{
+            padding: "0.5rem 0.875rem",
+            fontSize: "0.875rem",
+            fontWeight: isFindings ? 600 : 500,
+            textDecoration: "none",
+            borderRadius: "var(--radius-control)",
+            color: isFindings ? "var(--accent)" : "var(--text-2)",
+            backgroundColor: isFindings ? "var(--accent-tint)" : "transparent",
+            border: isFindings ? "1px solid var(--accent)" : "1px solid transparent",
+            transition: "all 0.15s ease",
+          }}
+        >
+          Findings &amp; Flaws
+        </Link>
+        <Link
+          href={`/scans/${scanId}/report`}
+          style={{
+            padding: "0.5rem 0.875rem",
+            fontSize: "0.875rem",
+            fontWeight: pathname === `/scans/${scanId}/report` ? 600 : 500,
+            textDecoration: "none",
+            borderRadius: "var(--radius-control)",
+            color: pathname === `/scans/${scanId}/report` ? "var(--accent)" : "var(--text-2)",
+            backgroundColor: pathname === `/scans/${scanId}/report` ? "var(--accent-tint)" : "transparent",
+            border: pathname === `/scans/${scanId}/report` ? "1px solid var(--accent)" : "1px solid transparent",
+            transition: "all 0.15s ease",
+          }}
+        >
+          Audit Report
+        </Link>
       </nav>
     </div>
   );

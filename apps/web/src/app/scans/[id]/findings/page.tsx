@@ -200,7 +200,7 @@ export default function FindingsPage({
           marginBottom: "1.5rem",
         }}
       >
-        <button type="button" aria-pressed={selectedSeverity === "ALL"}
+        <div
           className="card"
           style={{
             padding: "0.875rem",
@@ -210,13 +210,13 @@ export default function FindingsPage({
           }}
           onClick={() => setSelectedSeverity("ALL")}
         >
-          <span style={{ fontSize: "0.75rem", color: "var(--muted)" }}>Total Findings</span>
-          <span style={{ fontSize: "1.5rem", fontWeight: 700, marginTop: "0.25rem" }}>
+          <div style={{ fontSize: "0.75rem", color: "var(--muted)" }}>Total Findings</div>
+          <div style={{ fontSize: "1.5rem", fontWeight: 700, marginTop: "0.25rem" }}>
             {findings.length}
-          </span>
-        </button>
+          </div>
+        </div>
 
-        <button type="button" aria-pressed={selectedSeverity === "Critical"}
+        <div
           className="card"
           style={{
             padding: "0.875rem",
@@ -226,15 +226,15 @@ export default function FindingsPage({
           }}
           onClick={() => setSelectedSeverity(selectedSeverity === "Critical" ? "ALL" : "Critical")}
         >
-          <span style={{ fontSize: "0.75rem", color: "var(--sev-critical)", fontWeight: 600 }}>
+          <div style={{ fontSize: "0.75rem", color: "var(--sev-critical)", fontWeight: 600 }}>
             Critical
-          </span>
-          <span style={{ fontSize: "1.5rem", fontWeight: 700, marginTop: "0.25rem", color: "var(--sev-critical)" }}>
+          </div>
+          <div style={{ fontSize: "1.5rem", fontWeight: 700, marginTop: "0.25rem", color: "var(--sev-critical)" }}>
             {criticalCount}
-          </span>
-        </button>
+          </div>
+        </div>
 
-        <button type="button" aria-pressed={selectedSeverity === "High"}
+        <div
           className="card"
           style={{
             padding: "0.875rem",
@@ -244,15 +244,15 @@ export default function FindingsPage({
           }}
           onClick={() => setSelectedSeverity(selectedSeverity === "High" ? "ALL" : "High")}
         >
-          <span style={{ fontSize: "0.75rem", color: "var(--sev-high)", fontWeight: 600 }}>
+          <div style={{ fontSize: "0.75rem", color: "var(--sev-high)", fontWeight: 600 }}>
             High
-          </span>
-          <span style={{ fontSize: "1.5rem", fontWeight: 700, marginTop: "0.25rem", color: "var(--sev-high)" }}>
+          </div>
+          <div style={{ fontSize: "1.5rem", fontWeight: 700, marginTop: "0.25rem", color: "var(--sev-high)" }}>
             {highCount}
-          </span>
-        </button>
+          </div>
+        </div>
 
-        <button type="button" aria-pressed={selectedSeverity === "Medium"}
+        <div
           className="card"
           style={{
             padding: "0.875rem",
@@ -262,15 +262,15 @@ export default function FindingsPage({
           }}
           onClick={() => setSelectedSeverity(selectedSeverity === "Medium" ? "ALL" : "Medium")}
         >
-          <span style={{ fontSize: "0.75rem", color: "var(--sev-medium)", fontWeight: 600 }}>
+          <div style={{ fontSize: "0.75rem", color: "var(--sev-medium)", fontWeight: 600 }}>
             Medium
-          </span>
-          <span style={{ fontSize: "1.5rem", fontWeight: 700, marginTop: "0.25rem", color: "var(--sev-medium)" }}>
+          </div>
+          <div style={{ fontSize: "1.5rem", fontWeight: 700, marginTop: "0.25rem", color: "var(--sev-medium)" }}>
             {mediumCount}
-          </span>
-        </button>
+          </div>
+        </div>
 
-        <button type="button" aria-pressed={selectedSeverity === "Low"}
+        <div
           className="card"
           style={{
             padding: "0.875rem",
@@ -280,13 +280,13 @@ export default function FindingsPage({
           }}
           onClick={() => setSelectedSeverity(selectedSeverity === "Low" ? "ALL" : "Low")}
         >
-          <span style={{ fontSize: "0.75rem", color: "var(--sev-low)", fontWeight: 600 }}>
+          <div style={{ fontSize: "0.75rem", color: "var(--sev-low)", fontWeight: 600 }}>
             Low
-          </span>
-          <span style={{ fontSize: "1.5rem", fontWeight: 700, marginTop: "0.25rem", color: "var(--sev-low)" }}>
+          </div>
+          <div style={{ fontSize: "1.5rem", fontWeight: 700, marginTop: "0.25rem", color: "var(--sev-low)" }}>
             {lowCount}
-          </span>
-        </button>
+          </div>
+        </div>
       </div>
 
       {/* Filter and search bar */}
@@ -302,7 +302,7 @@ export default function FindingsPage({
         }}
       >
         <div style={{ flex: 1, minWidth: "220px" }}>
-          <input aria-label="Search findings"
+          <input
             type="text"
             className="input"
             placeholder="Search findings by title, file, or explanation..."
@@ -313,8 +313,8 @@ export default function FindingsPage({
         </div>
 
         <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
-          <label htmlFor="filter-1" style={{ fontSize: "0.8125rem", color: "var(--muted)" }}>Severity:</label>
-          <select id="filter-1"
+          <label style={{ fontSize: "0.8125rem", color: "var(--muted)" }}>Severity:</label>
+          <select
             className="input"
             value={selectedSeverity}
             onChange={(e) => setSelectedSeverity(e.target.value)}
@@ -329,8 +329,8 @@ export default function FindingsPage({
         </div>
 
         <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
-          <label htmlFor="filter-2" style={{ fontSize: "0.8125rem", color: "var(--muted)" }}>Vulnerability Class:</label>
-          <select id="filter-2"
+          <label style={{ fontSize: "0.8125rem", color: "var(--muted)" }}>Vulnerability Class:</label>
+          <select
             className="input"
             value={selectedClass}
             onChange={(e) => setSelectedClass(e.target.value)}
@@ -547,7 +547,7 @@ export default function FindingsPage({
                     >
                       Code Snippet ({f.file_path}:{f.start_line})
                     </h4>
-                    <pre tabIndex={0}
+                    <pre
                       style={{
                         backgroundColor: "#11141A",
                         color: "#E5E9F0",

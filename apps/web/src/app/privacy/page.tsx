@@ -58,7 +58,7 @@ export default function PrivacyPage() {
         <p style={{ margin: "0 0 16px" }}>
           We collect and process minimal categories of information necessary to deliver automated audits:
         </p>
-        <div role="region" aria-label="Information we process" tabIndex={0} style={{ border: "1px solid var(--line)", borderRadius: "var(--radius-card)", overflow: "auto", marginBottom: "16px" }}>
+        <div style={{ border: "1px solid var(--line)", borderRadius: "var(--radius-card)", overflow: "hidden", marginBottom: "16px" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "14px", textAlign: "left" }}>
             <thead>
               <tr style={{ backgroundColor: "var(--sunken)", borderBottom: "1px solid var(--line)" }}>

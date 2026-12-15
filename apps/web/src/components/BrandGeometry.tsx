@@ -7,45 +7,35 @@ interface BrandGeometryProps {
 
 export function BrandGeometry({ className, style }: BrandGeometryProps) {
   return (
-    <svg
+    <div
       className={className}
-      style={{
-        position: "absolute",
-        top: 0,
-        right: 0,
-        pointerEvents: "none",
-        opacity: 0.45,
-        zIndex: 0,
-        ...style,
-      }}
-      width="480"
-      height="480"
-      viewBox="0 0 480 480"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
+      style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none", ...style }}
     >
-      {/* 45-degree structural lines derived from KAIRO identity */}
-      <line x1="80" y1="0" x2="480" y2="400" stroke="var(--line)" strokeWidth="1" strokeDasharray="4 4" />
-      <line x1="160" y1="0" x2="480" y2="320" stroke="var(--line)" strokeWidth="1" />
-      <line x1="240" y1="0" x2="480" y2="240" stroke="var(--line)" strokeWidth="1" strokeDasharray="6 6" />
-      <line x1="320" y1="0" x2="480" y2="160" stroke="var(--line)" strokeWidth="1" />
-      <line x1="400" y1="0" x2="480" y2="80" stroke="var(--line)" strokeWidth="1" strokeDasharray="4 4" />
-
-      {/* Chamfered brand accents */}
-      <polygon
-        points="380,40 440,40 440,100 420,120 380,120"
-        stroke="var(--line)"
-        strokeWidth="1"
-        fill="none"
-      />
-      <polygon
-        points="300,120 360,120 360,180 340,200 300,200"
-        stroke="var(--line)"
-        strokeWidth="1"
-        fill="none"
-      />
-      <rect x="420" y="24" width="8" height="8" fill="var(--accent)" opacity="0.6" />
-    </svg>
+      <svg className="audit-backdrop" width="100%" height="100%" fill="none">
+        <defs>
+          <pattern id="audit-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r=".9" fill="var(--line-strong)" opacity=".48" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#audit-grid)" />
+      </svg>
+      <svg className="board-tracks" viewBox="0 0 540 136" fill="none" stroke="var(--line-strong)">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <g
+            key={i}
+            transform={`translate(0 ${i * 10})`}
+            opacity={i === 2 ? 1 : 0.38}
+            stroke={i === 2 ? "var(--accent-text)" : undefined}
+          >
+            <path
+              d={`M540 4H409l-52 52H${201 - i * 13}l-26 26H${94 - i * 18}`}
+              strokeWidth={i === 2 ? 1.8 : 1}
+            />
+            <circle cx={90 - i * 18} cy="82" r="3.5" />
+          </g>
+        ))}
+      </svg>
+    </div>
   );
 }

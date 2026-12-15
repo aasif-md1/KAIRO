@@ -1,8 +1,9 @@
 import React from "react";
+import { ZoneArt } from "../TechnicalArt";
 
 export function TrustDiagram() {
   return (
-    <div style={{ width: "100%", boxSizing: "border-box" }} aria-label="KAIRO Three-Zone Trust Architecture and Data Lifecycle">
+    <div className="trust-grid" style={{ width: "100%", boxSizing: "border-box" }} aria-label="KAIRO Three-Zone Trust Architecture and Data Lifecycle">
       {/* 3-Zone Topology Grid */}
       <div
         style={{
@@ -21,6 +22,7 @@ export function TrustDiagram() {
             borderRadius: "var(--radius-control)",
           }}
         >
+          <ZoneArt type="client" />
           <div className="inverted-accent" style={{ fontFamily: "var(--font-mono)", fontSize: "13px", fontWeight: 600, marginBottom: "6px" }}>
             ZONE 01 // CLIENT EDGE
           </div>
@@ -52,6 +54,7 @@ export function TrustDiagram() {
             borderRadius: "var(--radius-control)",
           }}
         >
+          <ZoneArt type="data" />
           <div className="inverted-accent" style={{ fontFamily: "var(--font-mono)", fontSize: "13px", fontWeight: 600, marginBottom: "6px" }}>
             ZONE 02 // CONTROL PLANE
           </div>
@@ -83,6 +86,7 @@ export function TrustDiagram() {
             borderRadius: "var(--radius-control)",
           }}
         >
+          <ZoneArt type="sandbox" />
           <div className="inverted-accent" style={{ fontFamily: "var(--font-mono)", fontSize: "13px", fontWeight: 600, marginBottom: "6px" }}>
             ZONE 03 // EXECUTION SANDBOX
           </div>

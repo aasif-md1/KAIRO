@@ -43,12 +43,10 @@ export function AppearanceControl({ id = "appearance-control", className }: Appe
       e.preventDefault();
       const next = options[(currentIndex + 1) % options.length];
       handleSelect(next);
-      e.currentTarget.querySelectorAll("button")[options.indexOf(next)]?.focus();
     } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
       e.preventDefault();
       const prev = options[(currentIndex - 1 + options.length) % options.length];
       handleSelect(prev);
-      e.currentTarget.querySelectorAll("button")[options.indexOf(prev)]?.focus();
     }
   };
 
@@ -57,6 +55,7 @@ export function AppearanceControl({ id = "appearance-control", className }: Appe
       id={id}
       role="radiogroup"
       aria-label="Theme preference"
+      tabIndex={0}
       onKeyDown={handleKeyDown}
       className={className}
       style={{
@@ -80,7 +79,7 @@ export function AppearanceControl({ id = "appearance-control", className }: Appe
             role="radio"
             aria-checked={isSelected}
             onClick={() => handleSelect(opt)}
-            tabIndex={theme === opt ? 0 : -1}
+            tabIndex={-1}
             style={{
               padding: "4px 10px",
               fontSize: "12px",

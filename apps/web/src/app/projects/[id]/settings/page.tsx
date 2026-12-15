@@ -209,10 +209,10 @@ export default function ProjectSettingsPage({ params }: { params: Promise<{ id: 
         <div className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           <h2 style={{ fontSize: "1.1rem", margin: 0 }}>General</h2>
           <div>
-            <label htmlFor="config-1" style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.35rem" }}>
+            <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.35rem" }}>
               Project Name
             </label>
-            <input id="config-1"
+            <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -228,10 +228,10 @@ export default function ProjectSettingsPage({ params }: { params: Promise<{ id: 
             />
           </div>
           <div>
-            <label htmlFor="config-2" style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.35rem" }}>
+            <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.35rem" }}>
               Default Branch
             </label>
-            <input id="config-2"
+            <input
               type="text"
               value={defaultBranch}
               onChange={(e) => setDefaultBranch(e.target.value)}
@@ -255,10 +255,10 @@ export default function ProjectSettingsPage({ params }: { params: Promise<{ id: 
 
           <div className="kairo-grid-2-1">
             <div>
-              <label htmlFor="config-3" style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.35rem" }}>
+              <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.35rem" }}>
                 Start Command
               </label>
-              <input id="config-3"
+              <input
                 type="text"
                 placeholder="e.g. npm start or uvicorn app:app --host 0.0.0.0 --port 3000"
                 value={startCommand}
@@ -276,10 +276,10 @@ export default function ProjectSettingsPage({ params }: { params: Promise<{ id: 
               />
             </div>
             <div>
-              <label htmlFor="config-4" style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.35rem" }}>
+              <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.35rem" }}>
                 App Port
               </label>
-              <input id="config-4"
+              <input
                 type="number"
                 value={testPort}
                 onChange={(e) => setTestPort(Number(e.target.value))}
@@ -298,10 +298,10 @@ export default function ProjectSettingsPage({ params }: { params: Promise<{ id: 
           </div>
 
           <div>
-            <label htmlFor="config-5" style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.35rem" }}>
+            <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.35rem" }}>
               Sandbox Environment Variables (JSON)
             </label>
-            <textarea id="config-5"
+            <textarea
               rows={4}
               value={envVarsText}
               onChange={(e) => setEnvVarsText(e.target.value)}
@@ -320,7 +320,7 @@ export default function ProjectSettingsPage({ params }: { params: Promise<{ id: 
 
           <div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.35rem", gap: "0.5rem", flexWrap: "wrap" }}>
-              <label htmlFor="config-6" style={{ fontSize: "0.8125rem", fontWeight: 600 }}>
+              <label style={{ fontSize: "0.8125rem", fontWeight: 600 }}>
                 Synthetic Test Accounts (JSON Array)
               </label>
               <button
@@ -332,7 +332,7 @@ export default function ProjectSettingsPage({ params }: { params: Promise<{ id: 
                 Insert Sample User A / User B
               </button>
             </div>
-            <textarea id="config-6"
+            <textarea
               rows={8}
               value={testAccountsText}
               onChange={(e) => setTestAccountsText(e.target.value)}

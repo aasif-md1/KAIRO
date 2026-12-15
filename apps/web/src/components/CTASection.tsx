@@ -13,33 +13,25 @@ export function CTASection({
 }: CTASectionProps) {
   return (
     <section className="section section-inverted" style={{ position: "relative", overflow: "hidden" }}>
-      {/* Decorative Chamfered Tile Outline at Right */}
-      <svg
-        aria-hidden="true"
-        width="280"
-        height="280"
-        viewBox="0 0 280 280"
-        fill="none"
-        style={{
-          position: "absolute",
-          right: "-40px",
-          top: "50%",
-          transform: "translateY(-50%)",
-          opacity: 0.15,
-          pointerEvents: "none",
-        }}
-      >
-        <path
-          d="M 60 10 L 260 10 L 270 20 L 270 260 L 260 270 L 20 270 L 10 260 L 10 60 Z"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-        <path
-          d="M 90 40 L 230 40 L 240 50 L 240 230 L 230 240 L 50 240 L 40 230 L 40 90 Z"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeDasharray="4 4"
-        />
+      <svg className="closing-circuit inverted-accent" aria-hidden="true" viewBox="0 0 420 268" fill="none">
+        <g stroke="currentColor">
+          {Array.from({length: 10}, (_, i) => (
+            <path key={i} opacity={i===4 ? 1 : .32} strokeWidth={i===4 ? 2 : 1}
+              d={`M${30+i*7} 268v-40l95-95h90l58-58V0`} />
+          ))}
+          {[0,1,2].map(i => (
+            <g key={i} transform={`translate(${32+i*107} ${177-i*61})`}>
+              <path fill="var(--bg)" stroke="var(--text)" d="m0 34 62-31 62 31v14L62 79 0 48Z" />
+              <path stroke="var(--text)" d="m0 34 62 31 62-31M62 65v14" />
+              <path fill="var(--accent)" d="m14 34 48-24 48 24-48 24Z" />
+              <g stroke="var(--on-accent)" strokeWidth={3} strokeLinejoin="round">
+                {i===0 ? <path d="m45 26 30 15m-40-10 30 15m-10-25 30 15" /> :
+                  i===1 ? <path d="m45 33 10-5m-10 5 10 5m24-5-10-5m10 5-10 5M59 43l6-20" /> :
+                  <path d="m43 34 13 7 26-14" />}
+              </g>
+            </g>
+          ))}
+        </g>
       </svg>
 
       <Container style={{ position: "relative", zIndex: 1 }}>

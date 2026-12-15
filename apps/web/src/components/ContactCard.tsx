@@ -20,10 +20,9 @@ export function ContactCard({
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    navigator.clipboard?.writeText(email).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }).catch(() => setCopied(false));
+    navigator.clipboard.writeText(email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
@@ -37,10 +36,10 @@ export function ContactCard({
       }}
     >
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "12px" }}>
-        <h2 style={{ fontSize: "18px", fontWeight: 600, color: "var(--text)" }}>
+        <h3 style={{ fontSize: "18px", fontWeight: 600, color: "var(--text)" }}>
           {title}
-        </h2>
-        {(isExampleDomain || email.endsWith(".example")) && (
+        </h3>
+        {isExampleDomain && (
           <span
             style={{
               fontFamily: "var(--font-mono)",
@@ -82,7 +81,7 @@ export function ContactCard({
         </span>
         <button
           type="button"
-          aria-live="polite" onClick={handleCopy}
+          onClick={handleCopy}
           className="btn btn-secondary"
           style={{
             padding: "4px 8px",
@@ -97,7 +96,7 @@ export function ContactCard({
 
       {/* Target Response Time */}
       <div style={{ fontSize: "13px", color: "var(--muted)" }}>
-        Target response time: <strong style={{ color: "var(--text)" }}>{targetResponse}</strong>
+        Target response time: <strong style={{ color: "var(--text)" }}>{targetResponse}</strong> (config target)
       </div>
 
       {/* Checklist of What to Include */}

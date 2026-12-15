@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
 import "@/styles/global.css";
-import "@/styles/interface.css";
-import "@/styles/story.css";
-import "@/styles/reading.css";
-import "@/styles/workspace.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -41,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

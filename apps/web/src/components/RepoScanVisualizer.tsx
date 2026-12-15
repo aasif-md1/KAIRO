@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 
 interface RepoFileNode {
@@ -53,7 +53,6 @@ const DEMO_FILES: RepoFileNode[] = [
 ];
 
 export function RepoScanVisualizer() {
-  const demo = useRef<HTMLDivElement>(null);
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
 
@@ -69,19 +68,11 @@ export function RepoScanVisualizer() {
     return () => clearInterval(timer);
   }, [playing]);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) setPlaying(false);
-    });
-    if (demo.current) observer.observe(demo.current);
-    return () => observer.disconnect();
-  }, []);
-
   const active = DEMO_FILES[selectedIdx];
 
   return (
     <div
-      ref={demo} className="card repo-demo"
+      className="card"
       style={{
         padding: 0,
         overflow: "hidden",
@@ -104,12 +95,12 @@ export function RepoScanVisualizer() {
         }}
       >
         <div style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--text-2)" }}>
-          <strong style={{ color: "var(--text)" }}>Sample files</strong> · synthetic example
+          <strong style={{ color: "var(--text)" }}>AST INSPECTOR</strong> · synthetic-storefront-api
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
           <button
             type="button"
-            data-play="" onClick={() => setPlaying((p) => !p)}
+            onClick={() => setPlaying((p) => !p)}
             className="btn btn-secondary"
             style={{ fontSize: "12px", padding: "4px 10px" }}
           >
@@ -156,7 +147,7 @@ export function RepoScanVisualizer() {
             const isSelected = idx === selectedIdx;
             return (
               <button
-                key={file.path} aria-pressed={isSelected}
+                key={file.path}
                 type="button"
                 onClick={() => {
                   setPlaying(false);
@@ -212,7 +203,7 @@ export function RepoScanVisualizer() {
           <p style={{ fontSize: "13px", color: "var(--text-2)", margin: 0, lineHeight: 1.5 }}>
             {active.summary}
           </p>
-          <pre tabIndex={0}
+          <pre
             style={{
               margin: 0,
               padding: "10px 12px",

@@ -8,7 +8,8 @@ export default function AssetPdfPreviewScreen() {
         padding: "40px 20px",
         minHeight: "100vh",
         display: "flex",
-        justifyContent: "center",
+        justifyContent: "safe center",
+        overflowX: "auto",
         alignItems: "flex-start",
         fontFamily: "var(--font-sans)",
       }}
@@ -17,6 +18,7 @@ export default function AssetPdfPreviewScreen() {
       <div
         style={{
           width: "595px",
+          flexShrink: 0,
           minHeight: "842px",
           backgroundColor: "#FFFFFF",
           color: "#181A1B",
@@ -32,7 +34,7 @@ export default function AssetPdfPreviewScreen() {
           {/* Header */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", borderBottom: "2px solid #181A1B", paddingBottom: "16px", marginBottom: "28px" }}>
             <div>
-              <img src="/navbar-logo-light-cut.png" alt="KAIRO" width="80" height="24" style={{width:"auto"}} />
+              <div style={{ fontSize: "20px", fontWeight: 700, letterSpacing: "-0.02em" }}>KAIRO</div>
               <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "#5F6368" }}>ACCESS-CONTROL AND SECRET AUDIT</div>
             </div>
             <div style={{ textAlign: "right", fontSize: "10px", fontFamily: "var(--font-mono)", color: "#5F6368" }}>

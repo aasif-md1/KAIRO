@@ -258,7 +258,7 @@ export default function RouteInventoryPage({
         }}
       >
         <div style={{ flex: 1, minWidth: "220px" }}>
-          <input aria-label="Search routes"
+          <input
             type="text"
             className="input"
             placeholder="Search by path, handler, or file..."
@@ -269,8 +269,8 @@ export default function RouteInventoryPage({
         </div>
 
         <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
-          <label htmlFor="filter-1" style={{ fontSize: "0.8125rem", color: "var(--muted)" }}>Method:</label>
-          <select id="filter-1"
+          <label style={{ fontSize: "0.8125rem", color: "var(--muted)" }}>Method:</label>
+          <select
             className="input"
             value={selectedMethod}
             onChange={(e) => setSelectedMethod(e.target.value)}
@@ -286,8 +286,8 @@ export default function RouteInventoryPage({
         </div>
 
         <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
-          <label htmlFor="filter-2" style={{ fontSize: "0.8125rem", color: "var(--muted)" }}>Auth:</label>
-          <select id="filter-2"
+          <label style={{ fontSize: "0.8125rem", color: "var(--muted)" }}>Auth:</label>
+          <select
             className="input"
             value={selectedAuth}
             onChange={(e) => setSelectedAuth(e.target.value)}

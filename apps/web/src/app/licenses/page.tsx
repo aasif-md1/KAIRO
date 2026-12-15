@@ -121,7 +121,7 @@ export default function LicensesPage() {
   });
 
   return (
-    <div className="licenses">
+    <div style={{ position: "relative" }}>
       {/* Header and Bill of Materials */}
       <section style={{ paddingTop: "36px", paddingBottom: "24px", borderBottom: "1px solid var(--line)" }}>
         <Container>
@@ -186,7 +186,7 @@ export default function LicensesPage() {
             <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
               <button
                 type="button"
-                aria-pressed={selectedLicense === "all"} onClick={() => setSelectedLicense("all")}
+                onClick={() => setSelectedLicense("all")}
                 style={{
                   height: "32px",
                   padding: "0 12px",
@@ -209,7 +209,7 @@ export default function LicensesPage() {
                   <button
                     key={lic}
                     type="button"
-                    aria-pressed={active} onClick={() => setSelectedLicense(lic)}
+                    onClick={() => setSelectedLicense(lic)}
                     style={{
                       height: "32px",
                       padding: "0 12px",
@@ -235,7 +235,7 @@ export default function LicensesPage() {
                   fontFamily: "var(--font-mono)",
                 }}
               >
-                <span role="status">Showing {filtered.length} of {PACKAGES.length} packages</span>
+                Showing {filtered.length} of {PACKAGES.length} packages
               </div>
             </div>
           </div>
@@ -249,14 +249,15 @@ export default function LicensesPage() {
               backgroundColor: "var(--surface)",
             }}
           >
-            <div role="region" aria-label="Dependency catalog" tabIndex={0} style={{ overflowX: "auto" }}>
+            <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", minWidth: "800px" }}>
                 <thead>
                   <tr
                     style={{
                       backgroundColor: "var(--sunken)",
                       borderBottom: "1px solid var(--line)",
-                      position: "static",
+                      position: "sticky",
+                      top: "72px",
                       zIndex: 10,
                     }}
                   >

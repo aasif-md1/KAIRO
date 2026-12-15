@@ -66,7 +66,7 @@ export default function AssetReportScreen() {
           }}
         >
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
               <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--muted)" }}>
                 acme-storefront-api
               </span>
@@ -78,7 +78,7 @@ export default function AssetReportScreen() {
             <h1 style={{ fontSize: "22px", fontWeight: 600, margin: 0 }}>Audit Findings Report</h1>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px" }}>
             <span
               style={{
                 fontFamily: "var(--font-mono)",
@@ -99,7 +99,7 @@ export default function AssetReportScreen() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(4, 1fr)",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 126px), 1fr))",
             gap: "12px",
             marginBottom: "24px",
           }}
@@ -147,25 +147,27 @@ export default function AssetReportScreen() {
               style={{
                 padding: "16px 20px",
                 display: "flex",
+                flexWrap: "wrap",
+                overflowWrap: "anywhere",
                 alignItems: "center",
                 justifyContent: "space-between",
                 gap: "16px",
               }}
             >
               <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px" }}>
                   <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--accent-text)", fontWeight: 600 }}>
                     {f.ruleId}
                   </span>
                   <span style={{ fontSize: "15px", fontWeight: 600 }}>{f.title}</span>
                 </div>
-                <div style={{ display: "flex", alignItems: "center", gap: "14px", fontSize: "12px", color: "var(--muted)", fontFamily: "var(--font-mono)" }}>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px", fontSize: "12px", color: "var(--muted)", fontFamily: "var(--font-mono)" }}>
                   {f.route && <span>{f.route}</span>}
                   <span>{f.file}</span>
                 </div>
               </div>
 
-              <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px" }}>
                 <span
                   style={{
                     fontFamily: "var(--font-mono)",
