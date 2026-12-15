@@ -10,6 +10,7 @@ from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from kairo_api.config import settings
 from kairo_api.database import get_db
 from kairo_api.dependencies.auth import get_current_user
 from kairo_api.dependencies.ownership import require_project_owner, require_scan_owner
