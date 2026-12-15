@@ -1,15 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { EvidencePath } from "../TechnicalArt";
-import { WindowFrame } from "../WindowFrame";
+import { AuditIllustration } from "./AuditIllustration";
+import styles from "./HeroStage.module.css";
 
 interface SampleFinding {
   id: string;
   title: string;
   location: string;
   confidenceLabel: string;
-  confidenceConfirmed: boolean;
   severityLabel: string;
   severityClass: string;
   filePath: string;
@@ -25,10 +24,9 @@ interface SampleFinding {
 const SAMPLE_FINDINGS: SampleFinding[] = [
   {
     id: "KR-V01",
-    title: "State-changing route without authentication",
+    title: "Order creation without authentication",
     location: "POST /api/orders routes/orders.js:42",
     confidenceLabel: "Confirmed by test",
-    confidenceConfirmed: true,
     severityLabel: "▲ HIGH",
     severityClass: "badge-high",
     filePath: "routes/orders.js:42",
@@ -38,7 +36,7 @@ const SAMPLE_FINDINGS: SampleFinding[] = [
   const order = await db.orders.create(req.body);
   return res.json(order);
 });`,
-    replayTitle: "Sandbox Replay Execution",
+    replayTitle: "Sandbox replay",
     requestLabel: "REQUEST (No Auth)",
     requestValue: "POST /api/orders",
     responseLabel: "RESPONSE 200 OK",
@@ -46,10 +44,9 @@ const SAMPLE_FINDINGS: SampleFinding[] = [
   },
   {
     id: "KR-V05",
-    title: "Hardcoded Stripe secret key in repository file",
+    title: "Hardcoded Stripe secret key",
     location: "config/payment.js:14",
     confidenceLabel: "Confirmed",
-    confidenceConfirmed: true,
     severityLabel: "◆ CRITICAL",
     severityClass: "badge-critical",
     filePath: "config/payment.js:14",
@@ -59,7 +56,7 @@ const SAMPLE_FINDINGS: SampleFinding[] = [
   secretKey: "<REDACTED_SECRET_KEY>",
   webhookTolerance: 300,
 };`,
-    replayTitle: "Static Entropy & Rule Match",
+    replayTitle: "Static rule match",
     requestLabel: "AST RULE",
     requestValue: "high_entropy_literal",
     responseLabel: "EXPOSURE RISK",
@@ -67,10 +64,9 @@ const SAMPLE_FINDINGS: SampleFinding[] = [
   },
   {
     id: "KR-V08",
-    title: "SQL injection via unescaped string concatenation",
+    title: "SQL injection in product search",
     location: "GET /api/products/search services/db.js:88",
     confidenceLabel: "Likely",
-    confidenceConfirmed: false,
     severityLabel: "◆ CRITICAL",
     severityClass: "badge-critical",
     filePath: "services/db.js:88",
@@ -78,7 +74,7 @@ const SAMPLE_FINDINGS: SampleFinding[] = [
     snippet: `const q = req.query.q;
 const sql = \`SELECT * FROM products WHERE name LIKE '%\${q}%'\`;
 return db.query(sql); // Unparameterized`,
-    replayTitle: "Sandbox Error-Leak Probe",
+    replayTitle: "Sandbox error check",
     requestLabel: "PROBE (q=' OR 1=1)",
     requestValue: "GET /api/products/search",
     responseLabel: "SQL ERROR 500",
@@ -86,10 +82,9 @@ return db.query(sql); // Unparameterized`,
   },
   {
     id: "KR-V10",
-    title: "Permissive CORS wildcard with credentials allowed",
+    title: "Wildcard CORS with credentials",
     location: "ALL /api/* server.js:29",
     confidenceLabel: "Confirmed",
-    confidenceConfirmed: true,
     severityLabel: "● MEDIUM",
     severityClass: "badge-medium",
     filePath: "server.js:29",
@@ -98,7 +93,7 @@ return db.query(sql); // Unparameterized`,
   origin: true,        // Reflects arbitrary Origin
   credentials: true,   // Allows session cookies
 }));`,
-    replayTitle: "CORS Origin Reflection Probe",
+    replayTitle: "CORS origin check",
     requestLabel: "ORIGIN HEADER",
     requestValue: "https://untrusted.test",
     responseLabel: "ALLOW-ORIGIN",
@@ -111,295 +106,67 @@ export function HeroStage() {
   const active = SAMPLE_FINDINGS[selectedIdx];
 
   return (
-    <div className="hero-stage-container">
-      <div className="hero-stage-bleed" style={{ position: "relative" }}>
-        {/* Main Report Window */}
-        <WindowFrame
-          path="app.kairo.dev/projects/acme-storefront-api/scans/scn_98b2c4"
-          style={{
-            backgroundColor: "var(--surface)",
-            border: "1px solid var(--line)",
-            width: "100%",
-            boxShadow: "0 12px 26px -16px color-mix(in srgb, var(--text) 24%, transparent)",
-          }}
-        >
-          <div className="hero-report-body">
-            {/* Header info bar */}
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: "12px",
-                borderBottom: "1px solid var(--line)",
-                paddingBottom: "14px",
-                marginBottom: "16px",
-              }}
+    <section className={styles.report} aria-label="Sample audit report">
+      <div className={styles.overview}>
+        <div>
+          <p className={styles.kicker}>Sample audit</p>
+          <h2>acme-storefront-api</h2>
+          <p className={styles.meta}>main · 28 routes scanned in 42s</p>
+          <dl className={styles.counts}>
+            <div><dt>Critical</dt><dd style={{ color: "var(--sev-critical)" }}>2</dd></div>
+            <div><dt>High</dt><dd style={{ color: "var(--sev-high)" }}>1</dd></div>
+            <div><dt>Medium</dt><dd style={{ color: "var(--sev-medium)" }}>1</dd></div>
+          </dl>
+        </div>
+        <AuditIllustration />
+      </div>
+
+      <div className={styles.details}>
+        <div className={styles.findings} role="group" aria-label="Select a sample finding">
+          {SAMPLE_FINDINGS.map((f, idx) => (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={idx === selectedIdx}
+              data-finding={f.id}
+              onClick={() => setSelectedIdx(idx)}
             >
-              <div>
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                  <span style={{ fontSize: "15px", fontWeight: 600, color: "var(--text)" }}>
-                    acme-storefront-api
-                  </span>
-                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--muted)" }}>
-                    scn_98b2c4
-                  </span>
-                </div>
-                <div style={{ fontSize: "13px", color: "var(--text-2)", marginTop: "2px" }}>
-                  Synthetic audit · Completed in 42s
-                </div>
-              </div>
-              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-                <span
-                  style={{
-                    fontSize: "12px",
-                    fontFamily: "var(--font-mono)",
-                    padding: "4px 8px",
-                    backgroundColor: "var(--sunken)",
-                    border: "1px solid var(--line)",
-                    borderRadius: "var(--radius-control)",
-                    color: "var(--text-2)",
-                  }}
-                >
-                  Branch: main
-                </span>
-                <span
-                  style={{
-                    fontSize: "12px",
-                    fontFamily: "var(--font-mono)",
-                    padding: "4px 8px",
-                    backgroundColor: "var(--accent-tint)",
-                    border: "1px solid var(--accent)",
-                    borderRadius: "var(--radius-control)",
-                    color: "var(--accent-text)",
-                    fontWeight: 600,
-                  }}
-                >
-                  Formats: SARIF / PDF
-                </span>
-              </div>
-            </div>
+              <span className={styles.row}>
+                {f.id}
+                <span className={`badge-severity ${f.severityClass}`}>{f.severityLabel}</span>
+              </span>
+              <strong>{f.title}</strong>
+              <span className={styles.location}>{f.location}</span>
+            </button>
+          ))}
+        </div>
 
-            {/* Metric Overview Counters */}
-            <div className="hero-metrics-grid">
-              <div
-                style={{
-                  padding: "10px 14px",
-                  backgroundColor: "var(--sunken)",
-                  border: "1px solid var(--line)",
-                  borderRadius: "var(--radius-control)",
-                }}
-              >
-                <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--muted)", textTransform: "uppercase" }}>
-                  CRITICAL
-                </div>
-                <div style={{ fontSize: "22px", fontWeight: 700, color: "var(--sev-critical)", fontFamily: "var(--font-mono)" }}>
-                  2
-                  <span className="metric-marks" aria-hidden="true">{[0,1,2,3].map(i => <i key={i} data-filled={i < 2} />)}</span>
-                </div>
-              </div>
-
-              <div
-                style={{
-                  padding: "10px 14px",
-                  backgroundColor: "var(--sunken)",
-                  border: "1px solid var(--line)",
-                  borderRadius: "var(--radius-control)",
-                }}
-              >
-                <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--muted)", textTransform: "uppercase" }}>
-                  HIGH
-                </div>
-                <div style={{ fontSize: "22px", fontWeight: 700, color: "var(--sev-high)", fontFamily: "var(--font-mono)" }}>
-                  1
-                  <span className="metric-marks" aria-hidden="true">{[0,1,2,3].map(i => <i key={i} data-filled={i < 1} />)}</span>
-                </div>
-              </div>
-
-              <div
-                style={{
-                  padding: "10px 14px",
-                  backgroundColor: "var(--sunken)",
-                  border: "1px solid var(--line)",
-                  borderRadius: "var(--radius-control)",
-                }}
-              >
-                <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--muted)", textTransform: "uppercase" }}>
-                  MEDIUM
-                </div>
-                <div style={{ fontSize: "22px", fontWeight: 700, color: "var(--sev-medium)", fontFamily: "var(--font-mono)" }}>
-                  1
-                  <span className="metric-marks" aria-hidden="true">{[0,1,2,3].map(i => <i key={i} data-filled={i < 1} />)}</span>
-                </div>
-              </div>
-
-              <div
-                style={{
-                  padding: "10px 14px",
-                  backgroundColor: "var(--sunken)",
-                  border: "1px solid var(--line)",
-                  borderRadius: "var(--radius-control)",
-                }}
-              >
-                <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--muted)", textTransform: "uppercase" }}>
-                  ROUTES SCANNED
-                </div>
-                <div style={{ fontSize: "22px", fontWeight: 700, color: "var(--text)", fontFamily: "var(--font-mono)" }}>
-                  28
-                  <span className="metric-marks" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} />)}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Compact Split: Findings Selector (Left) + Live Evidence Inspector (Right) */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
-                gap: "12px",
-                alignItems: "stretch",
-              }}
-            >
-              {/* Interactive Findings List */}
-              <div role="listbox" aria-label="Sample audit findings" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                {SAMPLE_FINDINGS.map((f, idx) => {
-                  const isSelected = idx === selectedIdx;
-                  return (
-                    <button
-                      key={f.id}
-                      type="button"
-                      role="option"
-                      aria-selected={isSelected}
-                      data-finding={f.id}
-                      onClick={() => setSelectedIdx(idx)}
-                      style={{
-                        width: "100%",
-                        padding: "9px 11px",
-                        backgroundColor: isSelected ? "var(--accent-tint)" : "var(--surface)",
-                        border: isSelected ? "1.5px solid var(--accent)" : "1px solid var(--line)",
-                        borderRadius: "var(--radius-control)",
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "4px",
-                        cursor: "pointer",
-                        textAlign: "left",
-                        transition: "border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease)",
-                      }}
-                    >
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", width: "100%" }}>
-                        <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "var(--accent-text)", fontWeight: 600 }}>
-                          {f.id}
-                        </span>
-                        <span className={`badge-severity ${f.severityClass}`}>
-                          {f.severityLabel}
-                        </span>
-                      </div>
-                      <div style={{ fontSize: "12.5px", fontWeight: 600, color: "var(--text)", lineHeight: 1.35 }}>
-                        {f.title}
-                      </div>
-                      <div style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "var(--muted)", wordBreak: "break-word" }}>
-                        {f.location}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Docked Evidence Detail Panel (Side-by-Side on Desktop) */}
-              <div
-                className="stage-inset-overlay" aria-live="polite"
-                style={{
-                  border: "1px solid var(--line)",
-                  borderRadius: "var(--radius-control)",
-                  overflow: "hidden",
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
-                <div
-                  style={{
-                    padding: "7px 12px",
-                    backgroundColor: "var(--sunken)",
-                    borderBottom: "1px solid var(--line)",
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    fontSize: "11px",
-                    fontFamily: "var(--font-mono)",
-                    color: "var(--text-2)",
-                  }}
-                >
-                  <span>EVIDENCE // {active.id}</span>
-                  <span style={{ color: "var(--accent-text)", fontWeight: 600 }}>
-                    {active.confidenceLabel}
-                  </span>
-                </div>
-
-                <div style={{ padding: "12px", position: "relative", flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "10px" }}>
-                  <div>
-                    <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--muted)", marginBottom: "4px" }}>
-                      {active.filePath}
-                    </div>
-                    <div style={{ position: "relative", overflow: "hidden", borderRadius: "var(--radius-control)" }}>
-                      <pre className="sample-source" tabIndex={0}>
-                        <code>{active.snippet.split("\n").map((line, i) => (
-                          <span key={i} data-evidence={i === active.evidenceLine}>{line}{"\n"}</span>
-                        ))}</code>
-                      </pre>
-                    </div>
-                  </div>
-
-                  <EvidencePath key={active.id} sample={selectedIdx} />
-                  <div>
-                    <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "var(--muted)", marginBottom: "4px" }}>
-                      {active.replayTitle}
-                    </div>
-                    <div
-                      style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        gap: "6px",
-                        fontFamily: "var(--font-mono)",
-                        fontSize: "11px",
-                      }}
-                    >
-                      <div
-                        style={{
-                          flex: "1 1 120px",
-                          padding: "6px 8px",
-                          backgroundColor: "var(--sunken)",
-                          border: "1px solid var(--line)",
-                          borderRadius: "var(--radius-control)",
-                        }}
-                      >
-                        <div style={{ color: "var(--muted)", fontSize: "10px" }}>{active.requestLabel}</div>
-                        <div style={{ color: "var(--text)", marginTop: "2px" }}>{active.requestValue}</div>
-                      </div>
-                      <div
-                        style={{
-                          flex: "1 1 120px",
-                          padding: "6px 8px",
-                          backgroundColor: "var(--sev-critical-bg)",
-                          border: "1px solid var(--sev-critical)",
-                          borderRadius: "var(--radius-control)",
-                        }}
-                      >
-                        <div style={{ color: "var(--sev-critical)", fontWeight: 600, fontSize: "10px" }}>{active.responseLabel}</div>
-                        <div style={{ color: "var(--text)", marginTop: "2px" }}>{active.responseValue}</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div className={styles.evidence} aria-live="polite" aria-atomic="true">
+          <div className={styles.row}>
+            <strong>Evidence · {active.id}</strong>
+            <span>{active.confidenceLabel}</span>
           </div>
-        </WindowFrame>
+          <div className={styles.source}>
+            <div>{active.filePath}</div>
+            <pre tabIndex={0} aria-label="Code excerpt">
+              <code>{active.snippet.split("\n").map((line, i) => (
+                <span key={i} data-evidence={i === active.evidenceLine}>{line}{"\n"}</span>
+              ))}</code>
+            </pre>
+          </div>
+          <div>
+            <strong>{active.replayTitle}</strong>
+            <dl className={styles.replay}>
+              <div><dt>{active.requestLabel}</dt><dd>{active.requestValue}</dd></div>
+              <div><dt>{active.responseLabel}</dt><dd>{active.responseValue}</dd></div>
+            </dl>
+          </div>
+        </div>
       </div>
-
-      <div style={{ marginTop: "10px", fontSize: "12px", color: "var(--muted)", textAlign: "right" }}>
-        Click any finding to inspect sample evidence · Synthetic test harness data
-      </div>
-    </div>
+      <footer className={styles.note}>
+        <span>Select a finding to inspect the evidence.</span>
+        <span>SARIF / PDF</span>
+      </footer>
+    </section>
   );
 }

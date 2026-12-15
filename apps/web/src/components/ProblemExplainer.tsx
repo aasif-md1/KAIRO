@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Copy, UserRound, Fingerprint, GitBranch, FileCheck2, FileX2 } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 
 export function ProblemExplainer() {
   const [hasCheck, setHasCheck] = useState(false);
@@ -107,10 +107,10 @@ export function ProblemExplainer() {
           fontSize: "11px",
         }}
       >
-        <UserRound size={16} aria-hidden="true" /><span style={{ color: "var(--text)", fontWeight: 600 }}>User B</span>
+        <span style={{ color: "var(--text)", fontWeight: 600 }}>User B</span>
         <span style={{ color: "var(--muted)" }}>&rarr;</span>
         <span style={{ padding: "2px 6px", backgroundColor: "var(--surface)", border: "1px solid var(--line)", borderRadius: "var(--radius-label)", color: "var(--text-2)" }}>
-          <Fingerprint aria-hidden="true" size={14} style={{verticalAlign:"middle"}} /> auth() valid
+          auth() valid
         </span>
         <span style={{ color: "var(--muted)" }}>&rarr;</span>
         <span
@@ -123,7 +123,7 @@ export function ProblemExplainer() {
             fontWeight: 600,
           }}
         >
-          <GitBranch size={14} aria-hidden="true" style={{verticalAlign:"middle"}} /> {hasCheck ? "tenantId === req.user.tenantId" : "No tenantId filter"}
+          {hasCheck ? "tenantId === req.user.tenantId" : "No tenantId filter"}
         </span>
         <span style={{ color: "var(--muted)" }}>&rarr;</span>
         <span
@@ -132,7 +132,7 @@ export function ProblemExplainer() {
             fontWeight: 600,
           }}
         >
-          {hasCheck ? <FileCheck2 size={15} aria-hidden="true" style={{verticalAlign:"middle"}} /> : <FileX2 size={15} aria-hidden="true" style={{verticalAlign:"middle"}} />} {hasCheck ? "404 Not Found (Blocked)" : "200 OK (User A Data Exposed)"}
+          {hasCheck ? "404 Not Found (Blocked)" : "200 OK (User A Data Exposed)"}
         </span>
       </div>
 

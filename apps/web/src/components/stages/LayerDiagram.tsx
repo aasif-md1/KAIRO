@@ -2,8 +2,6 @@
 
 import React, { useState } from "react";
 
-import { ZoneArt } from "../TechnicalArt";
-
 interface LaneInfo {
   id: string;
   tag: string;
@@ -136,7 +134,6 @@ export function LayerDiagram() {
                 transition: "border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease)",
               }}
             >
-              <ZoneArt type={lane.id === "static" ? "code" : lane.id === "logic" ? "logic" : "sandbox"} />
               <div
                 style={{
                   fontFamily: "var(--font-mono)",
