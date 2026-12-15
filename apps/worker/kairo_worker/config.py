@@ -11,6 +11,9 @@ class WorkerSettings(BaseSettings):
     CONCURRENCY: int = 4
     UPLOAD_DIR: str = "uploads"
     AI_REVIEW_ENABLED: bool = False
+    MODEL_PROVIDER: str = "mock"
+    MODEL_API_KEY: str = ""
+    MODEL_BASE_URL: str = ""
 
     model_config = SettingsConfigDict(
         env_file=".env",

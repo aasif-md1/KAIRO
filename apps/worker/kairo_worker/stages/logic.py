@@ -42,13 +42,20 @@ class LogicReviewStage(BaseStage):
         try:
             from kairo_model_client import (
                 DataClass,
+                DeepSeekAdapter,
                 DeterministicFakeAdapter,
                 LogicReviewer,
                 ProviderGate,
             )
 
-            # In dev / test, default to fake client or configured provider
-            client = DeterministicFakeAdapter()
+            provider = worker_settings.MODEL_PROVIDER.lower()
+            if provider == "deepseek" and worker_settings.MODEL_API_KEY:
+                client = DeepSeekAdapter(
+                    api_key=worker_settings.MODEL_API_KEY,
+                    base_url=worker_settings.MODEL_BASE_URL or None,
+                )
+            else:
+                client = DeterministicFakeAdapter()
             reviewer = LogicReviewer(client=client, gate=ProviderGate())
 
             if ctx.source_dir and ctx.routes:

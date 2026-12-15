@@ -56,31 +56,44 @@ export default function ProjectsPage() {
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           {projects.map((p) => (
-            <Link
+            <div
               key={p.id}
-              href={`/projects/${p.id}`}
               className="card"
               style={{
-                textDecoration: "none",
-                color: "var(--text)",
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                transition: "border-color var(--dur-fast)",
+                gap: "1rem",
               }}
             >
-              <div>
+              <Link
+                href={`/projects/${p.id}`}
+                style={{ textDecoration: "none", color: "var(--text)", flex: 1 }}
+              >
                 <div style={{ fontWeight: 600, fontSize: "1rem", marginBottom: "0.25rem" }}>
                   {p.name}
                 </div>
                 <div style={{ fontSize: "0.75rem", color: "var(--muted)" }}>
                   {p.repo_full_name || "ZIP archive"} · {p.default_branch} · Added {new Date(p.created_at).toLocaleDateString()}
                 </div>
+              </Link>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                <Link
+                  href={`/projects/${p.id}/settings`}
+                  className="btn btn-secondary"
+                  style={{ fontSize: "0.75rem", padding: "0.35rem 0.75rem" }}
+                >
+                  Settings
+                </Link>
+                <Link
+                  href={`/projects/${p.id}`}
+                  className="btn btn-secondary"
+                  style={{ fontSize: "0.75rem", padding: "0.35rem 0.75rem" }}
+                >
+                  View Scans →
+                </Link>
               </div>
-              <span className="btn btn-secondary" style={{ fontSize: "0.75rem", padding: "0.35rem 0.75rem" }}>
-                View Scans →
-              </span>
-            </Link>
+            </div>
           ))}
         </div>
       )}

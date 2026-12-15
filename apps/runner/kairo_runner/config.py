@@ -11,6 +11,7 @@ class RunnerSettings(BaseSettings):
     LEASE_TIMEOUT_SECONDS: float = 120.0
     SCRATCH_DIR: str = "scratch/runner"
     ENABLE_GVISOR: bool = False
+    SANDBOX_MODE: str = "auto"  # "auto" (Docker if available, else dev), "docker", or "dev"
 
     model_config = SettingsConfigDict(
         env_file=".env",

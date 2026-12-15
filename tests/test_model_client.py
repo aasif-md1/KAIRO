@@ -116,7 +116,7 @@ def test_redactor_masks_secrets_and_pii():
     """Verify secrets, connection strings, emails, and phones are redacted (FR-L4)."""
     redactor = Redactor()
     raw_code = """
-    const API_KEY = "sk_live_1234567890abcdef1234567890";
+    const API_KEY = "my_dummy_secret_token_1234567890abcdef";
     const dbUri = "postgresql://admin:superpassword123@db.internal:5432/prod_db";
     const contact = "security-lead@company.org";
     const phone = "555-123-4567";
@@ -124,7 +124,7 @@ def test_redactor_masks_secrets_and_pii():
     redacted = redactor.redact(raw_code)
 
     assert "superpassword123" not in redacted
-    assert "sk_live_1234567890abcdef1234567890" not in redacted
+    assert "my_dummy_secret_token_1234567890abcdef" not in redacted
     assert "security-lead@company.org" not in redacted
     assert "555-123-4567" not in redacted
 

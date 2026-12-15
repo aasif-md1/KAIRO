@@ -280,3 +280,122 @@ async def test_full_dynamic_test_driver_orchestration():
     assert VulnerabilityClass.V03 in vuln_classes
     for f in result.findings:
         assert f.confidence == Confidence.CONFIRMED
+
+
+def test_docker_sandbox_runtime_hardening_flags(tmp_path: Path):
+    """Verify DockerSandboxRuntime builds hardened container args and detects runtimes."""
+    from kairo_runner.runtime.docker_runtime import DockerSandboxRuntime, detect_runtime_image
+
+    node_dir = tmp_path / "node_app"
+    node_dir.mkdir()
+    (node_dir / "package.json").write_text('{"name": "demo"}', encoding="utf-8")
+    assert detect_runtime_image(node_dir) == "node:20-alpine"
+
+    py_dir = tmp_path / "py_app"
+    py_dir.mkdir()
+    (py_dir / "requirements.txt").write_text("fastapi\n", encoding="utf-8")
+    assert detect_runtime_image(py_dir) == "python:3.12-slim"
+
+    rt = DockerSandboxRuntime(enable_gvisor=True, read_only_rootfs=True)
+    args = rt.build_run_args(
+        workspace_dir=node_dir,
+        image="node:20-alpine",
+        start_command="npm start",
+        env={"NODE_ENV": "test"},
+        container_port=3000,
+        host_port=41234,
+        container_name="kairo-sandbox-test",
+    )
+
+    assert "--cap-drop=ALL" in args
+    assert "--security-opt=no-new-privileges:true" in args
+    assert "--runtime=runsc" in args
+    assert "--read-only" in args
+    assert "127.0.0.1:41234:3000" in args
+    assert "PORT=3000" in args
+    assert "NODE_ENV=test" in args
+
+
+@pytest.mark.asyncio
+async def test_active_security_probes_cors_sqli_and_coverage():
+    """Verify active CORS (V10), SQL error leakage (V08), and route coverage tracking."""
+    from kairo_tester.tests.security_probes import run_security_probes
+
+    async def mock_app(request: httpx.Request):
+        origin = request.headers.get("Origin")
+        if origin and "evil.kairo-audit.invalid" in origin:
+            return httpx.Response(
+                status_code=200,
+                headers={
+                    "Access-Control-Allow-Origin": origin,
+                    "Access-Control-Allow-Credentials": "true",
+                },
+                text='{"ok": true}',
+            )
+        if "search" in str(request.url) and ("'" in str(request.url) or "%27" in str(request.url)):
+            return httpx.Response(
+                status_code=500,
+                text="sqlite3.OperationalError: near \"'\": syntax error",
+            )
+        return httpx.Response(status_code=200, text="ok")
+
+    client = httpx.AsyncClient(base_url="http://testapp", transport=httpx.MockTransport(mock_app))
+    limiter = RateLimiter(rate=50.0, max_requests=100)
+    routes = [
+        RouteInventoryRecord(
+            id="express:GET:/api/search",
+            method="GET",
+            path="/api/search",
+            framework=FrameworkType.EXPRESS,
+            handler_name="search",
+            handler_file="search.js",
+            start_line=1,
+            end_line=10,
+        )
+    ]
+
+    findings, probed = await run_security_probes(routes=routes, client=client, rate_limiter=limiter)
+    await client.aclose()
+
+    assert probed == 1
+    classes = {f.vulnerability_class for f in findings}
+    assert VulnerabilityClass.V10 in classes
+    assert VulnerabilityClass.V08 in classes
+
+
+def test_cross_layer_route_normalized_merge():
+    """Verify static and dynamic findings on the same route+class merge and upgrade to CONFIRMED."""
+    from kairo_findings.merge import merge_layer_findings
+    from kairo_findings.models import CodeLocation, Evidence, FindingBase
+
+    static_f = FindingBase(
+        vulnerability_class=VulnerabilityClass.V01,
+        title="Missing Auth (Static)",
+        severity=Severity.HIGH,
+        confidence=Confidence.POSSIBLE,
+        plain_language_explanation="Static check",
+        remediation_advice="Add auth",
+        fingerprint="static_fp_1",
+        location=CodeLocation(file_path="routes.js", start_line=10, end_line=15),
+        route_path="/api/notes",
+        route_method="POST",
+        evidence=[Evidence(layer="static", description="AST found no auth")],
+    )
+    dynamic_f = FindingBase(
+        vulnerability_class=VulnerabilityClass.V01,
+        title="Missing Auth (Dynamic)",
+        severity=Severity.HIGH,
+        confidence=Confidence.CONFIRMED,
+        plain_language_explanation="Dynamic check",
+        remediation_advice="Add auth",
+        fingerprint="dynamic_fp_1",
+        route_path="/api/notes/",
+        route_method="post",
+        evidence=[Evidence(layer="dynamic", description="201 Created without auth", request_method="POST")],
+    )
+
+    merged = merge_layer_findings([static_f, dynamic_f])
+    assert len(merged) == 1
+    assert merged[0].confidence == Confidence.CONFIRMED
+    assert merged[0].location is not None
+    assert len(merged[0].evidence) == 2

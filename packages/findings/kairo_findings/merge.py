@@ -5,24 +5,35 @@ from kairo_findings.models import Confidence, Evidence, FindingBase, Severity
 from kairo_findings.rubric import compute_severity
 
 
+def _dedupe_key(f: FindingBase) -> str:
+    """Group findings by route+class when route metadata exists, otherwise by exact fingerprint."""
+    if f.route_path:
+        norm_path = f.route_path.strip().rstrip("/") or "/"
+        norm_method = (f.route_method or "ANY").upper()
+        return f"route:{f.vulnerability_class.value}:{norm_method}:{norm_path}"
+    return f"fp:{f.fingerprint}"
+
+
 def merge_layer_findings(findings: Iterable[FindingBase]) -> list[FindingBase]:
-    """Merge findings by fingerprint across static, logic review, and dynamic testing layers.
+    """Merge findings across static, logic review, and dynamic testing layers.
 
     Rules:
-    1. Dynamic testing corroboration upgrades confidence to CONFIRMED.
-    2. Logic review findings without dynamic corroboration are capped at LIKELY.
-    3. Evidence from all layers is aggregated.
-    4. Deterministic severity rubric is applied to merged findings.
+    1. Group by normalized (vuln_class, route_method, route_path) when route metadata is present, else exact fingerprint.
+    2. Dynamic testing corroboration upgrades confidence to CONFIRMED.
+    3. Logic review findings without dynamic corroboration are capped at LIKELY.
+    4. Evidence and code locations from all layers are aggregated.
+    5. Deterministic severity rubric is applied to merged findings.
     """
-    by_fingerprint: dict[str, list[FindingBase]] = {}
+    by_key: dict[str, list[FindingBase]] = {}
     for f in findings:
-        by_fingerprint.setdefault(f.fingerprint, []).append(f)
+        by_key.setdefault(_dedupe_key(f), []).append(f)
 
     merged: list[FindingBase] = []
 
-    for fp, group in by_fingerprint.items():
-        # Order group: prefer dynamic if available, then logic, then static
-        primary = group[0]
+    for _, group in by_key.items():
+        # Prefer static/logic finding with code location as base metadata, or first item
+        primary = next((f for f in group if f.location is not None), group[0])
+        fp = primary.fingerprint
         has_dynamic = any(any(e.layer == "dynamic" for e in f.evidence) for f in group)
         has_logic = any(f.is_ai_assisted or any(e.layer == "logic" for e in f.evidence) for f in group)
 

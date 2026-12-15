@@ -83,11 +83,19 @@ class DevSandboxRuntime:
         raise TimeoutError(f"Application health check at {health_url} timed out after {startup_timeout_s}s (FR-D3)")
 
     async def stop(self) -> None:
-        """Terminate process and clean up."""
+        """Terminate process tree and clean up."""
         if self.process:
             try:
-                self.process.terminate()
-                self.process.wait(timeout=3)
+                if os.name == "nt":
+                    subprocess.run(
+                        ["taskkill", "/F", "/T", "/PID", str(self.process.pid)],
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                        timeout=5,
+                    )
+                else:
+                    self.process.terminate()
+                    self.process.wait(timeout=3)
             except Exception:
                 try:
                     self.process.kill()

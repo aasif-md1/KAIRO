@@ -107,19 +107,24 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
               {project.repo_full_name || "ZIP archive"} · {project.default_branch}
             </p>
           </div>
-          {attested ? (
-            <button
-              onClick={handleStartScan}
-              disabled={startingScan}
-              className="btn btn-primary"
-            >
-              {startingScan ? "Starting..." : "Start Scan"}
-            </button>
-          ) : (
-            <button onClick={handleAttest} className="btn btn-secondary">
-              Confirm Authorization to Scan
-            </button>
-          )}
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+            <Link href={`/projects/${projectId}/settings`} className="btn btn-secondary">
+              Settings
+            </Link>
+            {attested ? (
+              <button
+                onClick={handleStartScan}
+                disabled={startingScan}
+                className="btn btn-primary"
+              >
+                {startingScan ? "Starting..." : "Start Scan"}
+              </button>
+            ) : (
+              <button onClick={handleAttest} className="btn btn-secondary">
+                Confirm Authorization to Scan
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -148,6 +153,20 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
           <button onClick={handleAttest} className="btn btn-primary" style={{ fontSize: "0.875rem" }}>
             I confirm I am authorized to test this application
           </button>
+        </div>
+      )}
+
+      {attested && !project.config?.start_command && (
+        <div className="card" style={{ marginBottom: "1.5rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem" }}>
+          <div>
+            <div style={{ fontWeight: 600, fontSize: "0.875rem" }}>Dynamic Sandbox Testing Not Configured</div>
+            <div style={{ fontSize: "0.8125rem", color: "var(--muted)" }}>
+              Add a start command and synthetic test accounts in Settings to run live isolated dynamic probes.
+            </div>
+          </div>
+          <Link href={`/projects/${projectId}/settings`} className="btn btn-secondary" style={{ fontSize: "0.8125rem", whiteSpace: "nowrap" }}>
+            Configure Dynamic Tests
+          </Link>
         </div>
       )}
 

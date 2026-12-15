@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import secrets
+import shutil
 from typing import Annotated, Optional
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from pydantic import BaseModel, Field
@@ -140,6 +141,14 @@ async def get_project(
     a_res = await db.execute(a_stmt)
     attestation = a_res.scalar_one_or_none()
 
+    def _safe_json(val: Optional[str], default):
+        if not val:
+            return default
+        try:
+            return json.loads(val)
+        except Exception:
+            return default
+
     return {
         "id": project.id,
         "name": project.name,
@@ -152,6 +161,10 @@ async def get_project(
             "start_command": config.start_command if config else None,
             "test_port": config.test_port if config else 3000,
             "ai_review_enabled": config.ai_review_enabled if config else False,
+            "env_vars": _safe_json(config.env_vars_encrypted if config else None, {}),
+            "test_accounts": _safe_json(config.test_accounts_encrypted if config else None, []),
+            "sidecar_services": _safe_json(config.sidecar_services_json if config else None, []),
+            "ignore_patterns": _safe_json(config.ignore_patterns_json if config else None, []),
         },
     }
 
@@ -188,6 +201,9 @@ async def delete_project(
     db.add(audit)
     await db.delete(project)
     await db.commit()
+    upload_dir = Path("uploads") / project.id
+    if upload_dir.exists():
+        shutil.rmtree(upload_dir, ignore_errors=True)
     return {"status": "deleted", "id": project.id}
 
 

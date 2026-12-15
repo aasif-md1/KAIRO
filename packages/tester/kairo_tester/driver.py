@@ -21,6 +21,7 @@ from kairo_tester.tests.cross_account import run_cross_account_test
 from kairo_tester.tests.open_routes import run_open_routes_test
 from kairo_tester.tests.rate_limit import run_rate_limiting_test
 from kairo_tester.tests.role_tampering import run_role_tampering_test
+from kairo_tester.tests.security_probes import run_security_probes
 
 logger = logging.getLogger("kairo.tester.driver")
 
@@ -119,6 +120,18 @@ class DynamicTestDriver:
                     rate_limiter=self.rate_limiter,
                 )
                 findings.extend(rl_findings)
+
+            # 3.5 Active CORS, SQLi error-leak, and debug-trace probes
+            probe_client = client_a or anon_client
+            probe_findings, probed_count = await run_security_probes(
+                routes=routes,
+                client=probe_client,
+                rate_limiter=self.rate_limiter,
+            )
+            findings.extend(probe_findings)
+            result.routes_total = len(routes)
+            result.routes_probed = probed_count
+            result.coverage_percent = round((probed_count / len(routes)) * 100.0, 2) if routes else 0.0
 
             # Phase 5: Cleanup created records (FR-D10)
             if client_a and self.baseline.created_records:

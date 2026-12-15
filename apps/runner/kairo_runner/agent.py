@@ -5,8 +5,10 @@ from pathlib import Path
 from typing import Dict, List, Optional
 from kairo_analysis.models import RouteInventoryRecord
 from kairo_findings.models import FindingBase
+from kairo_runner.config import runner_settings
 from kairo_runner.runtime.base import SandboxRuntime
 from kairo_runner.runtime.dev_runtime import DevSandboxRuntime
+from kairo_runner.runtime.docker_runtime import DockerSandboxRuntime, is_docker_available
 from kairo_tester.driver import DynamicTestDriver
 from kairo_tester.models import DynamicTestConfig, DynamicTestResult
 
@@ -17,7 +19,20 @@ class RunnerAgent:
     """Orchestrates sandbox lifecycle (build, run, test, teardown) for dynamic audit scans."""
 
     def __init__(self, runtime: Optional[SandboxRuntime] = None):
-        self.runtime = runtime or DevSandboxRuntime()
+        self._explicit_runtime = runtime
+        self.runtime: SandboxRuntime = runtime or DevSandboxRuntime()
+
+    async def _resolve_runtime(self) -> SandboxRuntime:
+        if self._explicit_runtime is not None:
+            return self._explicit_runtime
+        mode = runner_settings.SANDBOX_MODE.lower()
+        if mode == "docker":
+            return DockerSandboxRuntime(enable_gvisor=runner_settings.ENABLE_GVISOR)
+        if mode == "auto" and await is_docker_available():
+            logger.info("Docker daemon detected; using isolated DockerSandboxRuntime.")
+            return DockerSandboxRuntime(enable_gvisor=runner_settings.ENABLE_GVISOR)
+        logger.warning("Docker daemon unavailable or SANDBOX_MODE=dev; falling back to DevSandboxRuntime.")
+        return DevSandboxRuntime()
 
     async def execute_job(
         self,
@@ -34,6 +49,7 @@ class RunnerAgent:
         """Execute full dynamic sandbox testing lifecycle (build -> run -> test -> teardown)."""
         env = env or {}
         result = DynamicTestResult()
+        self.runtime = await self._resolve_runtime()
 
         try:
             # 1. Build stage

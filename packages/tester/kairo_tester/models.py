@@ -54,4 +54,7 @@ class DynamicTestResult:
     request_count: int = 0
     sessions_established: List[str] = field(default_factory=list)
     baseline_records_count: int = 0
+    routes_total: int = 0
+    routes_probed: int = 0
+    coverage_percent: float = 0.0
     errors: List[str] = field(default_factory=list)
