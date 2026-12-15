@@ -50,6 +50,85 @@ def mask_secret(secret: str) -> str:
     return f"{first_two}...{last_two} (hash:{token_hash})"
 
 
+def _is_placeholder_value(val: str) -> bool:
+    v = val.strip().strip('"').strip("'").lower()
+    if not v:
+        return True
+    placeholder_markers = (
+        "placeholder",
+        "changeme",
+        "your_",
+        "your-",
+        "<your",
+        "example",
+        "dummy",
+        "replace_me",
+        "todo",
+        "xxx",
+    )
+    return any(m in v for m in placeholder_markers)
+
+
+def _classify_env_file(env_file: Path) -> tuple[Severity, Confidence, str, str]:
+    """Inspect .env key-value pairs to assign accurate severity instead of blanket HIGH."""
+    try:
+        lines = env_file.read_text(encoding="utf-8", errors="replace").splitlines()
+    except Exception:
+        return (
+            Severity.HIGH,
+            Confidence.LIKELY,
+            "Unable to inspect environment file contents; treating committed .env as high risk.",
+            "Environment file detected (contents unreadable)",
+        )
+
+    sensitive_keys: list[str] = []
+    public_or_placeholder_keys: list[str] = []
+    benign_keys: list[str] = []
+
+    sensitive_markers = ("SECRET", "PASSWORD", "PASSWD", "PRIVATE_KEY", "TOKEN", "DATABASE_URL", "DB_PASS", "CREDENTIAL", "JWT", "STRIPE", "AWS_")
+    public_client_prefixes = ("VITE_FIREBASE_", "NEXT_PUBLIC_FIREBASE_", "REACT_APP_FIREBASE_", "FIREBASE_")
+
+    for raw in lines:
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip().upper()
+        val = val.strip()
+
+        if _is_placeholder_value(val):
+            public_or_placeholder_keys.append(key)
+        elif key.startswith(public_client_prefixes) or key.startswith(("VITE_", "NEXT_PUBLIC_", "REACT_APP_")) and "SECRET" not in key:
+            public_or_placeholder_keys.append(key)
+        elif any(m in key for m in sensitive_markers) or ("API_KEY" in key and not key.startswith(public_client_prefixes)):
+            sensitive_keys.append(key)
+        else:
+            benign_keys.append(key)
+
+    if sensitive_keys:
+        sample = ", ".join(sensitive_keys[:3])
+        return (
+            Severity.HIGH,
+            Confidence.CONFIRMED,
+            f"Committed environment file contains active sensitive keys ({sample}). Exposing these risks unauthorized access.",
+            f"Sensitive credential keys ({sample}) found in {env_file.name}",
+        )
+    if public_or_placeholder_keys:
+        sample = ", ".join(public_or_placeholder_keys[:3])
+        return (
+            Severity.LOW,
+            Confidence.LIKELY,
+            f"Committed environment file contains client-public or placeholder configuration ({sample}) without active private secrets.",
+            f"Public/placeholder configuration ({sample}) found in {env_file.name}",
+        )
+    return (
+        Severity.INFORMATIONAL,
+        Confidence.CONFIRMED,
+        "Committed environment file contains only non-sensitive runtime settings (e.g. PORT or URLs). It should still be gitignored as best practice.",
+        f"Non-sensitive configuration only in {env_file.name}",
+    )
+
+
 class SecretsAnalyzer:
     """Detects hardcoded secrets, committed .env files, and client-exposed tokens (V05)."""
 
@@ -64,6 +143,7 @@ class SecretsAnalyzer:
                 continue
 
             rel_file = str(env_file.relative_to(project_root)).replace("\\", "/")
+            severity, confidence, explanation, ev_desc = _classify_env_file(env_file)
             fp = compute_finding_fingerprint(
                 vulnerability_class="V05",
                 target_path=rel_file,
@@ -73,14 +153,11 @@ class SecretsAnalyzer:
                 FindingBase(
                     vulnerability_class=VulnerabilityClass.V05,
                     title=f"Committed Environment File ({rel_file})",
-                    severity=Severity.HIGH,
-                    confidence=Confidence.LIKELY,
-                    plain_language_explanation=(
-                        f"An environment configuration file '{rel_file}' is present in the repository. "
-                        f"Committing active environment files risks exposing sensitive database passwords and API keys."
-                    ),
+                    severity=severity,
+                    confidence=confidence,
+                    plain_language_explanation=explanation,
                     remediation_advice=(
-                        f"Add '{rel_file}' to .gitignore and rotate any credentials stored within it. "
+                        f"Add '{rel_file}' to .gitignore and rotate any sensitive credentials if present. "
                         f"Provide a placeholder '.env.example' instead."
                     ),
                     fingerprint=fp,
@@ -88,7 +165,7 @@ class SecretsAnalyzer:
                     evidence=[
                         Evidence(
                             layer="static",
-                            description=f"Environment file {rel_file} detected in project root",
+                            description=ev_desc,
                             code_location=CodeLocation(file_path=rel_file, start_line=1, end_line=1),
                         )
                     ],
