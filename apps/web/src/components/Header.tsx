@@ -5,8 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Container } from "./Container";
 import { BrandLogo } from "./BrandLogo";
-import { NavbarThemeToggle } from "./NavbarThemeToggle";
-import { AppearanceControl } from "./AppearanceControl";
 import { Menu, X } from "lucide-react";
 
 interface HeaderProps {
@@ -92,9 +90,11 @@ export function Header({ user }: HeaderProps) {
         position: "sticky",
         top: 0,
         zIndex: 50,
-        backgroundColor: "var(--bg)",
+        backgroundColor: scrolled ? "color-mix(in srgb, var(--bg) 88%, transparent)" : "var(--bg)",
+        backdropFilter: scrolled ? "blur(12px)" : "none",
+        WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
         borderBottom: scrolled ? "1px solid var(--line)" : "1px solid transparent",
-        transition: "border-color var(--dur-fast) var(--ease)",
+        transition: "border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease)",
       }}
     >
       <Container
@@ -172,8 +172,6 @@ export function Header({ user }: HeaderProps) {
             gap: "0.75rem",
           }}
         >
-          <NavbarThemeToggle />
-
           {user ? (
             <Link
               href="/projects"
@@ -301,13 +299,6 @@ export function Header({ user }: HeaderProps) {
           </nav>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "auto" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <span style={{ fontSize: "14px", color: "var(--muted)", fontFamily: "var(--font-mono)" }}>
-                Theme
-              </span>
-              <AppearanceControl id="mobile-appearance-control" />
-            </div>
-
             <Link
               href="/sign-in"
               className="btn btn-secondary"

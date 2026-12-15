@@ -10,7 +10,7 @@ interface AppearanceControlProps {
 }
 
 export function AppearanceControl({ id = "appearance-control", className }: AppearanceControlProps) {
-  const [theme, setTheme] = useState<ThemePreference>("system");
+  const [theme, setTheme] = useState<ThemePreference>("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {

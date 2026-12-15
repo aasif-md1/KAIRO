@@ -12,6 +12,7 @@ import { LayerDiagram } from "@/components/stages/LayerDiagram";
 import { TrustDiagram } from "@/components/stages/TrustDiagram";
 import { ExportsStage } from "@/components/stages/ExportsStage";
 import { WindowFrame } from "@/components/WindowFrame";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 export const metadata = {
   title: "KAIRO: Access-Control and Secret Audit Platform",
@@ -113,15 +114,7 @@ export default function HomePage() {
         }}
       >
         <Container>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(4, 1fr)",
-              gap: "24px",
-              paddingBottom: "36px",
-              borderBottom: "1px solid var(--line)",
-            }}
-          >
+          <div className="stats-strip-grid">
             {/* Fact 1 */}
             <div style={{ paddingRight: "16px" }}>
               <div style={{ fontSize: "clamp(26px, 2.5vw, 36px)", fontWeight: 700, fontFamily: "var(--font-mono)", color: "var(--text)" }}>
@@ -275,7 +268,9 @@ export default function HomePage() {
 
             {/* Right 7 columns */}
             <div className="col-7">
+            <ScrollReveal delayMs={100}>
               <ProblemExplainer />
+            </ScrollReveal>
             </div>
           </div>
         </Container>
@@ -322,14 +317,18 @@ export default function HomePage() {
               </Link>
             </div>
             <div className="col-7">
+            <ScrollReveal>
               <WalkthroughStage step={1} />
+            </ScrollReveal>
             </div>
           </div>
 
           {/* Step 2: Chess Row 2 (Visual Left 7, Text Right 5) */}
           <div className="grid-12" style={{ alignItems: "center", marginBottom: "96px" }}>
             <div className="col-7">
+            <ScrollReveal delayMs={80}>
               <WalkthroughStage step={2} />
+            </ScrollReveal>
             </div>
             <div className="col-5">
               <div
@@ -390,7 +389,9 @@ export default function HomePage() {
               </Link>
             </div>
             <div className="col-7">
+            <ScrollReveal delayMs={120}>
               <WalkthroughStage step={3} />
+            </ScrollReveal>
             </div>
           </div>
         </Container>
@@ -409,7 +410,9 @@ export default function HomePage() {
 
           {/* Full Container Width Layer Diagram */}
           <div style={{ marginBottom: "48px" }}>
-            <LayerDiagram />
+            <ScrollReveal>
+              <LayerDiagram />
+            </ScrollReveal>
           </div>
 
           {/* Three-Column Definition List (No Boxes) */}
@@ -464,7 +467,9 @@ export default function HomePage() {
             </p>
           </div>
 
-          <TabbedCoverage />
+          <ScrollReveal>
+            <TabbedCoverage />
+          </ScrollReveal>
 
           <div style={{ marginTop: "32px" }}>
             <Link
@@ -584,7 +589,9 @@ export default function HomePage() {
 
               {/* Exports stage (PDF, SARIF, JSON overlapping sheets) */}
               <div style={{ marginBottom: "32px" }}>
-                <ExportsStage />
+            <ScrollReveal delayMs={80}>
+              <ExportsStage />
+            </ScrollReveal>
               </div>
 
               {/* Numbered list of what each finding contains */}
@@ -619,7 +626,9 @@ export default function HomePage() {
 
           {/* Full Width Trust Diagram */}
           <div style={{ marginBottom: "48px" }}>
-            <TrustDiagram />
+            <ScrollReveal>
+              <TrustDiagram />
+            </ScrollReveal>
           </div>
 
           {/* Two-Column List of Plain Facts */}
@@ -780,14 +789,18 @@ export default function HomePage() {
 
             {/* Right 8 columns: Accordion */}
             <div className="col-8">
+            <ScrollReveal>
               <FAQAccordion />
+            </ScrollReveal>
             </div>
           </div>
         </Container>
       </section>
 
       {/* 11) FINAL CALL TO ACTION */}
-      <CTASection />
+      <ScrollReveal>
+        <CTASection />
+      </ScrollReveal>
     </div>
   );
 }
