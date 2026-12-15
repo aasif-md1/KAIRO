@@ -13,7 +13,7 @@ export default function ContactPage() {
   const isDev = process.env.NODE_ENV !== "production";
 
   return (
-    <div style={{ position: "relative" }}>
+    <div className="contacts">
       <section className="section section-bg">
         <Container>
           <div className="grid-12" style={{ alignItems: "start" }}>
@@ -24,7 +24,7 @@ export default function ContactPage() {
                 Contact the team
               </h1>
               <p className="lead-p" style={{ marginBottom: "32px" }}>
-                KAIRO sends no automated marketing emails. Reach out directly to our operational inboxes using the verified addresses on this page.
+                KAIRO sends no automated marketing emails. Choose the inbox for your request. Addresses marked as examples are placeholders.
               </p>
 
               {/* Before you write list */}

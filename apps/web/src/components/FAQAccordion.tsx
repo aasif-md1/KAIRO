@@ -4,7 +4,7 @@ export function FAQAccordion() {
   const faqs = [
     {
       q: "How does KAIRO differ from traditional static analysis scanners?",
-      a: "Traditional scanners match regex signatures on isolated lines of code without running your application. KAIRO combines static tree-sitter route inventory with semantic logic review and runs a sandboxed copy in an isolated gVisor container to verify whether authorization flaws can actually be exploited.",
+      a: "Traditional scanners match regex signatures on isolated lines of code without running your application. KAIRO builds a route inventory with Tree-sitter, then tests a temporary copy of your application in an isolated gVisor container to verify access-control behavior.",
     },
     {
       q: "Is customer source code used to train machine learning models?",
@@ -37,63 +37,11 @@ export function FAQAccordion() {
   ];
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "12px",
-      }}
-    >
-      {faqs.map((item, idx) => (
-        <details
-          key={idx}
-          className="card"
-          style={{
-            padding: 0,
-            overflow: "hidden",
-            cursor: "pointer",
-            border: "1px solid var(--line)",
-          }}
-        >
-          <summary
-            style={{
-              padding: "18px 24px",
-              fontSize: "16px",
-              fontWeight: 600,
-              color: "var(--text)",
-              listStyle: "none",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              outline: "none",
-            }}
-          >
-            <span>{item.q}</span>
-            <span
-              style={{
-                fontFamily: "var(--font-mono)",
-                color: "var(--muted)",
-                fontSize: "14px",
-                marginLeft: "16px",
-              }}
-              aria-hidden="true"
-            >
-              +
-            </span>
-          </summary>
-          <div
-            style={{
-              padding: "0 24px 20px 24px",
-              color: "var(--muted)",
-              fontSize: "15px",
-              lineHeight: "24px",
-              borderTop: "1px solid var(--line)",
-              paddingTop: "16px",
-              cursor: "default",
-            }}
-          >
-            {item.a}
-          </div>
+    <div className="questions">
+      {faqs.map((item) => (
+        <details key={item.q}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
         </details>
       ))}
     </div>

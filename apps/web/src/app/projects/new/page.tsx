@@ -2,6 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { GitBranch, FileArchive } from "lucide-react";
+import { Intake } from "@/components/Intake";
 import Link from "next/link";
 
 interface GitHubRepo {
@@ -25,6 +27,7 @@ export default function NewProjectPage() {
   const [reposLoading, setReposLoading] = useState(true);
   const [ghConnected, setGhConnected] = useState(false);
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
+  const [highlight, setHighlight] = useState(-1);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -135,84 +138,19 @@ export default function NewProjectPage() {
     }
   };
 
+
   return (
-    <div className="container" style={{ padding: "2.5rem 1.5rem 4rem" }}>
-      <div
-        style={{
-          marginBottom: "2rem",
-          paddingBottom: "1.25rem",
-          borderBottom: "1px solid var(--line)",
-        }}
-      >
-        <Link
-          href="/projects"
-          style={{ fontSize: "0.8125rem", color: "var(--muted)", textDecoration: "none", display: "inline-block", marginBottom: "0.5rem" }}
-        >
-          ← Back to projects
-        </Link>
-        <h1 style={{ fontSize: "1.75rem", marginBottom: "0.25rem" }}>Connect Application</h1>
-        <p style={{ color: "var(--muted)", fontSize: "0.875rem" }}>
-          Choose a read-only GitHub repository or upload a local ZIP archive to configure your audit target.
-        </p>
-      </div>
-
-      <div className="grid-12" style={{ alignItems: "start" }}>
-        {/* Left Column: Intake Tabs & Forms */}
-        <div className="col-7">
-          {/* Segmented Source Selector */}
-          <div
-            role="tablist"
-            aria-label="Application source type"
-            style={{
-              display: "inline-flex",
-              gap: "0.25rem",
-              padding: "0.25rem",
-              backgroundColor: "var(--sunken)",
-              border: "1px solid var(--line)",
-              borderRadius: "var(--radius-control)",
-              marginBottom: "1.25rem",
-            }}
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === "github"}
-              onClick={() => setTab("github")}
-              style={{
-                padding: "0.5rem 1rem",
-                backgroundColor: tab === "github" ? "var(--surface)" : "transparent",
-                border: tab === "github" ? "1px solid var(--line)" : "1px solid transparent",
-                borderRadius: "calc(var(--radius-control) - 2px)",
-                color: tab === "github" ? "var(--text)" : "var(--muted)",
-                fontWeight: 600,
-                fontSize: "0.875rem",
-                cursor: "pointer",
-              }}
-            >
-              GitHub Repository
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === "zip"}
-              onClick={() => setTab("zip")}
-              style={{
-                padding: "0.5rem 1rem",
-                backgroundColor: tab === "zip" ? "var(--surface)" : "transparent",
-                border: tab === "zip" ? "1px solid var(--line)" : "1px solid transparent",
-                borderRadius: "calc(var(--radius-control) - 2px)",
-                color: tab === "zip" ? "var(--text)" : "var(--muted)",
-                fontWeight: 600,
-                fontSize: "0.875rem",
-                cursor: "pointer",
-              }}
-            >
-              Upload ZIP Archive
-            </button>
+    <div className="workspace wrap connect">
+      <Link href="/projects">← Back to projects</Link>
+      <header><h1>Connect Application</h1><p>Choose the source for this project.</p></header>
+      <div className="connection">
+        <div>
+          <div className="methods" role="group" aria-label="Application source type">
+            <button type="button" aria-pressed={tab==="github"} onClick={() => setTab("github")}><GitBranch size={20}/>GitHub Repository</button>
+            <button type="button" aria-pressed={tab==="zip"} onClick={() => setTab("zip")}><FileArchive size={20}/>Upload ZIP Archive</button>
           </div>
-
           {error && (
-            <div
+            <div role="alert"
               style={{
                 padding: "0.75rem 1rem",
                 backgroundColor: "var(--sev-critical-bg)",
@@ -230,22 +168,22 @@ export default function NewProjectPage() {
           {tab === "github" ? (
             <form onSubmit={handleCreateGitHub} className="card" style={{ padding: "1.5rem" }}>
               <div style={{ marginBottom: "1.125rem" }}>
-                <label style={{ display: "block", fontSize: "0.875rem", fontWeight: 500, marginBottom: "0.35rem" }}>
+                <label htmlFor="gh-name" style={{ display: "block", fontSize: "0.875rem", fontWeight: 500, marginBottom: "0.35rem" }}>
                   Project Name
                 </label>
-                <input
+                <input id="gh-name"
                   type="text"
                   className="input"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. my-vibe-app"
+                  placeholder="e.g. Storefront"
                   required
                 />
               </div>
 
               <div style={{ marginBottom: "1.5rem", position: "relative" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.35rem", gap: "0.5rem", flexWrap: "wrap" }}>
-                  <label style={{ fontSize: "0.875rem", fontWeight: 500 }}>
+                  <label htmlFor="gh-repo" style={{ fontSize: "0.875rem", fontWeight: 500 }}>
                     GitHub Repository (owner/repo)
                   </label>
                   {!reposLoading && !ghConnected && (
@@ -257,7 +195,32 @@ export default function NewProjectPage() {
                     </a>
                   )}
                 </div>
-                <input
+                <input id="gh-repo" aria-describedby="repo-help"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded={dropdownOpen && ghConnected && filteredRepos.length > 0}
+                  aria-controls={dropdownOpen && ghConnected && filteredRepos.length > 0 ? "repo-options" : undefined}
+                  aria-activedescendant={dropdownOpen && filteredRepos[highlight] ? "repo-option-"+highlight : undefined}
+                  onInput={() => setHighlight(-1)}
+                  onBlurCapture={() => setHighlight(-1)}
+                  onKeyDown={e => {
+                    if (!ghConnected || !filteredRepos.length) return;
+                    if (e.key === "Escape") {
+                      setDropdownOpen(false);
+                      setHighlight(-1);
+                    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                      e.preventDefault();
+                      setDropdownOpen(true);
+                      const next = e.key === "ArrowDown" ? (highlight + 1) % filteredRepos.length :
+                        highlight <= 0 ? filteredRepos.length - 1 : highlight - 1;
+                      setHighlight(next);
+                      document.getElementById("repo-option-"+next)?.scrollIntoView({block:"nearest"});
+                    } else if (e.key === "Enter" && dropdownOpen && filteredRepos[highlight]) {
+                      e.preventDefault();
+                      handleSelectRepo(filteredRepos[highlight]);
+                      setHighlight(-1);
+                    }
+                  }}
                   type="text"
                   className="input"
                   value={repoFullName}
@@ -267,12 +230,13 @@ export default function NewProjectPage() {
                     setRepoFullName(e.target.value);
                     setDropdownOpen(true);
                   }}
-                  placeholder={ghConnected ? "Select or type owner/repo..." : "e.g. octocat/sample-vibe-app"}
+                  placeholder={ghConnected ? "Select or type owner/repo..." : "e.g. octocat/sample-app"}
                   required
                   autoComplete="off"
                 />
+                <p className="hint" id="repo-help">Use the owner and repository name separated by a slash, e.g. octocat/sample-app.</p>
                 {dropdownOpen && ghConnected && filteredRepos.length > 0 && (
-                  <div
+                  <div id="repo-options" role="listbox" aria-label="Matching repositories"
                     style={{
                       position: "absolute",
                       top: "100%",
@@ -288,9 +252,9 @@ export default function NewProjectPage() {
                       boxShadow: "0 10px 25px rgba(0,0,0,0.25)",
                     }}
                   >
-                    {filteredRepos.map((repo) => (
+                    {filteredRepos.map((repo, index) => (
                       <button
-                        key={repo.id}
+                        key={repo.id} role="option" id={"repo-option-"+index} aria-selected={index===highlight} tabIndex={-1}
                         type="button"
                         onMouseDown={(e) => {
                           e.preventDefault();
@@ -327,21 +291,21 @@ export default function NewProjectPage() {
           ) : (
             <form onSubmit={handleUploadZip} className="card" style={{ padding: "1.5rem" }}>
               <div style={{ marginBottom: "1.125rem" }}>
-                <label style={{ display: "block", fontSize: "0.875rem", fontWeight: 500, marginBottom: "0.35rem" }}>
+                <label htmlFor="zip-name" style={{ display: "block", fontSize: "0.875rem", fontWeight: 500, marginBottom: "0.35rem" }}>
                   Project Name
                 </label>
-                <input
+                <input id="zip-name"
                   type="text"
                   className="input"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. offline-vibe-app"
+                  placeholder="e.g. Storefront"
                   required
                 />
               </div>
 
               <div style={{ marginBottom: "1.5rem" }}>
-                <label style={{ display: "block", fontSize: "0.875rem", fontWeight: 500, marginBottom: "0.35rem" }}>
+                <label htmlFor="zip-file" style={{ display: "block", fontSize: "0.875rem", fontWeight: 500, marginBottom: "0.35rem" }}>
                   ZIP Archive (Max 50 MB)
                 </label>
                 <div
@@ -352,7 +316,7 @@ export default function NewProjectPage() {
                     borderRadius: "var(--radius-control)",
                   }}
                 >
-                  <input
+                  <input id="zip-file"
                     type="file"
                     accept=".zip"
                     className="input"
@@ -376,45 +340,15 @@ export default function NewProjectPage() {
               </button>
             </form>
           )}
-        </div>
 
-        {/* Right Column: Onboarding Context & Security Guarantees */}
-        <div className="col-5">
-          <div className="card" style={{ padding: "1.5rem", backgroundColor: "var(--surface)" }}>
-            <div className="eyebrow" style={{ marginBottom: "0.5rem" }}>
-              What Happens Next
-            </div>
-            <h2 style={{ fontSize: "1.0625rem", marginBottom: "1rem" }}>
-              Read-only intake and isolated execution
-            </h2>
-            <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-              <div style={{ paddingBottom: "0.875rem", borderBottom: "1px solid var(--line)" }}>
-                <div style={{ fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.2rem" }}>
-                  1. Zero write permissions
-                </div>
-                <p style={{ fontSize: "0.8125rem", color: "var(--muted)", lineHeight: 1.5 }}>
-                  KAIRO requests read-only repository access. It never commits code, opens pull requests, or modifies your branches.
-                </p>
-              </div>
-              <div style={{ paddingBottom: "0.875rem", borderBottom: "1px solid var(--line)" }}>
-                <div style={{ fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.2rem" }}>
-                  2. Explicit scan authorization
-                </div>
-                <p style={{ fontSize: "0.8125rem", color: "var(--muted)", lineHeight: 1.5 }}>
-                  Adding a project only registers the source target. You authorize each scan explicitly from the project workspace.
-                </p>
-              </div>
-              <div>
-                <div style={{ fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.2rem" }}>
-                  3. Ephemeral retention (&le; 24 hours)
-                </div>
-                <p style={{ fontSize: "0.8125rem", color: "var(--muted)", lineHeight: 1.5 }}>
-                  Source code is encrypted with per-project AES-256 keys during analysis and purged when the scan completes.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
+        <aside>
+          <Intake />
+          <h2>After connection</h2>
+          <p>{tab==="github" ? "GitHub access is read-only. KAIRO never commits code, opens pull requests or modifies branches." : "The ZIP becomes the project source. Connecting it does not start a scan."}</p>
+          <p>Authorize each scan from the project. KAIRO tests an isolated copy and lets you review the evidence.</p>
+          <p>Per-project AES-256 keys protect source snapshots until deletion at scan completion, within 24 hours at most.</p>
+        </aside>
       </div>
     </div>
   );

@@ -32,7 +32,7 @@ export default function AssetPdfPreviewScreen() {
           {/* Header */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", borderBottom: "2px solid #181A1B", paddingBottom: "16px", marginBottom: "28px" }}>
             <div>
-              <div style={{ fontSize: "20px", fontWeight: 700, letterSpacing: "-0.02em" }}>KAIRO</div>
+              <img src="/navbar-logo-light-cut.png" alt="KAIRO" width="80" height="24" style={{width:"auto"}} />
               <div style={{ fontSize: "11px", fontFamily: "var(--font-mono)", color: "#5F6368" }}>ACCESS-CONTROL AND SECRET AUDIT</div>
             </div>
             <div style={{ textAlign: "right", fontSize: "10px", fontFamily: "var(--font-mono)", color: "#5F6368" }}>
