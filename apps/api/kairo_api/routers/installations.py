@@ -65,7 +65,8 @@ async def list_user_github_repos(
         owner_login = (current_user.login or "").lower()
         owned_repos = [
             r for r in repos
-            if not owner_login or r.get("owner", {}).get("login", "").lower() == owner_login
+            if (not owner_login or r.get("owner", {}).get("login", "").lower() == owner_login)
+            and not r.get("fork", False)
         ]
         return {
             "connected": True,
