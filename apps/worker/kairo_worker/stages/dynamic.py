@@ -1,11 +1,54 @@
 """Dynamic testing worker stage: runner coordination, sandbox test driver (M3-24)."""
 
 import datetime
+from pathlib import Path
+from typing import Optional
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from kairo_api.models.scan import Stage
 from kairo_worker.stages.base import BaseStage, StageContext
+
+
+def _autodetect_start_command(source_dir: Optional[Path]) -> tuple[Optional[str], int]:
+    """Infer a sandbox start command and port from repository files when not configured."""
+    if not source_dir or not source_dir.exists():
+        return None, 3000
+
+    import json as _json
+
+    for sub in ("", "server", "backend", "api"):
+        base = source_dir / sub if sub else source_dir
+        pkg_file = base / "package.json"
+        if pkg_file.exists():
+            try:
+                pkg = _json.loads(pkg_file.read_text(encoding="utf-8", errors="replace"))
+            except Exception:
+                pkg = {}
+            scripts = pkg.get("scripts") if isinstance(pkg.get("scripts"), dict) else {}
+            prefix = f"cd {sub} && " if sub else ""
+            if "start" in scripts:
+                return f"{prefix}npm install --omit=dev --no-audit --no-fund && npm start", 3000
+            main_entry = pkg.get("main")
+            if isinstance(main_entry, str) and main_entry.strip():
+                return f"{prefix}npm install --omit=dev --no-audit --no-fund && node {main_entry.strip()}", 3000
+            for candidate in ("index.js", "server.js", "app.js"):
+                if (base / candidate).exists():
+                    return f"{prefix}npm install --omit=dev --no-audit --no-fund && node {candidate}", 3000
+
+        req_file = base / "requirements.txt"
+        if req_file.exists():
+            prefix = f"cd {sub} && " if sub else ""
+            req_text = req_file.read_text(encoding="utf-8", errors="replace").lower()
+            if "fastapi" in req_text or "uvicorn" in req_text:
+                for mod in ("main", "app", "server"):
+                    if (base / f"{mod}.py").exists():
+                        return f"{prefix}pip install -q -r requirements.txt && uvicorn {mod}:app --host 0.0.0.0 --port $PORT", 8000
+            for mod in ("app.py", "main.py", "server.py"):
+                if (base / mod).exists():
+                    return f"{prefix}pip install -q -r requirements.txt && python {mod}", 5000
+
+    return None, 3000
 
 
 class DynamicTestingStage(BaseStage):
@@ -50,6 +93,14 @@ class DynamicTestingStage(BaseStage):
 
             start_cmd = project_config.start_command if project_config else None
             port = project_config.test_port if project_config and project_config.test_port else 3000
+
+            if not start_cmd and ctx.source_dir:
+                auto_cmd, auto_port = _autodetect_start_command(ctx.source_dir)
+                if auto_cmd:
+                    start_cmd = auto_cmd
+                    if not (project_config and project_config.test_port):
+                        port = auto_port
+                    ctx.warnings.append(f"Dynamic testing: auto-detected start command '{start_cmd}' on port {port}.")
 
             env_vars: dict[str, str] = {}
             raw_env = getattr(project_config, "env_vars_encrypted", None)
