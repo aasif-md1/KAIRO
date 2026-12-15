@@ -244,7 +244,7 @@ export default function ProjectSettingsPage({ params }: { params: Promise<{ id: 
             KAIRO boots your app in an isolated container (when Docker is available) and probes routes using synthetic accounts.
           </p>
 
-          <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "1rem" }}>
+          <div className="kairo-grid-2-1">
             <div>
               <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: 600, marginBottom: "0.35rem" }}>
                 Start Command
@@ -310,7 +310,7 @@ export default function ProjectSettingsPage({ params }: { params: Promise<{ id: 
           </div>
 
           <div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.35rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.35rem", gap: "0.5rem", flexWrap: "wrap" }}>
               <label style={{ fontSize: "0.8125rem", fontWeight: 600 }}>
                 Synthetic Test Accounts (JSON Array)
               </label>

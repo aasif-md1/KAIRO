@@ -556,3 +556,29 @@ main,
   display: block !important;
 }
 
+/* Responsive Dashboard Utilities */
+.kairo-flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.kairo-grid-2-1 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .kairo-grid-2-1 {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+}
+

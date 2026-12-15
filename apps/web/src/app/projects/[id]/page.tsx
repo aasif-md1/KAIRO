@@ -100,14 +100,14 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
         <Link href="/projects" style={{ fontSize: "0.875rem", color: "var(--muted)", textDecoration: "none" }}>
           ← Back to projects
         </Link>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: "0.5rem" }}>
-          <div>
-            <h1 style={{ fontSize: "1.75rem", marginBottom: "0.25rem" }}>{project.name}</h1>
-            <p style={{ color: "var(--muted)", fontSize: "0.875rem" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: "0.5rem", gap: "1rem", flexWrap: "wrap" }}>
+          <div style={{ minWidth: 0 }}>
+            <h1 style={{ fontSize: "1.75rem", marginBottom: "0.25rem", wordBreak: "break-word" }}>{project.name}</h1>
+            <p style={{ color: "var(--muted)", fontSize: "0.875rem", wordBreak: "break-word" }}>
               {project.repo_full_name || "ZIP archive"} · {project.default_branch}
             </p>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
             <Link href={`/projects/${projectId}/settings`} className="btn btn-secondary">
               Settings
             </Link>
@@ -157,7 +157,7 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
       )}
 
       {attested && !project.config?.start_command && (
-        <div className="card" style={{ marginBottom: "1.5rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem" }}>
+        <div className="card" style={{ marginBottom: "1.5rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
           <div>
             <div style={{ fontWeight: 600, fontSize: "0.875rem" }}>Dynamic Sandbox Testing Not Configured</div>
             <div style={{ fontSize: "0.8125rem", color: "var(--muted)" }}>

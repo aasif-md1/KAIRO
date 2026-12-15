@@ -27,7 +27,7 @@ export default function ProjectsPage() {
 
   return (
     <div className="container" style={{ padding: "3rem 1.5rem" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "2rem" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "2rem", gap: "1rem", flexWrap: "wrap" }}>
         <div>
           <h1 style={{ fontSize: "1.75rem", marginBottom: "0.25rem" }}>Projects</h1>
           <p style={{ color: "var(--muted)", fontSize: "0.875rem" }}>
@@ -64,11 +64,12 @@ export default function ProjectsPage() {
                 justifyContent: "space-between",
                 alignItems: "center",
                 gap: "1rem",
+                flexWrap: "wrap",
               }}
             >
               <Link
                 href={`/projects/${p.id}`}
-                style={{ textDecoration: "none", color: "var(--text)", flex: 1 }}
+                style={{ textDecoration: "none", color: "var(--text)", flex: "1 1 220px", minWidth: 0 }}
               >
                 <div style={{ fontWeight: 600, fontSize: "1rem", marginBottom: "0.25rem" }}>
                   {p.name}
