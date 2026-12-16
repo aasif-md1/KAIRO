@@ -40,13 +40,20 @@ def _autodetect_start_command(source_dir: Optional[Path]) -> tuple[Optional[str]
             scripts = pkg.get("scripts") if isinstance(pkg.get("scripts"), dict) else {}
             prefix = f"cd {sub} && " if sub else ""
             if "start" in scripts:
-                return f"{prefix}npm install --omit=dev --no-audit --no-fund && npm start", 3000
+                return f"{prefix}npm install --legacy-peer-deps --omit=dev --no-audit --no-fund && npm start", 3000
             main_entry = pkg.get("main")
             if isinstance(main_entry, str) and main_entry.strip():
-                return f"{prefix}npm install --omit=dev --no-audit --no-fund && node {main_entry.strip()}", 3000
+                return f"{prefix}npm install --legacy-peer-deps --omit=dev --no-audit --no-fund && node {main_entry.strip()}", 3000
             for candidate in ("index.js", "server.js", "app.js"):
                 if (base / candidate).exists():
-                    return f"{prefix}npm install --omit=dev --no-audit --no-fund && node {candidate}", 3000
+                    return f"{prefix}npm install --legacy-peer-deps --omit=dev --no-audit --no-fund && node {candidate}", 3000
+        else:
+            for candidate in ("index.js", "server.js", "app.js"):
+                if (base / candidate).exists():
+                    rel_entry = f"{sub}/{candidate}" if sub else candidate
+                    if (source_dir / "package.json").exists():
+                        return f"npm install --legacy-peer-deps --omit=dev --no-audit --no-fund && node {rel_entry}", 3000
+                    return f"node {rel_entry}", 3000
 
         req_file = base / "requirements.txt"
         if req_file.exists():
