@@ -73,9 +73,9 @@ def _autodetect_start_command(source_dir: Optional[Path]) -> tuple[Optional[str]
             prefix = f"cd {sub} && " if sub else ""
             dev_script = str(scripts.get("dev") or "").lower()
             if "vite" in dev_script:
-                return f"{prefix}npm install --no-audit --no-fund && npx vite --host 0.0.0.0 --port $PORT", 3000
+                return f"{prefix}npm install --legacy-peer-deps --no-audit --no-fund && npx vite --host 0.0.0.0 --port $PORT", 3000
             if "dev" in scripts:
-                return f"{prefix}npm install --no-audit --no-fund && npm run dev", 3000
+                return f"{prefix}npm install --legacy-peer-deps --no-audit --no-fund && npm run dev", 3000
 
     return None, 3000
 

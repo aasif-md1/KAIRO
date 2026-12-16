@@ -88,7 +88,6 @@ class DockerSandboxRuntime:
             "docker",
             "run",
             "-d",
-            "--rm",
             "--name",
             container_name,
             "--cap-drop=ALL",
