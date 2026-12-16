@@ -28,6 +28,7 @@ def _autodetect_start_command(source_dir: Optional[Path]) -> tuple[Optional[str]
     except Exception:
         pass
 
+    # Pass 1: prefer explicit backend/production entrypoints ("start", "main", index.js, Python)
     for sub in candidate_dirs:
         base = source_dir / sub if sub else source_dir
         pkg_file = base / "package.json"
@@ -40,11 +41,6 @@ def _autodetect_start_command(source_dir: Optional[Path]) -> tuple[Optional[str]
             prefix = f"cd {sub} && " if sub else ""
             if "start" in scripts:
                 return f"{prefix}npm install --omit=dev --no-audit --no-fund && npm start", 3000
-            dev_script = str(scripts.get("dev") or "").lower()
-            if "vite" in dev_script:
-                return f"{prefix}npm install --no-audit --no-fund && npx vite --host 0.0.0.0 --port $PORT", 3000
-            if "dev" in scripts:
-                return f"{prefix}npm install --no-audit --no-fund && npm run dev", 3000
             main_entry = pkg.get("main")
             if isinstance(main_entry, str) and main_entry.strip():
                 return f"{prefix}npm install --omit=dev --no-audit --no-fund && node {main_entry.strip()}", 3000
@@ -63,6 +59,23 @@ def _autodetect_start_command(source_dir: Optional[Path]) -> tuple[Optional[str]
             for mod in ("app.py", "main.py", "server.py"):
                 if (base / mod).exists():
                     return f"{prefix}pip install -q -r requirements.txt && python {mod}", 5000
+
+    # Pass 2: fallback to frontend/dev scripts (Vite, dev) when no backend start entrypoint exists
+    for sub in candidate_dirs:
+        base = source_dir / sub if sub else source_dir
+        pkg_file = base / "package.json"
+        if pkg_file.exists():
+            try:
+                pkg = _json.loads(pkg_file.read_text(encoding="utf-8", errors="replace"))
+            except Exception:
+                pkg = {}
+            scripts = pkg.get("scripts") if isinstance(pkg.get("scripts"), dict) else {}
+            prefix = f"cd {sub} && " if sub else ""
+            dev_script = str(scripts.get("dev") or "").lower()
+            if "vite" in dev_script:
+                return f"{prefix}npm install --no-audit --no-fund && npx vite --host 0.0.0.0 --port $PORT", 3000
+            if "dev" in scripts:
+                return f"{prefix}npm install --no-audit --no-fund && npm run dev", 3000
 
     return None, 3000
 

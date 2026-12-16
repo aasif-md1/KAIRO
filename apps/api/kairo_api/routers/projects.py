@@ -8,7 +8,7 @@ import shutil
 from typing import Annotated, Optional
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from kairo_api.database import get_db
@@ -199,7 +199,7 @@ async def delete_project(
         resource_id=project.id,
     )
     db.add(audit)
-    await db.delete(project)
+    await db.execute(delete(Project).where(Project.id == project.id))
     await db.commit()
     upload_dir = Path("uploads") / project.id
     if upload_dir.exists():
