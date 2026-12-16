@@ -40,6 +40,11 @@ def _autodetect_start_command(source_dir: Optional[Path]) -> tuple[Optional[str]
             prefix = f"cd {sub} && " if sub else ""
             if "start" in scripts:
                 return f"{prefix}npm install --omit=dev --no-audit --no-fund && npm start", 3000
+            dev_script = str(scripts.get("dev") or "").lower()
+            if "vite" in dev_script:
+                return f"{prefix}npm install --no-audit --no-fund && npx vite --host 0.0.0.0 --port $PORT", 3000
+            if "dev" in scripts:
+                return f"{prefix}npm install --no-audit --no-fund && npm run dev", 3000
             main_entry = pkg.get("main")
             if isinstance(main_entry, str) and main_entry.strip():
                 return f"{prefix}npm install --omit=dev --no-audit --no-fund && node {main_entry.strip()}", 3000
@@ -143,14 +148,29 @@ class DynamicTestingStage(BaseStage):
                     await db.commit()
                 return
 
-            if not ctx.source_dir or not ctx.routes:
+            if not ctx.source_dir:
                 if stage_record:
                     stage_record.status = "skipped"
-                    stage_record.error_message = "No routes discovered during static analysis to drive dynamic tests."
+                    stage_record.error_message = "Source directory missing for dynamic tests."
                     stage_record.completed_at = datetime.datetime.now(datetime.timezone.utc)
-                    ctx.warnings.append("Dynamic testing skipped: no routes discovered.")
+                    ctx.warnings.append("Dynamic testing skipped: source directory missing.")
                     await db.commit()
                 return
+
+            target_routes = list(ctx.routes or [])
+            if not target_routes:
+                from kairo_analysis.models import RouteInventoryRecord
+
+                target_routes = [
+                    RouteInventoryRecord(
+                        method="GET",
+                        path="/",
+                        auth_signal="absent",
+                        ownership_signal="absent",
+                        role_signal="absent",
+                    )
+                ]
+                ctx.warnings.append("Dynamic testing: no backend routes discovered; probing root '/' endpoint.")
 
             test_cfg = DynamicTestConfig(
                 base_url=f"http://127.0.0.1:{port}",
@@ -160,7 +180,7 @@ class DynamicTestingStage(BaseStage):
             agent = RunnerAgent()
             job_result = await agent.execute_job(
                 workspace_dir=ctx.source_dir,
-                routes=ctx.routes,
+                routes=target_routes,
                 test_config=test_cfg,
                 start_command=start_cmd,
                 env=env_vars,
