@@ -44,7 +44,7 @@ class RunnerAgent:
         env: Optional[Dict[str, str]] = None,
         port: int = 3000,
         health_path: str = "/api/health",
-        startup_timeout_s: float = 30.0,
+        startup_timeout_s: float = 120.0,
     ) -> DynamicTestResult:
         """Execute full dynamic sandbox testing lifecycle (build -> run -> test -> teardown)."""
         env = env or {}

@@ -24,7 +24,7 @@ def _find_free_port() -> int:
 def detect_runtime_image(workspace_dir: Path) -> str:
     """Select an appropriate base Docker image for the target application."""
     if (workspace_dir / "package.json").exists() or any(workspace_dir.glob("*/package.json")) or any(workspace_dir.glob("*/*/package.json")):
-        return "node:20-alpine"
+        return "node:20-slim"
     if (
         (workspace_dir / "pyproject.toml").exists()
         or (workspace_dir / "requirements.txt").exists()
@@ -114,6 +114,8 @@ class DockerSandboxRuntime:
 
         merged_env = dict(env)
         merged_env["PORT"] = str(container_port)
+        merged_env.setdefault("HOST", "0.0.0.0")
+        merged_env.setdefault("HOSTNAME", "0.0.0.0")
         for k, v in merged_env.items():
             args.extend(["-e", f"{k}={v}"])
 

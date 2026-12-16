@@ -289,7 +289,7 @@ def test_docker_sandbox_runtime_hardening_flags(tmp_path: Path):
     node_dir = tmp_path / "node_app"
     node_dir.mkdir()
     (node_dir / "package.json").write_text('{"name": "demo"}', encoding="utf-8")
-    assert detect_runtime_image(node_dir) == "node:20-alpine"
+    assert detect_runtime_image(node_dir) == "node:20-slim"
 
     py_dir = tmp_path / "py_app"
     py_dir.mkdir()
