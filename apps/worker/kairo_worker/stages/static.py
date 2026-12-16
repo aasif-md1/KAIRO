@@ -62,7 +62,7 @@ class StaticAnalysisStage(BaseStage):
                     scan_id=ctx.scan_id,
                     method=r.method,
                     path=r.path,
-                    handler_name=r.handler_name,
+                    handler_name=(r.handler_name.splitlines()[0][:120] if r.handler_name else None),
                     file_path=r.handler_file,
                     line_number=r.start_line,
                     auth_signal=r.authentication.value,

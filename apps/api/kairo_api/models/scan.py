@@ -59,9 +59,9 @@ class RouteInventory(Base):
     scan_id: Mapped[str] = mapped_column(String(36), ForeignKey("scans.id", ondelete="CASCADE"), index=True, nullable=False)
 
     method: Mapped[str] = mapped_column(String(10), nullable=False)
-    path: Mapped[str] = mapped_column(String(255), nullable=False)
-    handler_name: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
-    file_path: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    path: Mapped[str] = mapped_column(Text, nullable=False)
+    handler_name: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    file_path: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     line_number: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
 
     # Three-valued signals: "detected", "absent", "unknown" (TRD M1-08)
