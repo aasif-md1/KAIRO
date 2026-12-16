@@ -212,7 +212,7 @@ export default function ProjectsPage() {
                       textTransform: "uppercase",
                     }}
                   >
-                    {p.source_type === "zip" ? "ZIP" : "GitHub"}
+                    {p.source_type === "zip" || p.source_type === "archive" ? "ZIP" : "GitHub"}
                   </span>
                 </div>
                 <div style={{ fontSize: "0.75rem", color: "var(--muted)", fontFamily: "var(--font-mono)" }}>

@@ -17,7 +17,18 @@ def _autodetect_start_command(source_dir: Optional[Path]) -> tuple[Optional[str]
 
     import json as _json
 
-    for sub in ("", "server", "backend", "api"):
+    candidate_dirs: list[str] = ["", "server", "backend", "api"]
+    try:
+        top_dirs = [d for d in source_dir.iterdir() if d.is_dir() and d.name not in ("node_modules", ".git", ".venv", "__pycache__")]
+        for d in top_dirs[:3]:
+            candidate_dirs.append(d.name)
+            for sub in ("server", "backend", "api"):
+                if (d / sub).is_dir():
+                    candidate_dirs.append(f"{d.name}/{sub}")
+    except Exception:
+        pass
+
+    for sub in candidate_dirs:
         base = source_dir / sub if sub else source_dir
         pkg_file = base / "package.json"
         if pkg_file.exists():

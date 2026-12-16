@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from kairo_api.database import get_db
 from kairo_api.dependencies.auth import get_current_user
 from kairo_api.dependencies.ownership import require_project_owner
-from kairo_api.models.project import Attestation, Project, ProjectConfig
+from kairo_api.models.project import Attestation, Project, ProjectArchive, ProjectConfig
 from kairo_api.models.report import AuditEvent
 from kairo_api.models.user import User
 from kairo_api.services.archive_service import MAX_ARCHIVE_SIZE_BYTES, validate_and_extract_zip
@@ -280,6 +280,7 @@ async def record_attestation(
 @router.post("/{project_id}/archive")
 async def upload_archive(
     project: Annotated[Project, Depends(require_project_owner)],
+    db: Annotated[AsyncSession, Depends(get_db)],
     file: UploadFile = File(...),
 ):
     """Upload and safely extract a ZIP archive (FR-I2, US-03)."""
@@ -307,6 +308,16 @@ async def upload_archive(
     # Safe extraction
     extract_target = upload_dir / "extracted"
     extracted_files = validate_and_extract_zip(zip_path, extract_target)
+
+    # Persist archive bytes in DB so external Docker workers (Codespace/VPS) can extract it
+    existing_arch = (
+        await db.execute(select(ProjectArchive).where(ProjectArchive.project_id == project.id))
+    ).scalar_one_or_none()
+    if existing_arch:
+        existing_arch.archive_bytes = contents
+    else:
+        db.add(ProjectArchive(project_id=project.id, archive_bytes=contents))
+    await db.commit()
 
     return {
         "status": "extracted",

@@ -56,9 +56,10 @@ class PrepareStage(BaseStage):
             else:
                 ctx.source_dir = base_upload
         else:
-            # Check if project is a GitHub repository to clone
-            from kairo_api.models.project import Project
+            # Check if project is a GitHub repository to clone or DB-stored ZIP archive
+            from kairo_api.models.project import Project, ProjectArchive
             from kairo_api.models.user import User
+            from kairo_api.services.archive_service import validate_and_extract_zip
             import subprocess
 
             stmt_proj = select(Project).where(Project.id == ctx.project_id)
@@ -89,6 +90,17 @@ class PrepareStage(BaseStage):
                 except Exception as e:
                     safe_err = str(e).replace(gh_token, "<REDACTED>") if gh_token else str(e)
                     ctx.warnings.append(f"Failed to clone GitHub repo {project.repo_full_name}: {safe_err}")
+            elif project:
+                arch_row = (
+                    await db.execute(select(ProjectArchive).where(ProjectArchive.project_id == project.id))
+                ).scalar_one_or_none()
+                if arch_row and arch_row.archive_bytes:
+                    base_upload.mkdir(parents=True, exist_ok=True)
+                    zip_path = base_upload / "source.zip"
+                    zip_path.write_bytes(arch_row.archive_bytes)
+                    validate_and_extract_zip(zip_path, extracted_dir)
+                    ctx.source_dir = extracted_dir
+                    cloned = True
 
             if not cloned:
                 # Fallback: create empty placeholder directory so engine runs safely

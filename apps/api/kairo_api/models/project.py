@@ -2,7 +2,7 @@
 
 import datetime
 from typing import TYPE_CHECKING, Optional
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, LargeBinary, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 if TYPE_CHECKING:
@@ -36,6 +36,19 @@ class Project(Base):
     config: Mapped[Optional["ProjectConfig"]] = relationship("ProjectConfig", back_populates="project", uselist=False, cascade="all, delete-orphan")
     attestations: Mapped[list["Attestation"]] = relationship("Attestation", back_populates="project", cascade="all, delete-orphan")
     scans: Mapped[list["Scan"]] = relationship("Scan", back_populates="project", cascade="all, delete-orphan")
+    archive: Mapped[Optional["ProjectArchive"]] = relationship("ProjectArchive", back_populates="project", uselist=False, cascade="all, delete-orphan")
+
+
+class ProjectArchive(Base):
+    __tablename__ = "project_archives"
+
+    project_id: Mapped[str] = mapped_column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), primary_key=True)
+    archive_bytes: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    created_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.datetime.now(datetime.timezone.utc)
+    )
+
+    project: Mapped["Project"] = relationship("Project", back_populates="archive")
 
 
 class ProjectConfig(Base):
