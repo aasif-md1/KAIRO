@@ -163,8 +163,14 @@ class DynamicTestingStage(BaseStage):
 
                 target_routes = [
                     RouteInventoryRecord(
+                        id="rt_root_fallback",
                         method="GET",
                         path="/",
+                        framework="unknown",
+                        handler_file="index.html",
+                        handler_name="root",
+                        start_line=1,
+                        end_line=1,
                         auth_signal="absent",
                         ownership_signal="absent",
                         role_signal="absent",
