@@ -59,6 +59,8 @@ class CSRFProtectionMiddleware(BaseHTTPMiddleware):
             allowed_hosts = {
                 urlparse(settings.APP_URL).netloc,
                 urlparse(settings.NEXT_PUBLIC_API_URL).netloc,
+                "kairo.pntr.dev",
+                "web-nu-bice-is78j424ze.vercel.app",
                 "localhost:3000",
                 "localhost:8000",
                 "127.0.0.1:3000",

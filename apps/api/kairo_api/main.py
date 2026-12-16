@@ -61,6 +61,8 @@ _allowed_origins = [
     "http://127.0.0.1:3000",
     "http://localhost:8000",
     "http://127.0.0.1:8000",
+    "https://kairo.pntr.dev",
+    "https://web-nu-bice-is78j424ze.vercel.app",
 ]
 if settings.APP_URL and settings.APP_URL not in _allowed_origins:
     _allowed_origins.append(settings.APP_URL.rstrip("/"))
